@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 3 EC-3 Exam Prep Hub — ME · Applied ML · Disruptive Apps · SMBP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.renderAllLatex && window.renderAllLatex()"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --me-accent: #1e3a8a;
+      --me-soft: #eff6ff;
+      --aml-accent: #065f46;
+      --aml-soft: #ecfdf5;
+      --da-accent: #9a3412;
+      --da-soft: #fff7ed;
+      --smbp-accent: #6d28d9;
+      --smbp-soft: #f5f3ff;
+      --accent: var(--me-accent);
+      --accent-soft: var(--me-soft);
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --me-accent: #60a5fa;
+      --me-soft: rgba(59, 130, 246, 0.14);
+      --aml-accent: #34d399;
+      --aml-soft: rgba(16, 185, 129, 0.14);
+      --da-accent: #fb923c;
+      --da-soft: rgba(249, 115, 22, 0.14);
+      --smbp-accent: #a78bfa;
+      --smbp-soft: rgba(139, 92, 246, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --ok: #4ade80;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+    [data-theme="dark"] .brand-badge { color: #0b1120; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .btn.active { color: #0b1120; }
+    .timer-pill {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.38rem 0.65rem;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .timer-pill.visible { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    /* Subject Tabs */
+    .tablist-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.72rem 1.05rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .tabpanel[hidden] { display: none; }
+
+    /* Toolbar */
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .search-box input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-bar {
+      width: 130px;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Banner */
+    .blueprint {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+    .blueprint h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .blueprint p { margin: 0.25rem 0; font-size: 0.88rem; }
+    .priority-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+    .prio-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+    .sec-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .pill-btn.active { color: #0b1120; }
+
+    /* Sequential Topic Cards */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 0.85rem;
+    }
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .topic-card.mastered {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .topic-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .topic-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.16rem 0.48rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-high { background: var(--danger-soft); color: var(--danger); }
+    .badge-prof { background: var(--warn-soft); color: var(--warn); }
+    .badge-core { background: var(--surface-2); color: var(--text-muted); }
+    .topic-title {
+      margin: 0.15rem 0 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .topic-body {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .formula-box {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .trap-note {
+      font-size: 0.79rem;
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 0.38rem 0.55rem;
+      border-radius: 6px;
+    }
+    .master-check {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .master-check label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Cheat Sheet */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+    .cheat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.95rem;
+      box-shadow: var(--shadow);
+    }
+    .cheat-card h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+    .cheat-val {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--surface-2);
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+      transition: filter 0.2s;
+    }
+    .hide-formulas .cheat-val {
+      filter: blur(6px);
+      user-select: none;
+    }
+    .hide-formulas .cheat-val:hover { filter: none; }
+
+    /* Questions & Step-by-Step Solutions */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+    .q-title {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .q-prompt {
+      font-size: 0.87rem;
+      margin: 0 0 0.65rem;
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 0.6rem 0;
+    }
+    table.q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    table.q-table th, table.q-table td {
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.55rem;
+      text-align: left;
+    }
+    table.q-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    details.sol-box {
+      margin-top: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 0.55rem 0.8rem;
+    }
+    details.sol-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.sol-box summary::-webkit-details-marker { display: none; }
+    .sol-steps {
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .sol-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.48rem 0.68rem;
+      font-size: 0.84rem;
+    }
+    .sol-step strong { color: var(--accent); }
+    .final-ans {
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .principle-banner {
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+    .principle-banner strong { color: var(--accent); }
+    .summary-table-wrap { margin-top: 0.55rem; }
+    .summary-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin: 0.55rem 0 0.25rem;
+    }
+    .timed-hide details.sol-box { opacity: 0.45; }
+    .empty-msg {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: none;
+    }
+    @media print {
+      .topbar, .sub-toolbar, .filter-pills, .controls, .master-check { display: none !important; }
+      .tabpanel[hidden] { display: block !important; page-break-before: always; }
+      details.sol-box { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">EC-3 HUB</span>
+        <div>
+          <h1>Sem 3 Exam Prep Hub</h1>
+          <small>Sequential Concepts · Professor Highlights · Mocks &amp; PYQs with Step-by-Step Solutions</small>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="timerPill" class="timer-pill">⏱ <span id="timerDisplay">150:00</span></span>
+        <button id="timedBtn" class="btn" type="button" title="Hide solutions & start 2.5h exam timer">⏱ Timed Practice</button>
+        <button id="hideFormulasBtn" class="btn" type="button" title="Blur cheat-sheet formulas to self-test">👁 Self-Test Formulas</button>
+        <button id="themeBtn" class="btn" type="button" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+      </div>
+    </div>
+    <div class="tablist-wrap" role="tablist" aria-label="Subjects">
+      <button class="tab-btn" role="tab" id="tab-me" aria-selected="true" aria-controls="panel-me" data-subj="me">
+        <span class="tab-dot" style="background:#1e3a8a"></span> Managerial Economics (ZC416)
+      </button>
+      <button class="tab-btn" role="tab" id="tab-aml" aria-selected="false" aria-controls="panel-aml" data-subj="aml">
+        <span class="tab-dot" style="background:#065f46"></span> Applied ML &amp; Deep Learning
+      </button>
+      <button class="tab-btn" role="tab" id="tab-da" aria-selected="false" aria-controls="panel-da" data-subj="da">
+        <span class="tab-dot" style="background:#9a3412"></span> Disruptive Applications (ZG586)
+      </button>
+      <button class="tab-btn" role="tab" id="tab-smbp" aria-selected="false" aria-controls="panel-smbp" data-subj="smbp">
+        <span class="tab-dot" style="background:#6d28d9"></span> Strategic Mgmt &amp; Policy (ZG611)
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="panel-me" class="tabpanel" role="tabpanel" aria-labelledby="tab-me"></section>
+    <section id="panel-aml" class="tabpanel" role="tabpanel" aria-labelledby="tab-aml" hidden></section>
+    <section id="panel-da" class="tabpanel" role="tabpanel" aria-labelledby="tab-da" hidden></section>
+    <section id="panel-smbp" class="tabpanel" role="tabpanel" aria-labelledby="tab-smbp" hidden></section>
+  </main>
+
+  <script>
+    const DATA = {
+      me: {
+        name: "Managerial Economics (MBA ZC416)",
+        accent: "var(--me-accent)",
+        soft: "var(--me-soft)",
+        blueprintTitle: "Exam Pattern & Prof. Sidharth Misra's 02 Dec 2026 Priority Order",
+        blueprintDesc: "40 Marks · 2.5 Hours (Past EC-3 format: Part A Q1–Q5 = 5×2m MCQs/short; Part B Q6–Q9 = 6–10m worked numericals/cases). Always write: Formula → Given → Substitution → Step-by-Step Working → Boxed Answer + Units → 1-line Managerial Meaning.",
+        priorities: [
+          "1. Demand Forecasting (F(t+1)=A(t) fix!)",
+          "2. Shutdown (P < AVC)",
+          "3. Break-Even (FC/(P−AVC))",
+          "4. Perfect Competition (SR & LR)",
+          "5. LRAC & MES",
+          "6. Profit Max (MR=MC)",
+          "7. Game Theory & Oligopoly",
+          "8. Cartel Combined MC",
+          "9. Money, Banking & Budget"
+        ],
+        topics: [
+          { id: "me-1", num: "M1–M3", badge: "core", title: "Supply/Demand, Elasticities & Consumer/Producer Surplus", body: "Equate inverse demand P_d = a−bQ and supply P_s = c+dQ for (Q*, P*). CS = ½(P_choke − P*)Q*; PS = ½(P* − P_min)Q*. Specific tax t splits by slope: steeper (inelastic) side bears more burden. Equi-marginal rule: MU_x/P_x = MU_y/P_y.", formula: "$E_d = \\frac{\\Delta Q}{\\Delta P}\\cdot\\frac{P}{Q}$ &nbsp;|&nbsp; $\\text{Consumer Tax Share} = \\frac{|E_s|}{|E_d| + |E_s|}$", trap: "Trap: Do NOT confuse movement along curve (own-price change) with shift of curve (income, substitutes, input cost)." },
+          { id: "me-2", num: "M4A", badge: "high", title: "Production Stages (TP, AP, MP), Cobb-Douglas & Isoquants", body: "Stage I: AP rising (MP > AP). Stage II (rational economic region): MP > 0 and falling, AP falling. Stage III: MP < 0. Cobb-Douglas Q = A·K^α·L^β: α+β > 1 IRS, =1 CRS, <1 DRS. Least-cost tangency: MRTS = MP_L/MP_K = w/r.", formula: "$\\text{MRTS} = \\frac{MP_L}{MP_K} = \\frac{w}{r}$ &nbsp;|&nbsp; $\\frac{MP_L}{w} = \\frac{MP_K}{r}$ &nbsp;|&nbsp; $Q = AK^\\alpha L^\\beta$", trap: "Trap: Never round Cobb-Douglas exponents to 1 decimal; check whether input constraint is budget or target Q." },
+          { id: "me-3", num: "M4B", badge: "prof", title: "Demand Forecasting, RMSE & Multiple Regression", body: "Naïve forecast: F(t+1) = A(t) (Prof. confirmed quiz key was wrong—always use latest actual!). Moving average, Exponential Smoothing F_{t+1} = α·A_t + (1−α)F_t. Lower RMSE wins. Regression: check p-value < 0.05 and unit scaling!", formula: "$\\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum_{t=1}^{n}(A_t - F_t)^2}$ &nbsp;|&nbsp; $F_{t+1} = \\alpha A_t + (1-\\alpha)F_t$", trap: "Trap: Read units carefully (₹ lakh vs ₹ crore, ₹100 × 1 lakh = ₹1 crore) and never use random split on time series." },
+          { id: "me-4", num: "M5", badge: "high", title: "Short-Run Costs, Quadratic Cost & LRAC / MES", body: "TC = TFC + TVC; MC = dTC/dQ = dTVC/dQ. MC cuts AVC and ATC at their exact minima. LRAC is the envelope of SRAC curves: downward = economies of scale, flat bottom = Minimum Efficient Scale (MES), upward = diseconomies.", formula: "$ATC = AFC + AVC$ &nbsp;|&nbsp; $\\min AVC \\iff \\frac{d(AVC)}{dQ} = 0 \\iff MC = AVC$", trap: "Trap: TFC is sunk in the short run! Never include fixed/sunk R&D in MC or shutdown decisions." },
+          { id: "me-5", num: "M6", badge: "high", title: "Profit Maximization, Break-Even, Target Profit & Shutdown", body: "BEP Q = TFC / (P − AVC). Target profit Q = (TFC + π_target) / (P − AVC). Short-run shutdown: P < min AVC (since P ≥ AVC covers all variable cost + part of FC). Batch production compares TR−TC at discrete sizes; sequential stops when MC > P.", formula: "$Q_{\\text{BEP}} = \\frac{TFC}{P - AVC}$ &nbsp;|&nbsp; $Q_{\\text{target}} = \\frac{TFC + \\pi_{\\text{target}}}{P - AVC}$ &nbsp;|&nbsp; $\\text{Shutdown} \\iff P < \\min AVC$", trap: "Trap: A loss-making firm STILL operates in the short run if P > AVC because shutting down loses the entire TFC!" },
+          { id: "me-6", num: "M7A", badge: "high", title: "Perfect Competition: Short-Run vs. Long-Run Equilibrium", body: "Price taker: P = AR = MR = MC (rising part of MC above AVC is SR supply). SR can have supernormal profit, normal profit, or loss. Free entry/exit drives LR economic profit to 0 at P = min LRAC = SRMC = SRAC.", formula: "$\\text{SR Supply} = MC_{P \\ge AVC}$ &nbsp;|&nbsp; $\\text{LR Eq: } P = MR = MC = \\min LRAC$", trap: "Trap: In LR equilibrium, economic profit is zero, which still includes normal accounting profit (opportunity cost of capital)." },
+          { id: "me-7", num: "M7B", badge: "high", title: "Monopoly, Lerner Index, DWL & 3rd-Degree Price Discrimination", body: "MR = a − 2bQ for P = a − bQ. Set MR = MC → Q*, read P* from Demand (not MR!). Lerner Index L = (P − MC)/P = 1/|E_d|. 3rd-Degree PD: set MR₁ = MR₂ = MC_total; higher price goes to the less elastic market.", formula: "$L = \\frac{P - MC}{P} = \\frac{1}{|E_d|}$ &nbsp;|&nbsp; $MR_1 = MR_2 = MC(Q_1 + Q_2)$", trap: "Trap: Always check if two markets have different elasticities; if uniform price is forced, sum demand curves horizontally." },
+          { id: "me-8", num: "M8", badge: "prof", title: "Oligopoly: Cournot, Bertrand, Edgeworth, Kinked & Cartels", body: "n-firm symmetric Cournot: q_i* = (a−c)/((n+1)b). Differentiated Bertrand: set ∂π_i/∂P_i = 0 for best-response. Edgeworth adds capacity limits → price cycling. Kinked demand → vertical MR gap at Q* → sticky price. Centralised cartel sums Q horizontally at common MC (Q_c = Q₁+Q₂). Equal market-sharing halves Q (P = a − 2bq_i), NOT P!", formula: "$q_i^* = \\frac{a-c}{(n+1)b}$ &nbsp;|&nbsp; $\\text{Equal Share: } P = a - 2bq_i$ &nbsp;|&nbsp; $\\text{Cartel: } Q_c = Q_1 + Q_2$", trap: "Trap: Combined Cartel MC is a HORIZONTAL sum of Q₁ + Q₂ at each MC, never a vertical sum of MC₁ + MC₂!" },
+          { id: "me-9", num: "M9", badge: "high", title: "Game Theory, Backward Induction, Repeated Games & Info Econ", body: "Dominant strategy: best regardless of rival. Nash Eq: test every cell—neither gains by unilateral deviation. Sequential games: backward induction from terminal node (sunk commitment makes threats credible). Repeated games: finite known end unravels from last period. Info Econ: Adverse Selection (pre-contract hidden info) vs Moral Hazard (post-contract hidden action).", formula: "$\\text{Grim Trigger holds} \\iff \\delta \\ge \\frac{\\pi_{\\text{cheat}} - \\pi_{\\text{collude}}}{\\pi_{\\text{cheat}} - \\pi_{\\text{punish}}}$", trap: "Trap: A Nash Equilibrium does NOT require dominant strategies, and does NOT maximize joint profit (Prisoner's Dilemma)." },
+          { id: "me-10", num: "M10", badge: "core", title: "Transfer Pricing & Joint Products", body: "Transfer pricing: With competitive external market, P_transfer = P_market. With NO external market, set MC_mfg + MC_mkt = MR_final. Joint products (sugar + ethanol): sum MR vertically at same Q (MR_total = MR₁ + MR₂ = MC_joint); dispose if net realizable value < 0.", formula: "$MC_A(Q) + MC_B(Q) = MR_{\\text{final}}(Q)$ &nbsp;|&nbsp; $\\text{Joint: } MR_1 + MR_2 = MC$", trap: "Trap: Joint products sum MR vertically at the same Q; Cartel/multi-plant sums MC horizontally at the same MC!" },
+          { id: "me-11", num: "M11", badge: "prof", title: "Macroeconomics: GDP Bridges, Credit Creation, RBI & Deficits", body: "GDP_FC = GDP_MP − Indirect Taxes + Subsidies; GNP = GDP + NFIA. Money supply is a STOCK (M₃ = M₁ + Time Deposits); income is a FLOW. Multiplier m = 1/r. India: CRR (3%) + SLR (18%) = 21% locked, 79% lendable. Deficits: Rev Def = Rev Exp − Rev Rec; Fiscal Def = Tot Exp − Non-debt Rec; Primary Def = Fiscal Def − Interest.", formula: "$FD = \\text{TotExp} - \\text{NonDebtRec}$ &nbsp;|&nbsp; $PD = FD - \\text{Int}$ &nbsp;|&nbsp; $GDP_{FC} = GDP_{MP} - T_{\\text{ind}} + S$", trap: "Trap: Never include borrowing in Non-debt Receipts! Printing money raises AD without real Y → inflation, not poverty cure." }
+        ],
+        cheats: [
+          { title: "Naïve Forecast (Quiz Fix!)", val: "$F_{t+1} = A_t$" },
+          { title: "n-Firm Symmetric Cournot", val: "$q_i^* = \\frac{a - c}{(n + 1)b}$" },
+          { title: "Market-Sharing Cartel", val: "$q_i = \\frac{Q}{2} \\Rightarrow P = a - 2bq_i$" },
+          { title: "Centralised Cartel Sum", val: "$Q_{\\text{comb}} = Q_1 + Q_2 \\text{ at } MC_1 = MC_2 = MR$" },
+          { title: "Break-Even & Target Profit", val: "$Q = \\frac{TFC + \\pi_{\\text{target}}}{P - AVC}$" },
+          { title: "Shutdown Rule (Short Run)", val: "$\\text{Shut down} \\iff P < \\min AVC$" },
+          { title: "Credit Multiplier & Lock", val: "$m = \\frac{1}{r} \\;\\mid\\; \\text{CRR}(3\\%)+\\text{SLR}(18\\%)=21\\%$" },
+          { title: "Budget Deficits", val: "$FD = \\text{TotExp} - \\text{NonDebtRec},\\; PD = FD - \\text{Int}$" },
+          { title: "GDP Bridges", val: "$GDP_{FC} = GDP_{MP} - T_{\\text{ind}} + S,\\; GNP = GDP + NFIA$" },
+          { title: "Consumer & Producer Surplus", val: "$CS = \\frac{1}{2}(P_{\\text{choke}}-P^*)Q^*,\\; PS = \\frac{1}{2}(P^*-P_{\\min})Q^*$" }
+        ],
+        questions: [
+          {
+            id: "me-q1", type: "mock", cat: "numerical",
+            source: "Final Class 02 Dec + Quiz Q7", marks: "8–10m", topic: "Centralised Cartel & Combined MC",
+            title: "Multi-Plant / Centralised Cartel Allocation (Both Variants)",
+            prompt: "(A) Final Class (02 Dec): At MC = ₹4, Firm 1 supplies 20 units and Firm 2 supplies 30 units. Market MR = combined MC at Q = 50, P = ₹8. ATC₁ = ₹7, ATC₂ = ₹6. Find output allocation & profits. (B) Quiz Q7: P = 32 − Q, MC₁ = 2 + 2Q₁, MC₂ = 2 + 4Q₂. Build combined MC, find Q*, P*, Q₁, Q₂.",
+            principle: "A centralised cartel acts like a multi-plant monopolist: it sums member outputs horizontally at each common $MC$ (never vertically!), equates Market $MR = MC_{\\text{combined}}$ for $Q^*$, and allocates quotas so $MC_1 = MC_2 = MR^*$.",
+            steps: [
+              "<strong>Part A — Step 1 (Horizontal Sum):</strong> At common MC = ₹4, outputs add horizontally: Q_combined = Q₁ + Q₂ = 20 + 30 = 50 units.",
+              "<strong>Part A — Step 2 (Revenues, Costs, Profits):</strong> Firm 1: TR₁ = 8×20 = ₹160, TC₁ = 7×20 = ₹140 ⇒ π₁ = ₹20. Firm 2: TR₂ = 8×30 = ₹240, TC₂ = 6×30 = ₹180 ⇒ π₂ = ₹60.",
+              "<strong>Part B — Step 1 (Invert MC curves):</strong> From MC₁ = 2 + 2Q₁ ⇒ Q₁ = (MC − 2)/2. From MC₂ = 2 + 4Q₂ ⇒ Q₂ = (MC − 2)/4.",
+              "<strong>Part B — Step 2 (Horizontal Sum):</strong> Q = Q₁ + Q₂ = (MC − 2)(1/2 + 1/4) = (3/4)(MC − 2). Solving back for MC: MC_combined = 2 + (4/3)Q.",
+              "<strong>Part B — Step 3 (Cartel Optimum):</strong> MR = 32 − 2Q. Set MR = MC_combined: 32 − 2Q = 2 + (4/3)Q ⇒ (10/3)Q = 30 ⇒ Q* = 9 lakh tonnes. Price P* = 32 − 9 = ₹23k.",
+              "<strong>Part B — Step 4 (Allocate by MC₁ = MC₂ = MR):</strong> At Q* = 9, MR = 32 − 18 = 14. Set 2 + 2Q₁ = 14 ⇒ Q₁ = 6; set 2 + 4Q₂ = 14 ⇒ Q₂ = 3 (Check: 6+3 = 9 ✓)."
+            ],
+            answer: "Part A: Q=50, P=₹8, π₁=₹20, π₂=₹60 (Firm 2 gets more because ATC₂ < ATC₁). Part B: Q*=9, P*=₹23k, Q₁=6, Q₂=3 (both tempted to cheat since P=23 > MC=14).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Combined MC (Q7)", "$MC_c = 2 + \\frac{4}{3}Q$", "Horizontal sum $Q_1 + Q_2$ at common $MC$ (outputs add, not costs)"],
+                ["Cartel $Q^*$ & $P^*$", "$Q^* = 9$ L t | $P^* = ₹23\\text{k/t}$", "Equates $MR = 32-2Q$ with $MC_c$ where $MR = MC_c = 14$"],
+                ["Quotas & Cheat", "$Q_1 = 6, Q_2 = 3$ | $+₹9\\text{k/t}$", "Lower-slope Firm 1 produces $2\\times$ Firm 2; $P^* > MC^*$ tempts cheating"],
+                ["02 Dec Class Cartel", "$Q=50, P=₹8$ | $\\pi_1=20, \\pi_2=60$", "Lower-cost Firm 2 ($ATC=6$) earns $3\\times$ Firm 1 ($ATC=7$)"]
+              ]
+            }
+          },
+          {
+            id: "me-q2", type: "mock", cat: "numerical",
+            source: "Quiz Q2 + Quiz Q4 + Quiz Q6", marks: "8m", topic: "n-Firm Cournot, Differentiated Bertrand & Price Leadership",
+            title: "Oligopoly Numericals: n-Cournot, Bertrand & Market-Sharing Leader",
+            prompt: "(A) Quiz Q2: Coaching apps face P = 30 − 5Q (P in ₹100, Q in lakh), MC = 0, full demand = 6 lakh. Find Q, P, Industry TR for n = 1, 2, 3. (B) Quiz Q4: Chai sellers Q_i = 70 − 2P_i + P_j, MC = ₹10. Find Nash price & test P = ₹40 collusion vs cutting to ₹35.",
+            principle: "Symmetric $n$-firm Cournot output is $q_i^* = \\frac{a-c}{(n+1)b}$; adding rivals expands industry $Q$ and erodes industry profit. In Differentiated Bertrand, each firm sets $\\frac{\\partial\\pi_i}{\\partial P_i} = 0$ assuming rival price is fixed.",
+            steps: [
+              "<strong>Part A — Step 1 (Formula):</strong> For linear P = a − bQ and MC = c, symmetric n-firm Cournot output is q_i* = (a − c)/((n+1)b) = Q_full / (n+1). Here Q_full = 30/5 = 6 lakh.",
+              "<strong>Part A — Step 2 (n = 1 Monopoly):</strong> q₁ = 6/2 = 3 lakh. P = 30 − 5(3) = 15 (₹1,500). TR = 3 × 15 = ₹45 crore.",
+              "<strong>Part A — Step 3 (n = 2 Duopoly):</strong> q_i = 6/3 = 2 lakh each ⇒ Q = 4 lakh. P = 30 − 5(4) = 10 (₹1,000). TR = 4 × 10 = ₹40 crore.",
+              "<strong>Part A — Step 4 (n = 3):</strong> q_i = 6/4 = 1.5 lakh each ⇒ Q = 4.5 lakh. P = 30 − 5(4.5) = 7.5 (₹750). TR = 4.5 × 7.5 = ₹33.75 crore.",
+              "<strong>Part B — Step 1 (Bertrand Best Response):</strong> π_A = (P_A − 10)(70 − 2P_A + P_B). Expand: π_A = −2P_A² + (90 + P_B)P_A − (700 + 10P_B). Set ∂π_A/∂P_A = 0 ⇒ −4P_A + 90 + P_B = 0 ⇒ P_A = 22.5 + 0.25P_B.",
+              "<strong>Part B — Step 2 (Nash Equilibrium & Cheating Test):</strong> By symmetry P_A* = P_B* = 22.5 / 0.75 = ₹30 (Q = 40L, π = ₹800 each). If both collude at ₹40: Q = 30L, π = (40−10)×30 = ₹900. If A cuts to ₹35 while B holds ₹40: Q_A = 70 − 70 + 40 = 40L, π_A = 25×40 = ₹1,000 > ₹900 → collusion unravels!"
+            ],
+            answer: "Cournot: Industry TR falls 45 → 40 → 33.75 cr as n grows. Bertrand: Nash P* = ₹30 (π=₹800); P=₹40 fails because cutting to ₹35 yields ₹1,000 > ₹900.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["$n$-Cournot ($n=1,2,3$)", "$TR: 45 \\to 40 \\to 33.75$ cr", "More rivals expand $Q$ ($3\\to 4\\to 4.5$ L) and lower price ($15\\to 10\\to 7.5$)"],
+                ["Bertrand Nash $P^*$", "$P_A^* = P_B^* = ₹30$ ($\\pi=₹800$)", "Best-response $P_A = 22.5 + 0.25P_B$ intersects at $P = ₹30$"],
+                ["$₹40$ Collusion Test", "Cut to $₹35 \\implies ₹1,000 > ₹900$", "Unilateral undercutting steals share; collusion unravels without enforcement"]
+              ]
+            }
+          },
+          {
+            id: "me-q3", type: "pyq", cat: "numerical",
+            source: "PYQ May 2024 + Quiz Q13 + Quiz Q10", marks: "4–8m", topic: "Game Theory: 2×2, Sequential & Repeated",
+            title: "Backward Induction, Grim Trigger & 2×2 PYQ Matrix",
+            prompt: "(A) Quiz Q13: Entrant B (Enter/Out), Incumbent A (Accept/Fight). Payoffs (B, A): Out=(0,12), Enter+Accept=(4,6), Enter+Fight=(-3,3). With ₹2cr sunk spare capacity: Out=(0,10), Enter+Accept=(4,4), Enter+Fight=(-3,6). Solve both. (B) PYQ 18 May 2024 Q4(b)(ii): A\\B [₹40, ₹50]: (200,200), (280,150); (150,280), (250,250).",
+            principle: "Solve sequential games BACKWARD from the terminal node; sunk commitment alters post-entry payoffs and makes threats credible. Infinite Grim Trigger sustains cooperation iff $\\delta \\ge \\frac{\\pi_{\\text{cheat}} - \\pi_{\\text{collude}}}{\\pi_{\\text{cheat}} - \\pi_{\\text{punish}}}$.",
+            steps: [
+              "<strong>Part A — Step 1 (No Capacity — Backward Induction):</strong> Start at A's terminal decision after B enters: A compares 6 (Accept) vs 3 (Fight) ⇒ A chooses Accept. B anticipates Accept and compares 4 (Enter) vs 0 (Out) ⇒ B Enters. Outcome: (4, 6). Fight is non-credible.",
+              "<strong>Part A — Step 2 (With Sunk Capacity):</strong> After B enters, A compares 6 (Fight) vs 4 (Accept) ⇒ A now chooses Fight! B anticipates Fight and compares −3 (Enter) vs 0 (Out) ⇒ B Stays Out. Outcome: (0, 10). A gains +₹4cr/mo via commitment.",
+              "<strong>Part B — Step 1 (A's Best Responses):</strong> If B plays ₹40: A compares 200 vs 150 ⇒ ₹40. If B plays ₹50: A compares 280 vs 250 ⇒ ₹40. Dominant strategy for A = ₹40.",
+              "<strong>Part B — Step 2 (B's Best Responses):</strong> If A plays ₹40: B compares 200 vs 150 ⇒ ₹40. If A plays ₹50: B compares 280 vs 250 ⇒ ₹40. Dominant strategy for B = ₹40."
+            ],
+            answer: "Sequential: (4,6) without capacity → (0,10) with sunk commitment. PYQ 2024: Both have dominant strategy ₹40; Nash Equilibrium = (₹40, ₹40) with payoff (200, 200).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Sequential (No Cap)", "$(B=4, A=6)$ — Enter & Accept", "Fighting pays $3 < 6$, so threat to fight is non-credible"],
+                ["Sequential (Sunk Cap)", "$(B=0, A=10)$ — Stay Out", "Sunk cap makes Fight pay $6 > 4$, deterring $B$ (+₹4 cr/mo for $A$)"],
+                ["PYQ 2024 ($2\\times 2$)", "NE $= (₹40, ₹40) = (200, 200)$", "Dominant strategy $₹40$ for both players (Prisoner's Dilemma)"]
+              ]
+            }
+          },
+          {
+            id: "me-q4", type: "mock", cat: "numerical",
+            source: "Final Class 02 Dec 2026", marks: "6m", topic: "Money Supply, Credit Creation & Budget Deficits",
+            title: "Credit Creation Multiplier & Government Budget Deficits",
+            prompt: "(A) Initial deposit ₹10,00,000 enters banks; reserve ratio = 10%. Find first loan, deposits after 1st redeposit, simple multiplier, and max deposits. (B) Given (₹): Rev Exp = 1,60,000; Rev Rec = 1,20,000; Tot Exp = 2,10,000; Non-debt Rec = 1,30,000; Interest = 60,000. Find Revenue, Fiscal & Primary Deficits.",
+            principle: "Money supply ($M_3 = M_1 + \\text{Time Deposits}$) is a STOCK variable; income/GDP is a FLOW. Simple multiplier $m = \\frac{1}{r}$ is a ceiling—cash leakage and excess reserves reduce actual credit. Never include borrowing in Non-debt Receipts.",
+            steps: [
+              "<strong>Part A — Step 1 (Reserves & First Loan):</strong> Required Reserve = 10% × 10,00,000 = ₹1,00,000. First Loan = 10,00,000 − 1,00,000 = ₹9,00,000.",
+              "<strong>Part A — Step 2 (After 1st Redeposit):</strong> Total deposits = ₹10,00,000 + ₹9,00,000 = ₹19,00,000.",
+              "<strong>Part A — Step 3 (Multiplier & Ceiling):</strong> Simple multiplier m = 1 / 0.10 = 10. Theoretical max deposits = 10 × ₹10,00,000 = ₹1,00,00,000 (₹1 crore).",
+              "<strong>Part B — Step 1 (Revenue Deficit):</strong> Rev Exp − Rev Rec = 1,60,000 − 1,20,000 = ₹40,000.",
+              "<strong>Part B — Step 2 (Fiscal Deficit):</strong> Tot Exp − Non-debt Rec = 2,10,000 − 1,30,000 = ₹80,000 (total borrowing needed).",
+              "<strong>Part B — Step 3 (Primary Deficit):</strong> Fiscal Deficit − Interest Payments = 80,000 − 60,000 = ₹20,000 (borrowing net of past interest burden)."
+            ],
+            answer: "Credit: Loan₁=₹9L, Round 1=₹19L, m=10, Max=₹1 Cr. Deficits: Rev=₹40,000, Fiscal=₹80,000, Primary=₹20,000.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Credit Multiplier", "$m = 10$, Max $= ₹1$ Cr", "$10\\%$ reserve leaves $90\\%$ lendable ($₹9\\text{L}$ loan $\\to ₹19\\text{L}$ Round 1)"],
+                ["Revenue Deficit", "$₹40,000$ ($160\\text{k}-120\\text{k}$)", "Routine revenue receipts fall short of revenue expenditure"],
+                ["Fiscal Deficit", "$₹80,000$ ($210\\text{k}-130\\text{k}$)", "Total borrowing requirement (excludes debt receipts)"],
+                ["Primary Deficit", "$₹20,000$ ($80\\text{k}-60\\text{k}$)", "Current-year borrowing pressure net of past interest payments"]
+              ]
+            }
+          },
+          {
+            id: "me-q5", type: "mock", cat: "numerical",
+            source: "Practice Set 1 Q11 + Mod 1–3 Q4", marks: "6m", topic: "Consumer/Producer Surplus & Batch vs. Sequential",
+            title: "CS/PS Triangles & Batch vs. Sequential Production",
+            prompt: "(A) Demand P_d = 100 − 2Q, Supply P_s = 20 + 2Q. Find Q*, P*, CS, PS, TS. (B) Jaipur unit plans batch output (1..6) with MC = 1000, 900, 875, 925, 985, 1100 and fixed P = ₹985. Build TC, TR, Profit and compare batch vs. sequential.",
+            principle: "$CS$ is the triangle below Demand and above $P^*$; $PS$ is the triangle above Supply and below $P^*$. Batch production evaluates total $\\pi = TR - TC$ across fixed lot sizes, while sequential production stops the instant $MC > P$.",
+            steps: [
+              "<strong>Part A — Step 1 (Equilibrium):</strong> Set 100 − 2Q = 20 + 2Q ⇒ 4Q = 80 ⇒ Q* = 20. Substitute back: P* = 100 − 2(20) = ₹60.",
+              "<strong>Part A — Step 2 (Surplus Triangles):</strong> Choke P = 100, min P_s = 20. CS = ½(100 − 60)×20 = ₹400; PS = ½(60 − 20)×20 = ₹400; Total Surplus = ₹800.",
+              "<strong>Part B — Step 1 (Cumulative TC & TR):</strong> TC(1)=1000, TC(2)=1900, TC(3)=2775, TC(4)=3700, TC(5)=4685, TC(6)=5785. TR(Q) = 985·Q: 985, 1970, 2955, 3940, 4925, 5910.",
+              "<strong>Part B — Step 2 (Profit π = TR − TC):</strong> π(1)=−15, π(2)=70, π(3)=180, π(4)=240, π(5)=240, π(6)=125.",
+              "<strong>Part B — Step 3 (Compare Modes):</strong> Batch peaks at Q=4 & Q=5 (tied at ₹240 because MC₅ = 985 = P adds 0 marginal profit). Sequential (unit-by-unit) stops at Q=0 because 1st unit MC=1000 > P=985!"
+            ],
+            answer: "Part A: Q*=20, P*=₹60, CS=₹400, PS=₹400, TS=₹800. Part B: Batch max π=₹240 at Q=4 or 5; Sequential produces 0.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Equilibrium & Surplus", "$Q^*=20, P^*=₹60, TS=₹800$", "$CS = \\frac{1}{2}(100-60)(20)=₹400$; $PS = \\frac{1}{2}(60-20)(20)=₹400$"],
+                ["Batch Peak (Set 1 Q11)", "$Q = 4$ or $5$ ($\\pi = ₹240$)", "$MC_5 = 985 = P$ adds $0$ marginal profit, creating a tie"],
+                ["Sequential Mode", "$Q = 0$ (stops before unit 1)", "1st unit $MC = 1,000 > P = 985$ (loses $₹15$ on unit 1)"]
+              ]
+            }
+          },
+          {
+            id: "me-q6", type: "pyq", cat: "case",
+            source: "PYQ Case Frameworks (EC3 Solutions)", marks: "6–8m", topic: "Case Mapping: Maruti Suzuki EV & Delhi Metro Airport Express",
+            title: "Case-Application Mapping Playbook",
+            prompt: "How do you map open-ended business cases (Maruti Suzuki EV launch; Delhi Metro Airport Express pricing/ridership) into Managerial Economics concepts for full marks?",
+            principle: "In open-ended ME case questions, always translate each operational cue into a named microeconomic concept, state the directional shift or equation, and tie it to a concrete managerial decision.",
+            steps: [
+              "<strong>Maruti EV — Charging Shortage:</strong> Complementary service → improving charging infrastructure shifts EV demand curve right.",
+              "<strong>Maruti EV — Irreversible Plant & Uncertain Demand:</strong> Real option → compare value of immediate investment vs. waiting for demand clarity.",
+              "<strong>Maruti EV — Large Plant & Low Utilization:</strong> Economies of scale / capacity risk → evaluate ATC at expected utilization, NOT rated capacity.",
+              "<strong>DMRC — High Fixed Infrastructure Cost:</strong> Operating leverage & Break-Even → compute required ridership volume and capacity utilization.",
+              "<strong>DMRC — Fare Change & Retail/Ads:</strong> Price Elasticity (revenue vs profit max) + Non-fare incremental revenue; train frequency = MB vs MC."
+            ],
+            answer: "Structure every case answer as: Business Signal → Named ME Concept → Analytical Direction / Graph → Managerial Recommendation.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Charging / Feeder Gap", "Complementary Service", "Improving charging/feeders shifts primary demand curve right"],
+                ["Irreversible Plant", "Real Option to Wait", "Compare immediate commitment vs. value of waiting for demand clarity"],
+                ["Low Utilization", "Economies of Scale / $ATC$", "Evaluate $ATC$ at expected utilization, never rated capacity"],
+                ["High Fixed Infra", "Operating Leverage & BEP", "Compute required ridership volume & non-fare incremental revenue"]
+              ]
+            }
+          },
+          {
+            id: "me-q7", type: "pyq", cat: "numerical",
+            source: "EC-3 PYQ (Q8 10m) + Transfer Variant", marks: "10m", topic: "Transfer Pricing (External & No External Market) + Joint Products",
+            title: "Transfer Pricing (Goalong/Boing External Market vs. No External Market) & Joint Products",
+            prompt: "(A) PYQ Q8 (10m — With Competitive External Market): Downstream clocks need Mainsprings at $P_{\\text{ext}} = 24$ (USD). Clocks demand $Q_c = 2000 - 10P_c$ ($MC_c = 14 + 0.033Q_c$); Mainsprings $MC_m = 4 + 0.005Q_m$. Find optimal clock output $Q_c^*$, mainspring output $Q_m^*$, transfer price, and external purchases/sales. (B) No External Market Variant: $P = 100 - Q$, $MC_d = 10 + Q$, $MC_u = 15 + Q$. (C) Joint Products: $MR_{\\text{main}} = 40 - Q$, $MR_{\\text{by}} = 10 - Q$, $MC_{\\text{joint}} = 20$.",
+            principle: "With a competitive external market, $P_T = P_{\\text{ext}}$ due to opportunity cost. Without an external market, vertically sum $MC_d + MC_u = MR$. For Joint Products, vertically sum $MR_1 + MR_2 = MC$ and dispose if $MR_{\\text{by}} < 0$.",
+            steps: [
+              "<strong>Part A — Step 1 (Transfer Price with External Market):</strong> Because a competitive external market exists at $P_{\\text{ext}} = 24$, set internal transfer price $P_T = P_{\\text{ext}} = \\text{USD }24$.",
+              "<strong>Part A — Step 2 (Upstream Supply):</strong> Set $MC_m = P_T \\implies 4 + 0.005Q_m = 24 \\implies 0.005Q_m = 20 \\implies Q_m^* = 4,000$ mainsprings.",
+              "<strong>Part A — Step 3 (Downstream Demand & Clocks):</strong> Invert clocks demand: $P_c = 200 - 0.1Q_c \\implies MR_c = 200 - 0.2Q_c$. Combined marginal cost for clocks = $MC_c + P_T = (14 + 0.033Q_c) + 24 = 38 + 0.033Q_c$. Set $MR_c = 38 + 0.033Q_c \\implies 0.233Q_c = 162 \\implies Q_c^* \\approx 695$ clocks (giving $P_c^* = 200 - 69.5 = \\text{USD }130.5$; note PYQ variant $Q_c = 4000 - 20P_c, MC_c = 2+0.015Q_c$ solves via the exact same $MR_c = MC_c + P_T$ steps!).",
+              "<strong>Part A — Step 4 (External Surplus/Deficit):</strong> Upstream makes $4,000$, downstream buys $Q_c^*$; surplus $(Q_m^* - Q_c^*)$ is sold externally at USD 24. (Never force internal self-sufficiency below or above $P_{\\text{ext}}$!)",
+              "<strong>Part B (No External Market):</strong> Vertically add division costs: $MC_{\\text{total}} = MC_d + MC_u = (10+Q) + (15+Q) = 25 + 2Q$. From $P = 100 - Q \\implies MR = 100 - 2Q$. Set $MR = MC_{\\text{total}} \\implies 100 - 2Q = 25 + 2Q \\implies 4Q = 75 \\implies Q^* = 18.75$ ($P^* = 81.25$). Transfer price = $MC_u(18.75) = 15 + 18.75 = \\text{USD }33.75$ (zero markup!).",
+              "<strong>Part C (Joint Products):</strong> Sum MR curves VERTICALLY at same Q: $MR_{\\text{total}} = (40 - Q) + (10 - Q) = 50 - 2Q$. Wait: check whether by-product MR ever drops negative! At $MC_{\\text{joint}} = 20$: $50 - 2Q = 20 \\implies Q^* = 15$. Check $MR_{\\text{by}}(15) = 10 - 15 = -5 < 0$, so dispose of by-product after unit $10$ (only count positive $MR_{\\text{by}} \\ge 0 \\implies$ for $Q > 10$, set $MR_{\\text{main}} = 40 - Q = 20 \\implies Q^* = 20$, selling $10$ units of by-product and disposing $10$!)."
+            ],
+            answer: "Ext Market: P_T = P_ext = $24, set MC_u = P_T and MR_d = MC_d + P_T. No Ext Market: MR = MC_d + MC_u gives Q* = 18.75, P_T = $33.75. Joint: vertically sum MR_total = MR_1 + MR_2 = MC (dispose by-product if MR_2 < 0).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["External Market", "$P_T = \\text{USD }24$ (or $28$)", "Upstream sets $MC_u = P_T$; Downstream sets $MR_d = MC_d + P_T$"],
+                ["No External Market", "$Q^*=18.75, P_T = \\text{USD }33.75$", "Zero internal markup; $P_T$ equals upstream $MC_u(Q^*)$"],
+                ["Joint Products", "$Q^* = 20$ (dispose $11$–$20$)", "By-product $MR_{\\text{by}} < 0$ above $Q=10$, so sell $10$ and dispose rest"]
+              ]
+            }
+          },
+          {
+            id: "me-q8", type: "pyq", cat: "numerical",
+            source: "EC-3 PYQ (Q9 10m + Q5 2m) & Asymmetric PD", marks: "10m + 2m", topic: "3rd-Degree Price Discrimination vs. Uniform Price",
+            title: "3rd-Degree Price Discrimination: Symmetry Trap vs. Asymmetric Profit Lift",
+            prompt: "(A) PYQ Q9 (10m) & Q5 (2m): Explain why airline weekday vs. weekend fares differ (Q5). Then solve: Market 1 has $Q_1 = 100 - 10P_1$, Market 2 has $Q_2 = 100 - 10P_2$? Compare Symmetry vs. Asymmetric: $Q_1 = 100 - P_1$, $Q_2 = 160 - 4P_2$, constant $MC = 4$ (Fixed cost = 0). Compute prices, quantities & profits under (i) 3rd-Degree PD and (ii) Uniform Pricing.",
+            principle: "Set $MR_1 = MR_2 = MC$: charge the HIGHER price to the LESS elastic (steeper) market. Symmetry Trap: if both markets have identical elasticities, 3rd-Degree PD collapses to uniform pricing with zero extra profit!",
+            steps: [
+              "<strong>Q5 Airline PD Intuition [2m]:</strong> Business weekday flyers have inelastic demand ($|E_d|$ low → pay higher fare); leisure weekend/advance bookers have elastic demand ($|E_d|$ high → get discounted fare), provided segments are separated and resale is prevented.",
+              "<strong>Symmetry Trap Check:</strong> If two segmented markets have IDENTICAL demand slopes/elasticities (e.g., both $Q_i = 100 - 10P_i$), setting $MR_1 = MR_2 = MC$ yields $P_1^* = P_2^*$ — PD gives ZERO extra profit over uniform pricing!",
+              "<strong>Part (i) Asymmetric 3rd-Degree PD — Market 1:</strong> Invert $Q_1 = 100 - P_1 \\implies P_1 = 100 - Q_1 \\implies MR_1 = 100 - 2Q_1$. Set $MR_1 = 4 \\implies Q_1 = 48$, $P_1 = 52$. Profit $\\pi_1 = (52 - 4)\\times 48 = ₹2,304$.",
+              "<strong>Part (i) Asymmetric 3rd-Degree PD — Market 2:</strong> Invert $Q_2 = 160 - 4P_2 \\implies P_2 = 40 - 0.25Q_2 \\implies MR_2 = 40 - 0.5Q_2$. Set $MR_2 = 4 \\implies Q_2 = 72$, $P_2 = 22$. Profit $\\pi_2 = (22 - 4)\\times 72 = ₹1,296$. Total PD profit = $2,304 + 1,296 = ₹3,600$.",
+              "<strong>Part (ii) Forced Uniform Pricing:</strong> Sum demands at same price (active in both where $P < 40$): $Q = Q_1 + Q_2 = (100 - P) + (160 - 4P) = 260 - 5P \\implies P = 52 - 0.2Q \\implies MR = 52 - 0.4Q$. Set $52 - 0.4Q = 4 \\implies Q = 120$, $P = 52 - 24 = ₹28$. Uniform profit = $(28 - 4)\\times 120 = ₹2,880$.",
+              "<strong>Check Boundary & Gain:</strong> At $P = 28$, both markets buy ($Q_1 = 72 > 0, Q_2 = 48 > 0$). 3rd-Degree PD raises profit by $3,600 - 2,880 = +₹720$ (+25%) by charging $₹52$ to inelastic Market 1 and $₹22$ to elastic Market 2."
+            ],
+            answer: "Identical elasticities collapse PD to uniform price; for asymmetric Market 1 (P₁=₹52, Q₁=48) & Market 2 (P₂=₹22, Q₂=72), PD earns ₹3,600 vs Uniform ₹2,880 (+₹720).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Market 1 (Inelastic)", "$P_1^*=₹52, Q_1^*=48, \\pi_1=₹2,304$", "Lower $|E_d|$ supports higher markup above $MC=4$"],
+                ["Market 2 (Elastic)", "$P_2^*=₹22, Q_2^*=72, \\pi_2=₹1,296$", "Higher $|E_d|$ gets discounted price to capture volume"],
+                ["Uniform vs. PD Lift", "$\\pi_{\\text{PD}}=₹3,600$ vs $₹2,880$", "Segmentation adds $+₹720$ ($+25\\%$) profit over uniform $P^*=₹28$"]
+              ]
+            }
+          },
+          {
+            id: "me-q9", type: "mock", cat: "numerical",
+            source: "Practice Test PT-Q1 & PT-Q2 (Horizon Trap!)", marks: "8m", topic: "Constant-Elasticity LR Monopoly vs. Perfect Comp Supply Price",
+            title: "MMMT Long-Run Monopoly (Ignore SRTC!) & Spray-Tap Minimum Supply Price",
+            prompt: "(A) PT-Q2 (MMMT): Demand is $Q = 10,000 / P^2$ ($|E_p| = 2$). Costs: $SRTC = 2,000 + 5Q$ and $LRTC = 6Q$. Find (i) Long-Run optimal price $P^*$ & quantity $Q^*$, (ii) Long-Run profit, and whether MMMT should shut down in LR. (B) PT-Q1 (PC Spray Taps): $MC = 260 + 0.4Q$, market price $P = ₹1,560$. Find optimal Q and minimum price needed to supply $Q = 3,000$ and $Q = 3,400$ units.",
+            principle: "HORIZON TRAP: In a LONG-RUN question, IGNORE $SRTC$ completely—use only $LRTC$ ($LRMC = LRAC$). In Perfect Competition, the short-run supply curve IS $MC$ above $\\min AVC$.",
+            steps: [
+              "<strong>Part A — Step 1 (Horizon Trap!):</strong> Question asks for the <strong>LONG RUN</strong> → IGNORE $SRTC = 2000 + 5Q$ completely! Use only $LRTC = 6Q \\implies LRMC = 6$ and $LRAC = 6$.",
+              "<strong>Part A — Step 2 (Constant Elasticity & Markup Rule):</strong> Write demand as $Q = 10,000 P^{-2} \\implies |E_p| = 2$. Use Lerner markup formula: $\\frac{P - MC}{P} = \\frac{1}{|E_p|} \\implies P^* = \\frac{LRMC}{1 - 1/|E_p|} = \\frac{6}{1 - 1/2} = \\text{USD }12$.",
+              "<strong>Part A — Step 3 (Quantity & LR Profit):</strong> $Q^* = 10,000 / 12^2 = 10,000 / 144 \\approx 69.44$ shirts. LR Profit $\\pi = (P^* - LRAC)Q^* = (12 - 6) \\times 69.44 = +\\text{USD }416.67 > 0$. Since $P = 12 > LRAC = 6$, DO NOT shut down!",
+              "<strong>Part B (PC Optimal Q & Min Price):</strong> Set $P = MC \\implies 1,560 = 260 + 0.4Q \\implies 0.4Q = 1,300 \\implies Q^* = 3,250$ taps. Remember PC short-run supply curve IS $MC$ (above $AVC$): min price for $3,000$ units = $260 + 0.4(3000) = ₹1,460$; min price for $3,400$ units = $260 + 0.4(3400) = ₹1,620$."
+            ],
+            answer: "MMMT Long Run: P* = $12, Q* = 69.44, π = +$416.67 (Stay open; ignore SRTC!). PC Spray Taps: Q* = 3,250; min prices ₹1,460 (3000 units) & ₹1,620 (3400 units).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["MMMT LR Price & Q", "$P^* = \\$12,\\; Q^* = 69.44$", "Lerner markup $\\frac{6}{1 - 1/2} = \\$12$; $Q = 10,000/12^2$"],
+                ["MMMT LR Profit", "$\\pi_{LR} = +\\$416.67 > 0$", "Since $P^* (\\$12) > LRAC (\\$6)$, stay open in the Long Run"],
+                ["PC Spray Taps", "$Q^*=3,250$; $₹1,460$ / $₹1,620$", "Read min supply prices directly off $MC = 260 + 0.4Q$"]
+              ]
+            }
+          },
+          {
+            id: "me-q10", type: "mock", cat: "numerical",
+            source: "Practice Test PT-Q4 & Oligopoly Quiz Q11–Q12", marks: "8m", topic: "3×3 Multiple Nash Equilibria & Iterative Elimination",
+            title: "3×3 Payoff Matrix (Multiple Equilibria PT-Q4) & Iterative Dominance (Quiz Q12)",
+            prompt: "Practice Test PT-Q4 (Left Table): Two firms choose Product A, B, or C simultaneously—find ALL pure-strategy Nash Equilibria! Quiz Q12 (Right / Extra): A & B choose Low/Med/High ad budget—find the outcome by Iterative Elimination of Dominated Strategies and explain why (High, High) earning 6 for A is never reached.",
+            table: {
+              headers: ["PT-Q4: Firm 1 \\ Firm 2", "Product A", "Product B", "Product C"],
+              rows: [
+                ["Product A", "-10, -10", "5, 10", "10, 20"],
+                ["Product B", "10, 5", "20, 20", "5, 15"],
+                ["Product C", "20, 10", "15, 5", "-30, -30"]
+              ]
+            },
+            principle: "Never stop after finding the first Nash Equilibrium in a $3\\times 3$ matrix—sweep EVERY column and EVERY row. In Iterative Dominance, eliminate strictly dominated strategies round-by-round.",
+            steps: [
+              "<strong>PT-Q4 — Step 1 (Firm 1 Best Responses in each COLUMN):</strong> Col A max(−10, 10, 20) → Row C (20). Col B max(5, 20, 15) → Row B (20). Col C max(10, 5, −30) → Row A (10).",
+              "<strong>PT-Q4 — Step 2 (Firm 2 Best Responses in each ROW):</strong> Row A max(−10, 10, 20) → Col C (20). Row B max(5, 20, 15) → Col B (20). Row C max(10, 5, −30) → Col A (10).",
+              "<strong>PT-Q4 — Step 3 (THREE Pure-Strategy Nash Equilibria!):</strong> Cells where BOTH best responses intersect are <strong>(A, C) = (10, 20)</strong>, <strong>(B, B) = (20, 20)</strong>, AND <strong>(C, A) = (20, 10)</strong>! Trap: never stop after finding the first equilibrium—check every single column and row.",
+              "<strong>Quiz Q12 — Iterative Dominance Setup:</strong> Payoffs (A, B): Low row=[(4,3),(2,5),(1,1)]; Med row=[(5,2),(3,4),(2,0)]; High row=[(1,1),(0,2),(6,0)]. First check B's cols: B's Med col [5,4,2] strictly dominates High col [1,0,0] → drop B=High. Now with B∈{Low,Med}, check A's rows: Med row [5,3] strictly dominates BOTH Low [4,2] and High [1,0] → A plays Med! Against A=Med, B compares Low (2) vs Med (4) → B plays Med. Final NE = <strong>(Med, Med) with (3, 4)</strong>. A never gets 6 at (High, High) because rational B will NEVER play High!"
+            ],
+            answer: "PT-Q4: THREE pure NEs: (A, C), (B, B), and (C, A). Quiz Q12: Iterative elimination drops B=High, then A=Low/High → unique outcome (Med, Med) paying (3, 4).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["PT-Q4 ($3\\times 3$)", "3 Pure NEs: $(A,C), (B,B), (C,A)$", "Symmetric best responses intersect at three cells"],
+                ["Quiz Q12 Round 1–2", "Drop $B=\\text{High}$, then $A=\\text{Low,High}$", "Rational $B$ never plays High, so $A$ never reaches $(H,H)=6$"],
+                ["Quiz Q12 Outcome", "$(\\text{Med}, \\text{Med}) = (3, 4)$", "Unique surviving equilibrium after iterative elimination"]
+              ]
+            }
+          },
+          {
+            id: "me-q11", type: "mock", cat: "numerical",
+            source: "M5 Challenge Probs 7 & 8 (Coimbatore Mill & Mysuru Unit)", marks: "8–10m", topic: "Cobb-Douglas Fixed-Capital Hiring & Least-Cost Input Mix",
+            title: "Cobb-Douglas Optimal Hiring (Fixed K) & Least-Cost K/L Rebalancing",
+            prompt: "(A) Challenge Prob 7 (Mysuru Agarbatti): $Q = 6 K^{0.5} L^{0.5}$ with $K = 16$ fixed ($Q = 24\\sqrt{L}$), $P = ₹150$/box, wage $w = ₹450$/day, machine cost $= ₹3,000$/day. Check $L \\in \\{4, 9, 16, 25, 36\\}$: find best $L$ and profit, then re-solve if $P$ drops to $₹120$. (B) Challenge Prob 8 (Coimbatore Textile): $Q = 10 K^{0.5} L^{0.5}$ target $Q = 2,000$ m/day; $r = ₹1,600$, $w = ₹400$. Current mix $K = 200, L = 200$. Find least-cost $(K^*, L^*)$ and daily savings.",
+            principle: "With fixed $K$, hire labor while $MRP_L = P \\times MP_L \\ge w$ and verify discrete $\\pi(L)$. For least-cost input mix with $Q = AK^\\alpha L^\\beta$, use the tangency shortcut $\\frac{K}{L} = \\frac{\\alpha}{\\beta}\\cdot\\frac{w}{r}$ and substitute into $Q$.",
+            steps: [
+              "<strong>Part A — Step 1 (Outputs & Profits at $P = ₹150$):</strong> $Q(4)=48, Q(9)=72, Q(16)=96, Q(25)=120, Q(36)=144$. Stepwise $MP_L$: $(72-48)/5=4.8$, $24/7=3.43$, $24/9=2.67$, $24/11=2.18$. Stepwise $MRP_L = 150 \\times MP_L$: $₹720, ₹514, ₹400, ₹327$. Stop hiring where $MRP_L \\ge ₹450 \\implies$ optimal $L = 16$ workers? WAIT—check profit! $\\pi(9) = 150(72) - 450(9) - 3000 = ₹3,750$; $\\pi(16) = 150(96) - 450(16) - 3000 = 14400 - 7200 - 3000 = ₹4,200$; $\\pi(25) = 150(120) - 450(25) - 3000 = 18000 - 11250 - 3000 = ₹3,750$! Peak profit at $L = 16$ ($₹4,200$)!",
+              "<strong>Part A — Step 2 (Price Cut to $₹120$):</strong> Check exact derivative $MRP_L = 120 \\cdot (12 / \\sqrt{L}) = 450 \\implies \\sqrt{L} = 1440/450 = 3.2 \\implies L \\approx 10.24$. Among discrete steps $L=9$ gives $\\pi = 120(72) - 450(9) - 3000 = ₹1,590$ (vs $120(96)-7200-3000 = ₹1,320$ at $L=16$), so cut hiring to $L = 9$!",
+              "<strong>Part B — Step 1 (Audit Current $K=200, L=200$):</strong> $Q = 10\\sqrt{200\\cdot 200} = 2,000$ m; Daily cost $= 1600(200) + 400(200) = ₹4,00,000$. Using Cobb-Douglas elasticities: $MP_L = 0.5(Q/L) = 5$, $MP_K = 0.5(Q/K) = 5$. Output per rupee: Labour $= 5/400 = 0.0125 >$ Capital $= 5/1600 = 0.003125 \\implies$ shift strongly toward Labour!",
+              "<strong>Part B — Step 2 (Least-Cost Tangency Derivation):</strong> $\\frac{MP_L}{w} = \\frac{MP_K}{r} \\implies \\frac{0.5 Q/L}{w} = \\frac{0.5 Q/K}{r} \\implies \\frac{K}{L} = \\frac{w}{r} = \\frac{400}{1600} = \\frac{1}{4} \\implies L = 4K$. Substitute into $Q = 10 K^{0.5} (4K)^{0.5} = 20K = 2,000 \\implies K^* = 100$ machines, $L^* = 400$ workers!",
+              "<strong>Part B — Step 3 (New Cost & Savings):</strong> New Cost $= 1600(100) + 400(400) = 1,60,000 + 1,60,000 = ₹3,20,000$/day — saving <strong>$₹80,000$/day</strong>!"
+            ],
+            answer: "Mysuru Fixed-K: L*=16 (π=₹4,200) at P=₹150, drops to L*=9 (π=₹1,590) at P=₹120. Coimbatore Mill: K*=100, L*=400 saves ₹80,000/day (if r drops to ₹400, K*=L*=200).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Mysuru ($P=₹150$)", "$L^* = 16$ workers ($\\pi = ₹4,200$)", "$MRP_L = 150(12/\\sqrt{16}) = 450 = w$"],
+                ["Mysuru ($P=₹120$)", "Cut to $L = 9$ ($\\pi = ₹1,590$)", "Exact $L^* = 10.24$; discrete grid peaks at $L=9$ vs $L=16$ ($₹1,320$)"],
+                ["Coimbatore Mix", "$K^*=100, L^*=400$ ($₹3.2\\text{L}$/day)", "Rebalancing from $(200,200)$ saves $₹80,000$/day ($20\\%$)"]
+              ]
+            }
+          },
+          {
+            id: "me-q12", type: "mock", cat: "numerical",
+            source: "Practice Test PT-Q5 & PT-Q6 (Forecasting + Regression Unit Trap)", marks: "10m", topic: "MA, Exp Smoothing, RMSE & Regression Unit Scaling",
+            title: "Time-Series Accuracy (3-MA, 5-MA, Exp Smoothing, RMSE) & Regression Unit Trap",
+            prompt: "(A) PT-Q5: Actual sales (2016–2025): 100, 120, 110, 130, 140, 150, 160, 155, 170, 180. Find 2026 forecast using (1) 3-yr MA, (2) 5-yr MA, (3) Exp Smoothing (α=0.3, F_2017=100), (4) Naïve; and (5) compute 3-yr MA RMSE over 2019–2025. (B) PT-Q6: Regression $Y = 50 + 4X_1 - 3X_2$ where $Y$ = revenue (₹ thousands), $X_1$ = ad spend (₹ thousands), $X_2$ = price (₹). Predict $Y$ when Ad spend = ₹10,000 and Price = ₹20!",
+            principle: "Naïve Forecast: $F_{t+1} = A_t$ (Prof. confirmed quiz key fix!). Moving Averages always lag persistent upward trends. In multiple regression, convert raw inputs into the exact table units before substituting.",
+            steps: [
+              "<strong>PT-Q5 (1–2) Moving Averages for 2026:</strong> 3-yr MA = $(155+170+180)/3 = 168.33$. 5-yr MA = $(150+160+155+170+180)/5 = 163.00$.",
+              "<strong>PT-Q5 (3–4) Exp Smoothing & Naïve:</strong> Iterate $F_{t+1} = 0.3 A_t + 0.7 F_t$ starting $F_{2017}=100$: $F_{18}=106, F_{19}=107.2, F_{20}=114.04, F_{21}=121.83, F_{22}=130.28, F_{23}=139.20, F_{24}=143.94, F_{25}=151.76 \\implies F_{2026} = 0.3(180)+0.7(151.76) = 160.23$. Naïve: $F_{2026} = A_{2025} = 180$!",
+              "<strong>PT-Q5 (5) 3-yr MA RMSE (2019–2025, n=7):</strong> 3-MA forecasts for 2019..2025 are $[110, 120, 126.67, 140, 150, 155, 161.67]$ against actuals $[130, 140, 150, 160, 155, 170, 180]$ → errors $[20, 20, 23.33, 20, 5, 15, 18.33] \\implies \\sum e^2 = 1,625.56 \\implies \\text{RMSE} = \\sqrt{1625.56/7} = 15.23$ units. (Notice MA ALWAYS lags upward trends!)",
+              "<strong>PT-Q6 Unit-Scaling Trap Check:</strong> Ad spend is <strong>₹10,000</strong>, and $X_1$ is defined in <strong>₹ thousands</strong> → plug $X_1 = 10$ (NOT $10,000$!). Price $X_2 = 20$. Then $\\hat{Y} = 50 + 4(10) - 3(20) = 50 + 40 - 60 = 30$ thousand = <strong>₹30,000</strong>. Negative price coefficient (−3) follows Law of Demand ($|E_p| > 1$ cuts TR when price rises)."
+            ],
+            answer: "PT-Q5: 3-MA=168.33, 5-MA=163.00, ExpSm=160.23, Naïve=180, RMSE=15.23. PT-Q6: Plug X₁=10 (thousands!) → Ŷ = 30k = ₹30,000.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["2026 Forecasts", "3-MA $168.33$, 5-MA $163$, Naïve $180$", "Naïve tracks upward trend closest; ExpSm $(\\alpha=0.3) = 160.23$"],
+                ["3-MA RMSE (2019–25)", "$\\text{RMSE} = 15.23$ units", "$\\sqrt{1,625.56 / 7} = 15.23$ across 7 forecast periods"],
+                ["PT-Q6 Unit Trap", "$X_1 = 10 \\implies \\hat{Y} = ₹30,000$", "Ad spend $₹10,000$ in $₹\\text{'000}$ units is $X_1 = 10$ (not $10,000$!)"]
+              ]
+            }
+          },
+          {
+            id: "me-q13", type: "mock", cat: "numerical",
+            source: "M6 Bank Q6, Q7, Q10 & Mod 1–3 Tax Split Trap", marks: "6–8m", topic: "Economic vs Accounting Profit, Min ATC, JIT Rate & Unbalanced Tax",
+            title: "M6 Classic Traps: Implicit Costs (Mr. Gupta), Quadratic min ATC, JIT Break-Even & Tax Split",
+            prompt: "(A) M6-Q7: Sales ₹60L, direct cloth+staff+bills = ₹47L. Implicit foregone rent = ₹6L, artisan salary = ₹8L, own capital = ₹40L @ 7% FD. Compute accounting vs. economic profit. (B) M6-Q6: $TC = 270 + 30Q + 0.3Q^2$ (₹ thousand). Find $Q$ minimizing ATC and verify $MC = ATC$. (C) M6-Q10: JIT cuts inventory by ₹18 cr, raises annual part cost by ₹1.4 cr; find break-even interest rate. (D) Unequal Slope Tax: $P_d = 100 - 3Q$, $P_s = 20 + Q$, tax $t = ₹8$.",
+            principle: "Economic Profit $=$ Accounting Profit $-$ Implicit Opportunity Costs. Quadratic $\\min ATC$ occurs at $MC = ATC$. Under a specific tax $t$, the steeper (more inelastic) curve bears the larger share of the burden.",
+            steps: [
+              "<strong>Part A (Accounting vs Economic Profit):</strong> Accounting profit $= 60 - (35+9+3) = +₹13$ lakh. Implicit costs $= 6 + 8 + (0.07 \\times 40) = 16.8$ lakh. Economic profit $= 13 - 16.8 = -₹3.8$ lakh (books look profitable, yet he loses ₹3.8L vs next-best options!).",
+              "<strong>Part B (Min ATC for Quadratic TC):</strong> $ATC(Q) = \\frac{270}{Q} + 30 + 0.3Q$. Set $d(ATC)/dQ = -\\frac{270}{Q^2} + 0.3 = 0 \\implies Q^2 = 900 \\implies Q^* = 30$ tonnes! At $Q=30$, $ATC = 9 + 30 + 9 = 48$, $MC = 30 + 0.6(30) = 48$ ($MC = ATC$ ✓).",
+              "<strong>Part C (Lomax JIT Interest Threshold):</strong> Annual savings $= r \\times 18 \\ge 1.4 \\implies r^* = 1.4 / 18 = 7.78\\%$. At 12% borrowing cost, savings $= 2.16 - 1.40 = +₹0.76$ cr/yr; below $7.78\\%$, JIT stops paying off.",
+              "<strong>Part D (Unequal Slope Tax Incidence):</strong> Pre-tax: $100 - 3Q = 20 + Q \\implies Q=20, P=40$. Post-tax wedge $P_d - P_s = 8 \\implies (100 - 3Q) - (20 + Q) = 8 \\implies 4Q = 72 \\implies Q' = 18$. Buyer pays $100 - 54 = ₹46$ (+₹6 burden!); seller keeps $20 + 18 = ₹38$ (−₹2 burden!). Demand slope $3\\times$ steeper → buyers bear $3/4$ of tax!"
+            ],
+            answer: "Mr. Gupta Econ π = −₹3.8L; Quadratic min ATC at Q=30 (MC=ATC=48); JIT break-even r = 7.78%; Steeper demand pays ₹6 vs supply ₹2 of ₹8 tax.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Mr. Gupta Profit", "Acct $+₹13\\text{L}$ | Econ $-₹3.8\\text{L}$", "$₹16.8\\text{L}$ implicit rent, salary & $7\\%$ capital interest"],
+                ["Quadratic $\\min ATC$", "$Q^* = 30$ tonnes ($MC=ATC=48$)", "$\\frac{d(ATC)}{dQ} = -\\frac{270}{Q^2} + 0.3 = 0 \\implies Q^* = 30$"],
+                ["Lomax JIT Rate", "$r^* = 7.78\\%$ ($1.4/18$)", "JIT saves $+₹0.76$ cr/yr at $12\\%$ cost; loses below $7.78\\%$"],
+                ["Unbalanced Tax $₹8$", "Buyer $+₹6$ ($75\\%$) | Seller $-₹2$ ($25\\%$)", "Demand slope ($-3$) is $3\\times$ steeper than supply ($+1$)"]
+              ]
+            }
+          }
+        ]
+      },
+
+      aml: {
+        name: "Applied Machine Learning & Deep Learning",
+        accent: "var(--aml-accent)",
+        soft: "var(--aml-soft)",
+        blueprintTitle: "Confirmed 2 + 2 + 1 Question Design (8 × 5 Marks = 40 Marks)",
+        blueprintDesc: "Likely split: 2 Pre-Midterm + 6 Post-Midterm questions. Every 5m question tests: Conceptual Understanding (2m) + Table/Constraint Application (2m) + Higher-Order Recommendation (1m). Always apply hard business/capacity/leakage constraints BEFORE picking the highest metric!",
+        priorities: [
+          "S07–S08: Assoc Rules, RecSys & XAI",
+          "S09–S10: ANN/Calibration & CNN/Transfer",
+          "S11: Time Series & Leakage-Safe Split",
+          "S13–S14: Transformers, NLP & LLM/RAG",
+          "S15: AutoML, MLOps & PSI Drift",
+          "S16+: Ethics, Bias, Contestability & RACI",
+          "Pre-Mid: Regression & Clustering"
+        ],
+        topics: [
+          { id: "aml-1", num: "S01–S02", badge: "core", title: "Problem Framing, Leakage & Regression Metrics", body: "Residual $= \\text{Actual} - \\text{Predicted}$ ($+$ = underestimation, $-$ = overestimation). RMSE penalizes large errors more than MAE because errors are squared before averaging. Ridge ($L_2$) shrinks coefficients to curb variance.", formula: "$\\text{MAE} = \\frac{1}{n}\\sum|y-\\hat{y}|$ &nbsp;|&nbsp; $\\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum(y-\\hat{y})^2}$ &nbsp;|&nbsp; $R^2 = 1 - \\frac{SSE}{SST}$", trap: "Trap: Never include post-decision variables (target leakage) or unique IDs as predictors." },
+          { id: "aml-2", num: "S05–S06", badge: "core", title: "Clustering (K-Means vs DBSCAN) & Scaling", body: "Distance-based clustering requires feature scaling ($z$-score / min-max) so large-scale monetary features don't dominate. Silhouette $\\in [-1, 1]$ measures cohesion vs separation. DBSCAN finds arbitrary shapes & flags noise.", formula: "$s(i) = \\frac{b(i) - a(i)}{\\max(a(i), b(i))}$", trap: "Trap: Higher Silhouette with Customer_ID or post-campaign leakage is INVALID—reject immediately!" },
+          { id: "aml-3", num: "S07", badge: "high", title: "Association Rules (Apriori) & Recommendation Systems", body: "Confidence is directional because its denominator changes ($P(A)$ vs $P(B)$); Lift is symmetric! Item-based Collaborative Filtering complements rules with personalized history.", formula: "$\\text{Supp}(A\\to B)=P(A\\cap B)$ &nbsp;|&nbsp; $\\text{Conf}=P(B\\mid A)$ &nbsp;|&nbsp; $\\text{Lift}=\\frac{P(A\\cap B)}{P(A)P(B)}$", trap: "Trap: High confidence (e.g. Bread→Milk 82%) can still have Lift ≈ 1.08 (no real association)!" },
+          { id: "aml-4", num: "S08 & S16+", badge: "prof", title: "Evaluation, Calibration, XAI (SHAP/LIME) & Contestability", body: "Final Lecture: Interpretability (inherently transparent like linear/shallow trees, preferred in BFSI/healthcare) $\\neq$ Explainability (post-hoc SHAP, LIME). Contestability lets affected users challenge automated decisions.", formula: "$E[\\text{Net Saving}] = P(\\text{fail}) \\times \\text{Eff} \\times \\text{Cost}_{\\text{fail}} - \\text{Cost}_{\\text{int}}$", trap: "Trap: Prediction ≠ Decision Policy ≠ Causal Impact. Probability alone never dictates action without threshold, cost, and capacity!" },
+          { id: "aml-5", num: "S09", badge: "high", title: "ANN / MLP, ReLU Activation & Calibration Error", body: "ReLU introduces non-linearity in hidden layers without vanishing positive gradients. Calibration checks whether predicted $P=0.50$ actually fails $50\\%$ of the time (ECE / Brier score).", formula: "$\\text{ReLU}(z) = \\max(0, z)$ &nbsp;|&nbsp; $\\text{Brier} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - y_i)^2$", trap: "Trap: An ANN with high ROC-AUC (0.84) can still be poorly calibrated (0.09) or exceed daily review capacity!" },
+          { id: "aml-6", num: "S10 & S12", badge: "high", title: "CNN Vision & Transfer Learning under Limited Labels", body: "Classification = whole image label; Detection = bounding boxes; Segmentation = pixel-level mask. Frozen feature extraction keeps backbone fixed; fine-tuning updates pretrained weights; negative transfer hurts target.", formula: "$\\text{Total Cost} = (\\text{Review Cases} \\times c_{\\text{rev}}) + (\\text{Unreviewed Errors} \\times c_{\\text{err}})$", trap: "Trap: Highest accuracy (95.2%) fails if review queue exceeds human capacity or training effort is prohibitive." },
+          { id: "aml-7", num: "S11", badge: "prof", title: "Time-Series Forecasting & Leakage-Safe Validation", body: "NEVER random-split time series (leaks future into past). Fit scalers ($\\mu, \\sigma$) ONLY on training data, then freeze for val/test. Simple baselines (Last Value) often beat complex LSTM/GRU on locked test.", formula: "$\\text{Train (oldest)} \\to \\text{Validation (middle)} \\to \\text{Locked Test (newest)}$", trap: "Trap: Validation winner (LSTM) may overfit validation noise and lose to Last Value on locked test!" },
+          { id: "aml-8", num: "S13–S14", badge: "prof", title: "NLP, TF-IDF, Transformers (Q-K-V) & LLM/RAG Security", body: "Tokens $\\to$ embeddings + positional encoding $\\to$ Self-Attention. BERT = bidirectional encoder; GPT = autoregressive decoder. Final Lecture: LLM Prompt Injection, Vendor Governance, Minimize Data Collection.", formula: "$\\text{Attention}(Q,K,V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$", trap: "Trap: Character TF-IDF often beats heavy Transformers when recall/false-hold/queue constraints are tight." },
+          { id: "aml-9", num: "S15–S16", badge: "prof", title: "AutoML, MLOps, Drift (PSI) & AI Governance (RACI)", body: "Grid search vs Random search vs Bayesian optimization. Data drift = $P(X)$ shifts (track via PSI); Concept drift = $P(Y\\mid X)$ shifts. Governance: Model Card, Impact Assessment, Risk Register, RACI.", formula: "$\\text{PSI} = \\sum (\\text{Actual}\\% - \\text{Expected}\\%) \\ln\\left(\\frac{\\text{Actual}\\%}{\\text{Expected}\\%}\\right)$", trap: "Trap: Law (binding statutory mandate) ≠ Guidance (non-binding framework); Risk Appetite ≠ Risk Tolerance." }
+        ],
+        cheats: [
+          { title: "Residual Direction", val: "$\\text{Residual} = y - \\hat{y} \\;(+ = \\text{underest.})$" },
+          { title: "Lift Symmetry", val: "$\\text{Lift}(A\\to B) = \\frac{P(A\\cap B)}{P(A)P(B)} = \\text{Lift}(B\\to A)$" },
+          { title: "Expected Net Value", val: "$E[\\text{Save}] = P(\\text{fail})\\cdot\\text{Eff}\\cdot C_{\\text{fail}} - C_{\\text{int}}$" },
+          { title: "Brier Score", val: "$\\frac{1}{N}\\sum (p_i - y_i)^2 \\;\\text{[Lower = better]}$" },
+          { title: "Self-Attention (Q-K-V)", val: "$\\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$" },
+          { title: "PSI Drift Thresholds", val: "$<0.10\\text{ OK} \\mid 0.10\\text{--}0.25\\text{ Watch} \\mid >0.25\\text{ Retrain}$" },
+          { title: "4-Step Table Rule", val: "1. Constraints $\\to$ 2. Leakage $\\to$ 3. Trade-offs $\\to$ 4. Rec" },
+          { title: "Governance Trio", val: "Model Card + Impact Assessment + Risk Register" }
+        ],
+        questions: [
+          {
+            id: "aml-q1", type: "mock", cat: "numerical",
+            source: "EC3 Mock Paper 1 · Q1 (Pre-Midterm)", marks: "5m (2+2+1)", topic: "Regression Evidence & Business Error",
+            title: "Question 1 — HomeValue: Regression Evidence and Business Error",
+            prompt: "HomeValue estimates residential property prices. Management is particularly concerned about severe underestimation of premium properties because it can create poor reserve and negotiation decisions. Residual is defined as Actual Price − Predicted Price.<br><br><strong>(a)</strong> Expand MAE, RMSE and R². Explain residual direction and why RMSE may exceed MAE. [2 marks]<br><strong>(b)</strong> Interpret the table by combining overall error, severe underestimation and generalisation. Do not select using one metric only. [2 marks]<br><strong>(c)</strong> Recommend one model and one segment-level monitoring control. [1 mark]",
+            table: {
+              headers: ["Model", "Test MAE (₹ lakh)", "Test RMSE (₹ lakh)", "R²", "Premium Underest. >₹50L", "Training–Test Gap"],
+              rows: [
+                ["Linear Regression", "34", "49", "0.90", "18%", "Small"],
+                ["Ridge Regression", "33", "46", "0.91", "12%", "Small"],
+                ["Decision Tree Regressor", "31", "58", "0.86", "25%", "Large"],
+                ["Random Forest Regressor", "29", "44", "0.92", "10%", "Moderate"]
+              ]
+            },
+            principle: "Follow the 4-Step Table Rule: (1) Define metrics & residual direction, (2) Check overfitting (train–test gap) & tail-risk ($\\text{RMSE}$ vs $\\text{MAE}$), (3) Balance business impact against model complexity, (4) Recommend + add segment monitoring.",
+            steps: [
+              "<strong>(a) Definitions & Residual Direction [2 marks]:</strong> <strong>MAE</strong> = Mean Absolute Error; <strong>RMSE</strong> = Root Mean Squared Error; <strong>$R^2$</strong> = Coefficient of Determination (proportion of variance explained). With $\\text{Residual} = \\text{Actual} - \\text{Predicted}$, a <em>positive</em> residual means underestimation (predicted too low) and a <em>negative</em> residual means overestimation. RMSE exceeds MAE whenever large errors exist because errors are squared before averaging, giving heavy weight to tail outliers.",
+              "<strong>(b) Multi-Metric Table Interpretation [2 marks]:</strong> <em>Decision Tree</em> has decent MAE (31) but worst RMSE (58), lowest $R^2$ (0.86), worst severe underestimation (25%), and a Large train–test gap (overfitting). <em>Ridge Regression</em> improves over Linear Regression (RMSE 46 vs 49, tail underestimation 12% vs 18%, Small gap). <em>Random Forest</em> leads on overall accuracy (MAE 29, RMSE 44, $R^2 = 0.92$) and cuts severe underestimation to 10% with a Moderate gap.",
+              "<strong>(c) Recommendation & Control [1 mark]:</strong> Recommend <strong>Random Forest Regressor</strong> (or Ridge if strict linear interpretability is required) paired with a <strong>segment-level monitoring control</strong> tracking 90th-percentile error and underestimation rate >₹50L specifically on premium-tier properties."
+            ],
+            answer: "Select Random Forest Regressor (MAE 29, RMSE 44, R² 0.92, 10% severe underestimation) with premium-segment tail-error monitoring.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Residual Direction", "$\\text{Actual} - \\text{Predicted} > 0$", "Positive residual = underestimation (hurts premium reserve pricing)"],
+                ["Decision Tree", "Rejected (RMSE 58, 25% tail, Large gap)", "Lowest $R^2$ (0.86) and severe overfitting despite low MAE (31)"],
+                ["Random Forest", "Recommended (MAE 29, RMSE 44, $R^2$ 0.92)", "Lowest severe underestimation (10%) with moderate complexity"],
+                ["Control Added", "Premium-tier tail-error monitor", "Tracks 90th-percentile error & underestimation rate on high-value homes"]
+              ]
+            }
+          },
+          {
+            id: "aml-q2", type: "mock", cat: "case",
+            source: "EC3 Mock Paper 1 · Q2 (Pre-Midterm)", marks: "5m (2+2+1)", topic: "Feature Validity, Tuning & Segmentation",
+            title: "Question 2 — ShopSphere: Feature Validity, Tuning and Actionable Segmentation",
+            prompt: "ShopSphere wants four stable customer segments for different campaigns. It tests feature sets and clustering solutions. Customer_ID is unique, Post_Campaign_Response is recorded after the proposed decision date, and Recency, Frequency and Monetary Value are available at decision time.<br><br><strong>(a)</strong> Expand RFM and DBSCAN. Distinguish a valid predictor, an identifier and target leakage. Explain why scaling matters for distance-based clustering. [2 marks]<br><strong>(b)</strong> Reject invalid solutions and compare the remaining segmentations using silhouette, stability, size, noise and interpretability. [2 marks]<br><strong>(c)</strong> Recommend one solution for broad campaigns and explain when DBSCAN would instead be preferred. [1 mark]",
+            table: {
+              headers: ["Solution", "Features used", "Silhouette", "Stability", "Smallest segment", "Noise", "Interpretability"],
+              rows: [
+                ["K-Means K=4", "RFM scaled", "0.54", "High", "14%", "0%", "High"],
+                ["K-Means K=7", "RFM scaled", "0.59", "Medium", "3%", "0%", "Medium"],
+                ["DBSCAN", "RFM scaled", "0.51", "Medium", "9%", "11%", "Medium"],
+                ["K-Means K=4", "RFM + Customer_ID", "0.63", "Low", "7%", "0%", "Low"],
+                ["K-Means K=4", "RFM + Post_Campaign_Response", "0.71", "High", "12%", "0%", "High"]
+              ]
+            },
+            principle: "NEVER select a clustering solution based on highest Silhouette score if it uses an arbitrary identifier ($\\text{Customer\\_ID}$) or post-decision target leakage ($\\text{Post\\_Campaign\\_Response}$)—reject invalid feature sets first!",
+            steps: [
+              "<strong>(a) Concepts & Scaling [2 marks]:</strong> <strong>RFM</strong> = Recency, Frequency, Monetary Value; <strong>DBSCAN</strong> = Density-Based Spatial Clustering of Applications with Noise. RFM features are <em>valid predictors</em> (known at decision time); Customer_ID is an arbitrary <em>identifier</em> (carries no behavioral signal); Post_Campaign_Response is <em>target leakage</em> (recorded after the decision date). Scaling (e.g., z-score) is essential so large-magnitude Monetary values do not dominate Euclidean distances over Recency/Frequency.",
+              "<strong>(b) Reject Invalid & Compare Valid [2 marks]:</strong> Reject <em>RFM + Customer_ID</em> (identifier distortion, Low stability) and <em>RFM + Post_Campaign_Response</em> (target leakage—its 0.71 Silhouette is invalid in production). Among valid RFM-scaled options: <em>K-Means K=7</em> violates the 4-segment goal and creates a tiny 3% segment with Medium stability; <em>DBSCAN</em> drops 11% of customers as unclustered noise; <em>K-Means K=4</em> delivers High stability, 14% smallest segment, 0% noise, and High interpretability.",
+              "<strong>(c) Recommendation [1 mark]:</strong> Recommend <strong>K-Means K=4 (RFM scaled)</strong> for broad marketing campaigns covering all customers. Prefer <strong>DBSCAN</strong> when clusters are non-spherical/arbitrary shapes or when isolating outliers/anomalies (e.g., fraud or extreme VIPs) is the objective."
+            ],
+            answer: "Reject Customer_ID & Post_Campaign_Response (leakage); select K-Means K=4 (RFM scaled).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["RFM + Customer_ID", "Rejected (Identifier)", "IDs have no behavioral meaning; causes Low stability (Silhouette 0.63 is fake)"],
+                ["RFM + Post_Campaign", "Rejected (Target Leakage)", "Recorded AFTER decision date; unavailable at scoring time (0.71 is invalid)"],
+                ["K-Means $K=4$ (RFM)", "Recommended (Sil 0.54, High stab.)", "Matches 4-campaign requirement, 14% min segment, 0% noise, High interp."],
+                ["When DBSCAN Wins", "Non-spherical / outlier isolation", "Preferred when flagging anomalies rather than partitioning 100% of users"]
+              ]
+            }
+          },
+          {
+            id: "aml-q3", type: "mock", cat: "numerical",
+            source: "EC3 Mock Paper 1 · Q3 (Post-Midterm)", marks: "5m (2+2+1)", topic: "Association Rules & Recommendation Action",
+            title: "Question 3 — OmniMart: Association Rules and Recommendation Action",
+            prompt: "OmniMart wants one cross-sell offer. Management requires support at least 4%, lift above 1.50, margin at least 10% and stock at least 120 units.<br><br><strong>(a)</strong> Define support, confidence and lift. Explain why confidence is directional but lift is unchanged when the rule direction is reversed. [2 marks]<br><strong>(b)</strong> Apply all four constraints and explain each rejection. [2 marks]<br><strong>(c)</strong> Recommend one rule and state how item-based Collaborative Filtering can complement association rules. [1 mark]",
+            table: {
+              headers: ["Rule", "Support", "Confidence", "Lift", "Margin", "Stock"],
+              rows: [
+                ["Shampoo → Conditioner", "6.3%", "76.5%", "8.34", "18%", "220"],
+                ["Bread → Milk", "18.0%", "82.0%", "1.08", "12%", "400"],
+                ["Phone → Case", "3.1%", "69.0%", "4.60", "31%", "180"],
+                ["Coffee → Sugar", "7.6%", "56.0%", "2.15", "7%", "500"]
+              ]
+            },
+            principle: "Apply ALL hard business & inventory constraints (Support $\\ge 4\\%$, Lift $> 1.50$, Margin $\\ge 10\\%$, Stock $\\ge 120$) BEFORE comparing candidates. Confidence is directional ($P(B\\mid A)$), whereas Lift is symmetric ($\\frac{P(A\\cap B)}{P(A)P(B)}$).",
+            steps: [
+              "<strong>(a) Definitions & Symmetry [2 marks]:</strong> <strong>Support</strong>($A \\to B$) $= P(A \\cap B)$ (joint basket frequency). <strong>Confidence</strong>($A \\to B$) $= P(B \\mid A) = \\frac{P(A\\cap B)}{P(A)}$ (conditional probability of $B$ given $A$). <strong>Lift</strong>($A \\to B$) $= \\frac{P(A\\cap B)}{P(A)P(B)}$ (ratio of observed co-occurrence to random independence). Reversing $A \\to B$ to $B \\to A$ changes the denominator of confidence from $P(A)$ to $P(B)$ (directional), whereas $P(A)P(B)$ in Lift is unchanged (symmetric).",
+              "<strong>(b) Apply All 4 Hard Constraints [2 marks]:</strong> <em>Bread → Milk</em> fails Lift ($1.08 < 1.50$—high confidence 82% is just baseline Milk popularity). <em>Phone → Case</em> fails Support ($3.1\\% < 4\\%$—too rare). <em>Coffee → Sugar</em> fails Margin ($7\\% < 10\\%$). <em>Shampoo → Conditioner</em> passes every constraint: Support $6.3\\% \\ge 4\\%$, Lift $8.34 > 1.50$, Margin $18\\% \\ge 10\\%$, Stock $220 \\ge 120$.",
+              "<strong>(c) Recommendation & CF Complement [1 mark]:</strong> Recommend <strong>Shampoo → Conditioner</strong>. <strong>Item-based Collaborative Filtering</strong> complements this basket-level rule by personalizing <em>which</em> specific conditioner brand/variant to show each shopper based on their historical interactions."
+            ],
+            answer: "Select Shampoo → Conditioner (passes all 4 constraints); pair with item-based Collaborative Filtering for SKU personalization.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Bread $\\to$ Milk", "Rejected (Lift $1.08 < 1.50$)", "High support/confidence (82%) occurs only because Milk is already in most baskets"],
+                ["Phone $\\to$ Case", "Rejected (Support $3.1\\% < 4\\%$)", "High margin (31%) & lift (4.60), but too rare to drive campaign volume"],
+                ["Coffee $\\to$ Sugar", "Rejected (Margin $7\\% < 10\\%$)", "Fails minimum profitability hurdle despite 500 stock"],
+                ["Shampoo $\\to$ Cond.", "Recommended (All 4 pass)", "Supp 6.3%, Conf 76.5%, Lift 8.34, Margin 18%, Stock 220 + Item-CF"]
+              ]
+            }
+          },
+          {
+            id: "aml-q4", type: "mock", cat: "numerical",
+            source: "EC3 Mock Paper 1 · Q4 (Post-Midterm)", marks: "5m (2+2+1)", topic: "ANN, Calibration & Intervention Value",
+            title: "Question 4 — QuickKart: ANN, Calibration and Intervention Value",
+            prompt: "QuickKart selects a service-failure intervention policy. Capacity is 1,500 orders/day. Intervention cost is ₹150, failure cost is ₹1,000 and intervention effectiveness is 80%. The policy also requires calibration error no more than 0.06.<br><br><strong>(a)</strong> Expand ANN, ReLU and ROC-AUC. Explain activation, calibration and why prediction probability is not the final business action. [2 marks]<br><strong>(b)</strong> Apply capacity and calibration constraints. Calculate expected net saving per flagged order for ANN at threshold 0.50. [2 marks]<br><strong>(c)</strong> Recommend one policy and one explanation or monitoring safeguard. [1 mark]",
+            table: {
+              headers: ["Model / threshold", "ROC-AUC", "Recall", "Precision", "Calibration error", "Flagged/day", "Avg P(failure) flagged"],
+              rows: [
+                ["Logistic / 0.35", "0.78", "72%", "44%", "0.03", "1,200", "0.42"],
+                ["ANN / 0.35", "0.84", "84%", "39%", "0.09", "1,750", "0.47"],
+                ["ANN / 0.50", "0.84", "76%", "52%", "0.05", "1,350", "0.54"],
+                ["Tree / 0.40", "0.74", "66%", "46%", "0.06", "1,050", "0.39"]
+              ]
+            },
+            principle: "Prediction $\\neq$ Decision Policy: a raw probability or high ROC-AUC never dictates action on its own—threshold, intervention cost, effectiveness, calibration error, and daily capacity determine expected business value.",
+            steps: [
+              "<strong>(a) Concepts [2 marks]:</strong> <strong>ANN</strong> = Artificial Neural Network; <strong>ReLU</strong> = Rectified Linear Unit ($\\max(0, z)$); <strong>ROC-AUC</strong> = Receiver Operating Characteristic – Area Under the Curve. ReLU introduces non-linearity in hidden layers; <em>calibration</em> verifies that predicted probabilities match observed failure rates. A probability alone is not a decision—cost economics, intervention effectiveness, threshold, and operational capacity turn scores into action.",
+              "<strong>(b) Constraints & Expected Net Saving [2 marks]:</strong> <em>ANN / 0.35</em> fails BOTH capacity ($1,750 > 1,500$/day) and calibration ($0.09 > 0.06$). <em>ANN / 0.50</em> is feasible: $1,350 \\le 1,500$ and calibration error $0.05 \\le 0.06$. Expected net saving per flagged order for ANN / 0.50 $= P(\\text{failure}) \\times \\text{Effectiveness} \\times \\text{Failure Cost} - \\text{Intervention Cost} = 0.54 \\times 0.80 \\times ₹1,000 - ₹150 = ₹432 - ₹150 = \\mathbf{₹282}$.",
+              "<strong>(c) Recommendation & Safeguard [1 mark]:</strong> Recommend <strong>ANN at threshold 0.50</strong> (highest ROC-AUC 0.84, strong recall 76% & precision 52%, feasible 1,350/day load, +₹282/order net saving). Add ongoing <strong>calibration & realized-effectiveness monitoring</strong> plus local explanations (SHAP) for high-cost escalations."
+            ],
+            answer: "Select ANN / 0.50 (feasible workload 1,350 ≤ 1,500, calib 0.05 ≤ 0.06, expected net saving = ₹282/flagged order).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["ANN / 0.35", "Rejected (Cap & Calib fail)", "Flags 1,750/day ($> 1,500$ limit) and calibration error $0.09 > 0.06$"],
+                ["ANN / 0.50", "Recommended (Feasible + Best AUC)", "1,350/day $\\le 1,500$, calib $0.05 \\le 0.06$, Recall 76%, Precision 52%"],
+                ["Expected Net Saving", "$0.54 \\times 0.80 \\times ₹1,000 - ₹150 = ₹282$", "Positive net saving of $₹282$ per flagged order (~$₹3.81\\text{L}$/day total)"]
+              ]
+            }
+          },
+          {
+            id: "aml-q5", type: "mock", cat: "numerical",
+            source: "EC3 Mock Paper 1 · Q5 (Post-Midterm)", marks: "5m (2+2+1)", topic: "CNN & Transfer Learning under Limited Labels",
+            title: "Question 5 — ParcelSure: CNN and Transfer Learning under Limited Labels",
+            prompt: "ParcelSure has 1,200 labelled parcel images. Review capacity is 500 cases. Human review costs ₹12 and each unreviewed error costs ₹1,500. Critical false negatives must not exceed 10.<br><br><strong>(a)</strong> Expand CNN. Distinguish image classification, object detection and segmentation. Define frozen feature extraction, fine-tuning and negative transfer. [2 marks]<br><strong>(b)</strong> Apply capacity and critical-FN constraints. Calculate total cost for the feasible approaches. [2 marks]<br><strong>(c)</strong> Recommend one approach and explain why highest accuracy is not sufficient. [1 mark]",
+            table: {
+              headers: ["Approach", "Accuracy", "Critical FN", "Review cases", "Unreviewed errors", "Training time"],
+              rows: [
+                ["Scratch CNN", "94.8%", "8", "420", "12", "55 min"],
+                ["Frozen features", "94.1%", "10", "360", "16", "12 min"],
+                ["Partial fine-tune", "95.0%", "6", "620", "8", "85 min"],
+                ["Full fine-tune", "95.2%", "7", "780", "9", "160 min"]
+              ]
+            },
+            principle: "Highest accuracy ($95.2\\%$) does NOT win if review volume breaches human capacity ($\\le 500$) or error costs explode. Always compute $\\text{Total Cost} = (\\text{Reviews}\\times c_{\\text{rev}}) + (\\text{Unreviewed Errors}\\times c_{\\text{err}})$.",
+            steps: [
+              "<strong>(a) Definitions [2 marks]:</strong> <strong>CNN</strong> = Convolutional Neural Network. <em>Classification</em> assigns one label to the whole image; <em>Detection</em> localizes objects with bounding boxes; <em>Segmentation</em> labels every pixel. <em>Frozen feature extraction</em> keeps pretrained backbone weights fixed; <em>fine-tuning</em> updates pretrained weights on target data; <em>negative transfer</em> occurs when source-domain knowledge harms target performance.",
+              "<strong>(b) Constraints & Total Cost [2 marks]:</strong> <em>Partial fine-tune</em> (620) and <em>Full fine-tune</em> (780) fail review capacity $\\le 500$. Both <em>Scratch CNN</em> and <em>Frozen features</em> satisfy capacity $\\le 500$ and Critical FN $\\le 10$.<br>• Scratch CNN cost $= (420 \\times ₹12) + (12 \\times ₹1,500) = ₹5,040 + ₹18,000 = \\mathbf{₹23,040}$.<br>• Frozen features cost $= (360 \\times ₹12) + (16 \\times ₹1,500) = ₹4,320 + ₹24,000 = \\mathbf{₹28,320}$.",
+              "<strong>(c) Recommendation [1 mark]:</strong> Recommend <strong>Scratch CNN</strong>: it fits review capacity (420 ≤ 500), has fewer critical FNs (8 vs 10), and saves ₹5,280 over Frozen features. Highest accuracy alone ignores error asymmetry, review capacity, and total cost."
+            ],
+            answer: "Scratch CNN wins: feasible (420 ≤ 500), lower Critical FN (8), and lower total cost (₹23,040 vs ₹28,320).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Partial & Full Fine-Tune", "Rejected (Capacity $> 500$)", "620 and 780 review cases exceed the 500-case human review limit"],
+                ["Frozen Features", "Feasible ($₹28,320$ total cost)", "$360\\times 12 + 16\\times 1,500 = ₹4,320 + ₹24,000$; hits max 10 Critical FN"],
+                ["Scratch CNN", "Recommended ($₹23,040$ total cost)", "$420\\times 12 + 12\\times 1,500 = ₹23,040$ (saves $₹5,280$ & fewer Critical FN: 8)"]
+              ]
+            }
+          },
+          {
+            id: "aml-q6", type: "mock", cat: "case",
+            source: "EC3 Mock Paper 1 · Q6 (Post-Midterm)", marks: "5m (2+2+1)", topic: "Sequential Forecasting & Leakage-Safe Validation",
+            title: "Question 6 — FreshBasket: Sequential Forecasting and Leakage-Safe Validation",
+            prompt: "FreshBasket uses a 12-month window to forecast next-month demand. The final test is January–September 2026. Management requires lowest locked-test error and a method that can be explained to inventory planners.<br><br><strong>(a)</strong> Expand RNN, LSTM, GRU, MAE and RMSE. Explain random-split leakage and training-only scaling. [2 marks]<br><strong>(b)</strong> Interpret the metrics and explain why the validation winner is not the final winner. [2 marks]<br><strong>(c)</strong> Recommend a model and one robustness check. [1 mark]",
+            table: {
+              headers: ["Model", "Validation MAE", "Test MAE", "Test RMSE", "Bias (Forecast−Actual)", "Complexity"],
+              rows: [
+                ["Last Value", "6,300", "5,948", "6,671", "-4,306", "Very low"],
+                ["Ridge", "7,100", "7,850", "9,100", "-6,200", "Low"],
+                ["RNN", "6,700", "8,300", "9,650", "-7,100", "Medium"],
+                ["LSTM", "6,100", "7,400", "8,700", "-5,900", "High"],
+                ["GRU", "6,250", "7,050", "8,250", "-5,300", "High"]
+              ]
+            },
+            principle: "NEVER random-split time series (it leaks future periods into training). Fit scalers exclusively on training data, and always benchmark complex deep sequence models against simple Last-Value baselines on a locked chronological test.",
+            steps: [
+              "<strong>(a) Definitions & Leakage [2 marks]:</strong> <strong>RNN</strong> = Recurrent Neural Network; <strong>LSTM</strong> = Long Short-Term Memory; <strong>GRU</strong> = Gated Recurrent Unit; <strong>MAE</strong> = Mean Absolute Error; <strong>RMSE</strong> = Root Mean Squared Error. Random splitting leaks future demand patterns into training. Mean and standard deviation must be fitted <em>only</em> on the training window and frozen before transforming validation and test sets.",
+              "<strong>(b) Metrics & Validation vs. Test Reversal [2 marks]:</strong> <em>LSTM</em> achieved the best Validation MAE (6,100), but on the locked Jan–Sep 2026 test set, <em>Last Value</em> wins cleanly on every metric: lowest Test MAE (5,948 vs GRU 7,050 & LSTM 7,400), lowest Test RMSE (6,671), smallest under-forecasting bias (−4,306), and Very Low complexity. Complex neural models overfit validation noise or failed to adapt to recent level shifts.",
+              "<strong>(c) Recommendation & Check [1 mark]:</strong> Recommend <strong>Last Value</strong> (lowest locked-test error and fully explainable to inventory planners) + run <strong>rolling-origin (expanding-window) cross-validation</strong> to verify stability across seasonal regimes."
+            ],
+            answer: "Recommend Last Value (Test MAE 5,948, Test RMSE 6,671, Very low complexity) + rolling-origin cross-validation.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["LSTM (Val Winner)", "Rejected (Test MAE 7,400)", "Best validation MAE (6,100) overfit validation window; High complexity"],
+                ["Last Value", "Recommended (Test MAE 5,948)", "Lowest locked-test MAE/RMSE, smallest bias (-4,306), fully explainable"],
+                ["Robustness Check", "Rolling-origin CV + Train-only scale", "Prevents future leakage and tests stability across multiple cutoff months"]
+              ]
+            }
+          },
+          {
+            id: "aml-q7", type: "mock", cat: "case",
+            source: "EC3 Mock Paper 1 · Q7 (Post-Midterm)", marks: "5m (2+2+1)", topic: "Transformers & Governed Message Screening",
+            title: "Question 7 — FinServ: Transformers and Governed Message Screening",
+            prompt: "A financial-services firm requires suspicious-message recall at least 85%, false-hold rate no more than 5% and review queue no more than 120 messages/day. Data are synthetic and the locked test contains unseen service themes.<br><br><strong>(a)</strong> Expand NLP, TF-IDF, BERT and GPT. Explain token, embedding, positional information and Query-Key-Value attention. [2 marks]<br><strong>(b)</strong> Apply all constraints and explain why lowest cost and most advanced architecture do not determine selection. [2 marks]<br><strong>(c)</strong> Recommend one model and deployment mode. [1 mark]",
+            table: {
+              headers: ["Model", "Recall", "False-hold", "Review/day", "Average Precision", "Illustrative cost"],
+              rows: [
+                ["Word TF-IDF", "82%", "3%", "80", "0.84", "190"],
+                ["Character TF-IDF", "88%", "4%", "110", "0.89", "150"],
+                ["Embedding average", "85%", "6%", "100", "0.82", "175"],
+                ["Compact Transformer", "90%", "8%", "145", "0.87", "142"]
+              ]
+            },
+            principle: "Apply ALL operational gates (Recall $\\ge 85\\%$, False-hold $\\le 5\\%$, Queue $\\le 120$/day) before looking at illustrative cost or architectural sophistication.",
+            steps: [
+              "<strong>(a) Definitions & Attention [2 marks]:</strong> <strong>NLP</strong> = Natural Language Processing; <strong>TF-IDF</strong> = Term Frequency–Inverse Document Frequency; <strong>BERT</strong> = Bidirectional Encoder Representations from Transformers; <strong>GPT</strong> = Generative Pre-trained Transformer. <em>Tokens</em> are text units; <em>embeddings</em> map tokens to dense vectors; <em>positional encodings</em> inject word order; in <em>Q-K-V attention</em>, Query seeks context, Key is matched against Query, and Value supplies the weighted representation.",
+              "<strong>(b) Apply Constraints [2 marks]:</strong> <em>Word TF-IDF</em> fails Recall ($82\\% < 85\\%$). <em>Embedding average</em> fails False-hold ($6\\% > 5\\%$). <em>Compact Transformer</em> has the lowest cost (142) and highest recall (90%), but fails BOTH False-hold ($8\\% > 5\\%$) and daily queue ($145 > 120$). Only <strong>Character TF-IDF</strong> passes all three constraints (88% recall, 4% false-hold, 110/day) and achieves the highest Average Precision (0.89).",
+              "<strong>(c) Recommendation & Mode [1 mark]:</strong> Recommend <strong>Character TF-IDF</strong> deployed in <strong>human-in-the-loop (advisory) review mode</strong> so compliance analysts verify flagged messages and catch unseen theme drift."
+            ],
+            answer: "Select Character TF-IDF (Recall 88%, False-hold 4%, Queue 110/day, AP 0.89) in human-in-the-loop review mode.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Word TF-IDF", "Rejected (Recall $82\\% < 85\\%$)", "Misses too many suspicious messages"],
+                ["Embedding Average", "Rejected (False-hold $6\\% > 5\\%$)", "Exceeds acceptable false-positive customer friction"],
+                ["Compact Transformer", "Rejected (False-hold 8%, Queue 145)", "Lowest cost (142) cannot override breached risk & staffing limits"],
+                ["Character TF-IDF", "Recommended (88%, 4%, 110/day)", "Only feasible candidate; highest AP (0.89) + human-in-the-loop review"]
+              ]
+            }
+          },
+          {
+            id: "aml-q8", type: "mock", cat: "case",
+            source: "EC3 Mock Paper 1 · Q8 (Post-Midterm)", marks: "5m (2+2+1)", topic: "AutoML, MLOps & Enterprise Deployment",
+            title: "Question 8 — SubscriptCo: AutoML, MLOps and Enterprise Deployment",
+            prompt: "SubscriptCo predicts churn within 30 days. Outreach capacity is 900 customers/month. The model must have Average Precision at least 0.45, Brier score no more than 0.18, and estimated monthly net benefit above ₹2 lakh. Drift monitoring is mandatory.<br><br><strong>(a)</strong> Expand AutoML, MLOps, AP, PSI and SLO. Distinguish grid search, random search and Bayesian optimisation; distinguish data drift from concept drift. [2 marks]<br><strong>(b)</strong> Apply all model and capacity constraints. Compare the feasible candidates, including latency and complexity. [2 marks]<br><strong>(c)</strong> Recommend a model and a release strategy, and name two monitoring dimensions. [1 mark]",
+            table: {
+              headers: ["Candidate", "Search method", "Average Precision", "Brier score", "Contacts/mo", "Net benefit/mo", "Latency"],
+              rows: [
+                ["Logistic Regression", "Grid search", "0.49", "0.15", "820", "₹2.8 lakh", "35 ms"],
+                ["Random Forest", "Random search", "0.46", "0.19", "760", "₹2.6 lakh", "90 ms"],
+                ["Gradient Boosting", "Bayesian optimisation", "0.52", "0.17", "1,080", "₹3.3 lakh", "70 ms"],
+                ["Stacking ensemble", "Bayesian optimisation", "0.53", "0.16", "890", "₹2.9 lakh", "240 ms"]
+              ]
+            },
+            principle: "Enterprise MLOps balances model lift against hard outreach capacity ($\\le 900$/mo), calibration ($\\text{Brier} \\le 0.18$), latency SLOs, and maintainability—always deploy with staged rollout and drift telemetry.",
+            steps: [
+              "<strong>(a) Definitions & Concepts [2 marks]:</strong> <strong>AutoML</strong> = Automated Machine Learning; <strong>MLOps</strong> = Machine Learning Operations; <strong>AP</strong> = Average Precision; <strong>PSI</strong> = Population Stability Index; <strong>SLO</strong> = Service Level Objective. <em>Grid search</em> tests every fixed combination; <em>Random search</em> samples combinations randomly; <em>Bayesian optimisation</em> uses a surrogate model to focus on promising regions. <em>Data drift</em> is a shift in input distribution $P(X)$; <em>Concept drift</em> is a shift in the relationship $P(Y\\mid X)$.",
+              "<strong>(b) Constraints & Feasible Comparison [2 marks]:</strong> <em>Random Forest</em> fails Brier score ($0.19 > 0.18$). <em>Gradient Boosting</em> fails outreach capacity ($1,080 > 900$/month). Two candidates pass all constraints: <em>Logistic Regression</em> (AP 0.49, Brier 0.15, 820 contacts, ₹2.8L, 35 ms, low complexity) and <em>Stacking ensemble</em> (AP 0.53, Brier 0.16, 890 contacts, ₹2.9L, 240 ms, high complexity).",
+              "<strong>(c) Recommendation, Release & Monitoring [1 mark]:</strong> Recommend <strong>Logistic Regression</strong> for fast 35 ms latency, best calibration (0.15), and simple maintenance (or <em>Stacking</em> only if 240 ms meets the latency SLO and +₹0.1L/mo justifies complexity). Release via <strong>shadow / canary rollout</strong> and monitor <strong>data drift (PSI)</strong> and <strong>calibration / concept drift (Brier & realized churn)</strong>."
+            ],
+            answer: "Recommend Logistic Regression (35 ms, Brier 0.15, ₹2.8L/mo) via canary/shadow rollout, monitoring PSI (data drift) & concept drift.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Random Forest", "Rejected (Brier $0.19 > 0.18$)", "Fails probability calibration threshold"],
+                ["Gradient Boosting", "Rejected (Cap $1,080 > 900$)", "Highest benefit (₹3.3L) violates monthly outreach capacity"],
+                ["Logistic vs. Stacking", "Logistic Reg (35 ms, ₹2.8L)", "Nearly identical net benefit to Stacking (₹2.9L) at $1/7$th latency & low complexity"],
+                ["Release & Monitoring", "Canary/Shadow + PSI & Concept Drift", "Safeguards production SLOs and detects $P(X)$ / $P(Y\\mid X)$ shifts early"]
+              ]
+            }
+          }
+        ]      },
+
+      da: {
+        name: "Disruptive Applications of AI & Emerging Tech (MBA ZG586)",
+        accent: "var(--da-accent)",
+        soft: "var(--da-soft)",
+        blueprintTitle: "16-Session Syllabus · 18 Strategic Frameworks · 20+ HBR & Company Cases",
+        blueprintDesc: "Exam answers require connecting technical mechanics (Edge AI, IoT, Blockchain, XR, Diffusion vs Classification, Agentic AI, Quantum) to business strategy frameworks (Christensen, RBV/VRIN, Dynamic Capabilities, TAM/UTAUT, Rogers, TOE, COSO ERM, Lewin/Prosci, GenAI Value Chain, AI Governance).",
+        priorities: [
+          "RBV (VRIN) & Dynamic Capabilities",
+          "Christensen Disruptive Innovation",
+          "TAM / UTAUT / Rogers / TOE",
+          "GenAI Value Chain (Buy/Adapt/Rent)",
+          "COSO ERM & AI Governance",
+          "Lewin & Prosci Change Mgmt",
+          "Diffusion vs Classifier & AR/XR",
+          "HBR Cases (ORION, John Deere, Coda)"
+        ],
+        topics: [
+          { id: "da-1", num: "S01–S02", badge: "high", title: "AI Disruption, GPTs, Christensen & Data Flywheel", body: "General-Purpose Technologies (GPTs) reshape entire industries. Christensen's Disruptive Innovation: entrants target overlooked/low-end segments with simpler, cheaper offers, then move upmarket. Data Flywheel: more users → more data → better AI → more users. Value creation ≠ value capture.", formula: "Cases: Nike (89), Revolut PRAGMA (92), UPS ORION (97), Airbus Skywise (100)", trap: "Trap: Sustaining innovation (better/faster for existing top customers) ≠ Disruptive innovation!" },
+          { id: "da-2", num: "S03–S05", badge: "core", title: "AI/ML Foundations, Edge AI & Big Data / Cloud", body: "Edge AI runs inference locally on-device (low latency, privacy, offline reliability, bandwidth savings) vs Cloud AI (massive scale, centralized training). Big Data 5Vs + Cloud elasticity power enterprise analytics.", formula: "Cases: Dow Chemical (294), Netflix Cloud & Big Data (296), Cloud POS (307)", trap: "Trap: Know when Edge beats Cloud (autonomous vehicles, factory safety, remote clinics)." },
+          { id: "da-3", num: "S06–S07", badge: "high", title: "IoT Smart Systems & Blockchain–AI Convergence", body: "IoT connects physical sensors to AI analytics (predictive maintenance, precision farming). Blockchain adds immutable provenance, smart contracts, and trusted multi-party data sharing for AI.", formula: "Cases: John Deere Precision Ag (349), Coda Coffee & Bext360 (599)", trap: "Trap: Blockchain solves multi-party trust/provenance; don't propose it where a central DB suffices." },
+          { id: "da-4", num: "S08–S09", badge: "high", title: "Robotics, RPA & Extended Reality (AR / VR / XR / Metaverse)", body: "RPA automates rule-based swivel-chair tasks; Industry 4.0 robotics combines physical actuation with CV. Reality-Virtuality Continuum: Real ↔ AR (overlay) ↔ VR (immersive) ↔ XR. AR feasibility hinges on latency, tracking accuracy & UX friction.", formula: "Cases: Camera IQ (770), Adidas Ozworld (760), Roblox (763)", trap: "Trap: AR overlays digital objects on the real world (e.g., furniture in your room); VR replaces the real world." },
+          { id: "da-5", num: "S10–S12", badge: "prof", title: "LLMs, CV/NLP, Generative AI Value Chain & Agentic AI", body: "GenAI Value Chain layers: (1) Compute/Hardware, (2) Foundation Models, (3) Fine-tuning/RAG & Orchestration, (4) Domain Applications. Rent via API (fast, low capex, data leaves boundary) vs Adapt open model on-prem (privacy, high MLOps cost) vs Buy SaaS (turnkey, vendor lock-in). Agentic AI plans multi-step tool use.", formula: "Cases: HubSpot/Motion AI (1045), Asian Paints, Just Walk Out, DigiYatra, Waymo", trap: "Trap: Generative models synthesize new samples (p(x)); discriminative classifiers predict boundaries (p(y|x))." },
+          { id: "da-6", num: "S13", badge: "core", title: "Quantum Computing & Neuromorphic Computing", body: "Quantum uses qubits (superposition, entanglement) for combinatorial optimization, portfolio/energy routing, and cryptography. Neuromorphic chips mimic spiking neurons for ultra-low-power edge sensing.", formula: "Cases: Quantum in Finance (1084), Energy (1086), Neuromorphic Edge (1095)", trap: "Trap: Quantum is NOT a general replacement for classical CPUs—it targets specific optimization/simulation problems." },
+          { id: "da-7", num: "S14A", badge: "prof", title: "Strategy: RBV (VRIN), Dynamic Capabilities & Ambidexterity", body: "RBV: competitive advantage requires resources that are Valuable, Rare, Inimitable, Non-substitutable (VRIN). Dynamic Capabilities: Sense (spot threats/opportunities), Seize (mobilize resources/business model), Transform (realign culture/assets). Ambidexterity balances Exploitation (core) + Exploration (new).", formula: "VRIN + Sense → Seize → Transform | Cases: Walmart, AstraZeneca, Chegg (1195)", trap: "Trap: Off-the-shelf LLM APIs are Valuable but NOT Rare/Inimitable—proprietary data & workflow integration create the moat!" },
+          { id: "da-8", num: "S14B", badge: "prof", title: "Adoption & Change: TAM/UTAUT, Rogers, TOE, Lewin & Prosci", body: "TAM: Perceived Usefulness (PU) + Ease of Use (PEOU). UTAUT adds Social Influence & Facilitating Conditions. Rogers Diffusion: Relative Advantage, Compatibility, Complexity, Trialability, Observability. TOE: Tech–Org–Env. Change: Lewin (Unfreeze→Change→Refreeze) + Force Field; Prosci ADKAR.", formula: "ADKAR: Awareness, Desire, Knowledge, Ability, Reinforcement", trap: "Trap: Always analyze adoption separately per stakeholder group (e.g., students vs parents vs teachers)!" },
+          { id: "da-9", num: "S15–S16", badge: "prof", title: "COSO ERM, AI Governance, Fairness & Enterprise Transformation", body: "COSO ERM risk responses: Avoid, Reduce/Mitigate, Share/Transfer, Accept. AI Governance: accountability, transparency, human-in-the-loop, bias/fairness audits, copyright/likeness consent, disclosure.", formula: "Cases: Microsoft Tay (1117), Amazon Catalog AI (1119), Cruise (1120)", trap: "Trap: Always pair each identified risk with a named COSO ERM response + concrete operational control." }
+        ],
+        cheats: [
+          { title: "RBV (VRIN)", val: "Valuable · Rare · Inimitable · Non-substitutable" },
+          { title: "Dynamic Capabilities", val: "Sense → Seize → Transform" },
+          { title: "TAM / UTAUT", val: "PU + PEOU (+ Social Influence + Facilitating Cond.)" },
+          { title: "Rogers Diffusion (5)", val: "Rel. Advantage, Compat., Complex., Trial., Observ." },
+          { title: "TOE Framework", val: "Technology · Organization · Environment" },
+          { title: "COSO ERM Responses", val: "Avoid · Reduce (Mitigate) · Share · Accept" },
+          { title: "Change Models", val: "Lewin (Unfreeze-Change-Refreeze) | Prosci ADKAR" },
+          { title: "GenAI Value Chain", val: "Compute → Foundation Model → Adapt/RAG → App" }
+        ],
+        questions: [
+          {
+            id: "da-q1", type: "mock", cat: "case",
+            source: "Official Sample Q1", marks: "10m", topic: "RBV, Dynamic Capabilities & Change Management",
+            title: "Kosala Regional Newspaper: Personalized LLM News App",
+            prompt: "Kosala has falling print ad revenue; young readers prefer short videos/social feeds. Proposed: LLM app to summarize, translate into 5 languages, and personalize news. Reporters fear inaccuracy/job loss. Assets: 10-year local archive, district correspondent network, trusted brand. Rival AI startup offers low-cost local news.",
+            principle: "Generic LLM APIs are Valuable but NOT Rare or Inimitable—a legacy publisher's defensible moat comes from grounding the LLM in its VRIN assets (10-yr local archive, district correspondents, trusted brand) plus Dynamic Capabilities.",
+            steps: [
+              "<strong>(a) RBV (VRIN) Assessment:</strong> (1) <em>10-year local archive</em>: Valuable & Rare, hard to imitate (proprietary hyper-local history). (2) <em>District correspondent network</em>: Valuable, Rare, Inimitable, Non-substitutable (primary ground reporting an AI scraper lacks). (3) <em>Trusted brand</em>: Valuable, Rare, Inimitable (built over decades). Note: Generic LLM APIs are NOT rare—Kosala's moat is grounding the LLM in its VRIN archive + reporting!",
+              "<strong>(a) Dynamic Capabilities:</strong> <em>Sense</em>: spot youth shift to short/vernacular formats & AI startup threat. <em>Seize</em>: launch 5-language RAG-grounded app without sacrificing editorial trust. <em>Transform</em>: upskill reporters from routine rewrites to investigative/verifying roles.",
+              "<strong>(b) 3-Option Comparison:</strong> (1) <em>Do Nothing</em>: low cost, zero tech risk, but terminal audience/revenue decline. (2) <em>Newsroom-Only AI</em>: moderate cost, low brand risk, boosts reporter productivity, but fails to win young/vernacular readers. (3) <em>Personalized App (Recommended)</em>: higher cost & hallucination risk, but captures new segments via translation + personalization.",
+              "<strong>(b) Managing Resistance (Lewin + Prosci ADKAR):</strong> <em>Unfreeze</em>: share print decline data transparently. <em>Change</em>: position AI as co-pilot with mandatory reporter sign-off (<em>Knowledge & Ability</em> training). <em>Refreeze</em>: reward quality/verification metrics, not raw word count."
+            ],
+            answer: "Recommend Personalized App grounded in VRIN archive/correspondents + human-in-the-loop reporter sign-off, backed by Lewin/ADKAR change management.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["RBV (VRIN) Moat", "Archive + Reporters + Brand", "Valuable, Rare & Inimitable vs. rival AI scraper lacking primary reporting"],
+                ["Dynamic Capabilities", "Sense $\\to$ Seize $\\to$ Transform", "Spot youth shift $\\to$ launch 5-lang RAG app $\\to$ upskill reporters to verify"],
+                ["Recommended Option", "Personalized RAG App + HITL", "Wins young/vernacular readers while reporter sign-off protects accuracy"],
+                ["Resistance (Lewin/ADKAR)", "Unfreeze $\\to$ Co-pilot $\\to$ Refreeze", "Train reporters as AI editors; reward verification quality over word count"]
+              ]
+            }
+          },
+          {
+            id: "da-q2", type: "mock", cat: "case",
+            source: "Official Sample Q2", marks: "10m", topic: "TAM/UTAUT, Rogers Diffusion & COSO ERM",
+            title: "Mitra Learning: Vernacular AI Tutor Adoption & Risk",
+            prompt: "Mitra runs a small-town tuition app and plans a vernacular AI doubt-solving tutor (premium tier). Parents are enthusiastic; some teachers fear replacement; others worry about children's data.",
+            principle: "Technology adoption must be analyzed separately for each stakeholder (Students, Parents, Teachers) via TAM/UTAUT & Rogers' 5 attributes, and every identified risk must map to a named COSO ERM response + control.",
+            steps: [
+              "<strong>(a) Adoption Speed by Stakeholder (TAM / UTAUT / Rogers):</strong> <em>Students</em>: Fast adoption (high Relative Advantage = 24/7 vernacular help; low Complexity if voice/chat UX is simple). <em>Parents</em>: Moderate-to-Fast (high Perceived Usefulness for exam scores, tempered by price/value & data safety). <em>Teachers</em>: Slow/Resistant (low Perceived Usefulness if framed as replacement; high job-threat friction).",
+              "<strong>(a) Actions to Speed Adoption:</strong> Boost <em>Trialability</em> (7-day free trial) & <em>Observability</em> (sample doubt-solving videos); add <em>Facilitating Conditions</em> (offline/low-bandwidth mode, vernacular onboarding); reframe teachers as co-pilots who get student analytics & revenue share.",
+              "<strong>(b) Risk 1 — Children's Data Privacy Breach (COSO ERM: Reduce / Mitigate):</strong> Implement data minimization (no unnecessary PII), parental consent workflows, encryption, and strict non-training/no-ad-targeting policy on minor data.",
+              "<strong>(b) Risk 2 — Pedagogical Hallucination / Wrong Answers (COSO ERM: Reduce + Share):</strong> Ground tutor in curated syllabus RAG, add confidence thresholds + 'ask human teacher' escalation (Reduce), and include clear terms/human-review SLA (Share/Transfer)."
+            ],
+            answer: "Fastest for students, moderate for parents, slowest for teachers; accelerate via Trialability + teacher co-pilot framing; mitigate privacy & hallucination via COSO ERM.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Students", "Fast Adoption", "High Relative Advantage (24/7 vernacular help) & low Complexity via voice/chat"],
+                ["Parents", "Moderate-to-Fast", "High Perceived Usefulness for exam scores, balanced by price & data trust"],
+                ["Teachers", "Slow / Resistant", "Job-replacement fear; fix via co-pilot analytics & revenue-share framing"],
+                ["COSO ERM Controls", "Reduce (Privacy & Hallucination)", "Data minimization + parental consent; syllabus RAG + human escalation SLA"]
+              ]
+            }
+          },
+          {
+            id: "da-q3", type: "mock", cat: "case",
+            source: "Official Sample Q3", marks: "10m", topic: "Generative AI Value Chain & Legal Safeguards",
+            title: "Chandra Legal LLP: Rent API vs. Adapt Open Model vs. Buy Legal AI",
+            prompt: "Mid-sized law firm wants GenAI for contract review & first-draft advice notes. Options: (1) Rent general-purpose API, (2) Adapt open model on own servers, (3) Buy ready legal AI product. Strict client confidentiality & malpractice liability.",
+            principle: "Map Build/Adapt/Buy decisions across the 4-layer Generative AI Value Chain (Compute $\\to$ Foundation Model $\\to$ Adaptation/RAG $\\to$ Application UI) to see exactly what data leaves the firm's boundary and who owns MLOps liability.",
+            steps: [
+              "<strong>(a) GenAI Value Chain Layers:</strong> Layers = Compute/Cloud → Foundation Model → Domain Adaptation/RAG/Orchestration → Legal Application UI. (1) <em>Rent API</em>: owns only prompt/workflow wrapper; vendor owns model & compute (data leaves firm unless zero-retention enterprise tier). (2) <em>Adapt Open Model</em>: owns adaptation/RAG, model weights & hosting/compute (max data control, high MLOps burden). (3) <em>Buy Legal AI</em>: owns only usage/config; vendor owns model, legal RAG & UI.",
+              "<strong>(b) Recommendation:</strong> For a mid-sized firm, <strong>Buy a vetted enterprise Legal AI product</strong> (or Rent enterprise zero-data-retention API + firm-hosted RAG) — avoids heavy MLOps capex of self-hosting while providing legal citations.",
+              "<strong>(b) Practical Safeguards:</strong> <em>Confidentiality</em>: zero-data-retention DPA, client-matter data isolation, PII redaction. <em>Accuracy</em>: mandatory RAG with verifiable clause/case citations. <em>Accountability</em>: strict human-in-the-loop partner sign-off—AI outputs are drafts only, never unsupervised legal advice."
+            ],
+            answer: "Buy enterprise Legal AI (or zero-retention API + internal RAG) with strict DPA isolation, citation-grounded RAG, and mandatory lawyer sign-off.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Rent General API", "Owns prompt/UI only", "Low capex, fast, but confidential client docs leave boundary without zero-retention DPA"],
+                ["Adapt Open Model", "Owns weights, RAG & hosting", "Maximum privacy control, but heavy GPU/MLOps burden for a mid-sized firm"],
+                ["Buy Legal AI (Rec.)", "Owns usage/config only", "Best fit: turnkey legal RAG citations + enterprise zero-retention DPA + partner sign-off"]
+              ]
+            }
+          },
+          {
+            id: "da-q4", type: "mock", cat: "case",
+            source: "Official Sample Q4 (a, b, c)", marks: "12m", topic: "Diffusion vs Classifier, Governance & AR Disruption",
+            title: "Rangoli Home: GenAI Imagery, Governance & AR vs. IKEA",
+            prompt: "Online home decor retailer uses GenAI for furniture room scenes + wants human lifestyle models. Legal fears copyright/misleading customers. (c) Propose AR integration & explain how it disrupts incumbents like IKEA.",
+            principle: "Generative diffusion models learn $p(x)$ to synthesize new pixels (risking distorted product dimensions/colors), whereas classifiers learn $p(y\\mid x)$. WebAR turns asset-light visualization into a Christensen disruption against showroom-heavy incumbents like IKEA.",
+            steps: [
+              "<strong>(a) Generative vs. Classifier & Failure Modes:</strong> A <em>classifier</em> learns decision boundaries p(y|x) to assign labels (e.g., 'sofa' vs 'chair'). A <em>generative image model</em> (diffusion) learns data distributions p(x) to synthesize new pixels from noise/prompts. Unreliable for retail: alters true product dimensions, fabric texture, color accuracy, or hallucinates non-existent details (causing returns/misleading claims).",
+              "<strong>(b) Governance & Value Measurement:</strong> <em>Likeness</em>: written consent + compensation for real models or licensed synthetic avatars (never mimic celebrities). <em>Copyright</em>: use indemnified/licensed-training models. <em>Disclosure</em>: label 'AI-styled setting' clearly. <em>Human Review</em>: merchandiser checks product fidelity before publish. <em>Value KPIs</em>: cost/shoot saved, conversion lift, and return-rate delta (ensure returns don't spike!).",
+              "<strong>(c) AR Integration & Disruptive Innovation vs. IKEA:</strong> Integrate WebAR / mobile 'View in Your Room' (true-to-scale 3D placement with lighting). <em>Christensen Disruption</em>: IKEA relies on massive physical showrooms & flat-pack logistics (high fixed cost). Rangoli uses asset-light AR to win convenience/long-tail shoppers initially underserved by showroom trips, then moves upmarket into full-room customization without showroom capex."
+            ],
+            answer: "Generative models synthesize p(x) (risking dimension/color distortion); govern via consent, disclosure & return-rate KPIs; use WebAR to disrupt IKEA's showroom-heavy model.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["GenAI vs. Classifier", "$p(x)$ synthesis vs. $p(y\\mid x)$ label", "Diffusion can alter fabric/scale, causing customer returns & misleading claims"],
+                ["Governance & KPIs", "Consent, Copyright, Disclosure, HITL", "Track shoot savings, conversion lift, AND return-rate delta (guard against returns!)"],
+                ["AR Disruption vs. IKEA", "True-scale WebAR 'View in Room'", "Bypasses IKEA's high-capex physical showrooms to win convenience shoppers, then moves upmarket"]
+              ]
+            }
+          }
+        ]
+      },
+
+      smbp: {
+        name: "Strategic Management & Business Policy (MBA ZG611)",
+        accent: "var(--smbp-accent)",
+        soft: "var(--smbp-soft)",
+        blueprintTitle: "EC-3 Open-Book Pattern (40 Marks · 3 Layered Cases) + Prof. Seema Choubey's 29 Nov Priorities",
+        blueprintDesc: "Exam: 06 Dec 2026 (AN) · 2.5 Hours · Open Book · All Sessions 1–16. Past EC-3 format: 25/40m post-midterm (Implementation, Evaluation & Control, Governance) + 15/40m Vertical Integration, VRIO & Value Chain. Rule: 'Read case once/twice, read question THREE TIMES — never dump generic theory; tie frameworks to specific case facts & numbers!' Page refs below point directly to SMBP Final.pdf (pp.1–503).",
+        priorities: [
+          "Eval & Control / BSC (p.398 · Ref p.476)",
+          "Output vs Behaviour Controls (p.404 · Ref p.479)",
+          "5 Responsibility Centers (p.416 · Ref p.479)",
+          "Goal Displacement & ERM (p.422 · Ref p.480)",
+          "Stages I–IV & Chandler (p.379 · Ref p.471)",
+          "Agency, Board Continuum & CSR (p.449 · Ref p.481)",
+          "VRIO & Value Chain (p.129 · Ref p.490)",
+          "Comp Dynamics 5-Step (p.434 · Ref p.494)",
+          "ACK Capstone Case (Ref p.502)"
+        ],
+        topics: [
+          { id: "smbp-1", num: "T01–T03 · p.17, 38, 56", badge: "core", title: "Strategic Model, Mintzberg Craft, Decision Modes & STEEP", body: "Realized strategy blends Deliberate plans + Emergent learning (Mintzberg). 3 Strategic Logics: Position (stable), Leverage (core extension), Opportunity (fast flux). 4 Decision Modes: Entrepreneurial, Planning, Adaptive, Logical Incrementalism. STEEP scans Social, Tech, Economic, Ecological, Political/Legal → weighted in EFAS.", formula: "SM Model: Scan (STEEP/EFAS) → Formulate → Implement → Evaluate & Control (Feedback) | Ref p.500", trap: "Trap: Never mix macro STEEP variables (economy, laws) with industry-level Five Forces, or confuse internal S/W with external O/T!" },
+          { id: "smbp-2", num: "T04 & Bus · p.93, 203, 287", badge: "core", title: "Porter's 5 Forces, McGahan Change, Generic Strategies & TOWS", body: "5 Forces rate industry profitability (Rivalry, Entrants, Substitutes, Buyers, Suppliers). McGahan's 4 Change Types: Progressive, Creative, Radical, Intermediating. Generic Strategies: Cost Leadership, Differentiation, Focus (Stuck-in-the-middle risk e.g. Kingfisher+Air Deccan). TOWS pairs S/W with O/T into SO, WO, ST, WT moves; SFAS condenses top 8–10 factors.", formula: "TOWS: SO (Maxi-Maxi) · ST (Use S vs T) · WO (Overcome W via O) · WT (Defensive) | Ref p.500", trap: "Trap: Naming 'Differentiation' alone scores zero—cite cost/uniqueness mechanics and check Stuck-in-the-Middle danger!" },
+          { id: "smbp-3", num: "T05 · p.129, 148, 160", badge: "high", title: "RBV, VRIO, Core Competencies, Dynamic Capabilities & Value Chain", body: "VRIO tests Valuable (parity), Rare (temp), Costly to Imitate (unused), Organised to capture value (sustained advantage). Core Competencies pass 3 tests (wide markets, customer value, hard to copy). Dynamic Capabilities: Sense → Seize → Reconfigure. Value Chain: 5 Primary (Inbound, Ops, Outbound, Mktg, Service) + 4 Support (Infra, HRM, Tech Dev, Procurement) + Linkages.", formula: "VRIO: V → Parity | V+R → Temp | V+R+I → Unused | V+R+I+O → Sustained Advantage | Ref p.490", trap: "Trap: Value alone is competitive parity, NOT sustained advantage! Value-chain mastery always highlights cross-activity linkages." },
+          { id: "smbp-4", num: "T09 · p.241, 250, 264", badge: "high", title: "Corporate Strategy: Vertical Integration, Ansoff, BCG/GE & Alliances", body: "Directional: Growth (Concentration Vertical/Horizontal; Concentric vs Conglomerate Diversification), Stability (No-change/Pause/Profit), Retrenchment (Turnaround/Captive/Divestment/Liquidation). Tapered Vertical Integration owns core IP/silicon while outsourcing assembly (Apple). Portfolio: BCG (Stars, Cash Cows, Q-Marks, Dogs) & GE-McKinsey 9-Cell. 6 Synergy sources + Alliances Continuum.", formula: "Ansoff: Penetration → Product Dev → Market Dev → Diversification | GE = 3×3 Attractiveness × Strength | Ref p.486, 489", trap: "Trap: Full vertical integration locks capital into low-margin factories; distinguish selective/tapered IP ownership from full ownership!" },
+          { id: "smbp-5", num: "Intl · p.321, 342, 350", badge: "core", title: "International Strategy: Porter's Diamond, 3 Global Modes & Defense", body: "Diamond: Factor Conditions, Demand Conditions, Related/Supporting Industries, Firm Strategy/Structure/Rivalry. 3 Approaches: Multidomestic (Think Local/Act Local: Nestlé), Global (Standardized efficiency), Transnational (Global scale + Local responsiveness). Entry risk ladder: Export → Licensing/Franchising → Alliance/JV → Greenfield/M&A. Emerging Defense: Scale M&A (Hindalco), Transfer skills, Exploit local gaps (Paytm).", formula: "Entry Risk & Control: Export → Licensing/Franchising → Alliance/JV → Owned Subsidiary | Ref p.498", trap: "Trap: Never prescribe a single global standardized product when regulation/local tastes differ (e.g., use Multidomestic or Transnational)." },
+          { id: "smbp-6", num: "T10 · p.429, 434–440", badge: "prof", title: "Competitive Dynamics (5-Step Model), Startup Viability & Blue Ocean", body: "Prof. Choubey: 'Be VERY clear on every step!' (1) New Competitive Action (Strategic/hard to reverse vs Tactical/price cut), (2) Threat Analysis (Market Commonality × Resource Similarity), (3) Motivation & Capability (AMC: Zepto/Blinkit, Paytm/PhonePe), (4) Action Types (Mamaearth), (5) Reaction Likelihood (Market Dependence & Deep Pockets: Zerodha/Groww, Sony/boAt). Startup Idea Viability: Attractive, Achievable, Durable, Value-Creating.", formula: "Action → Threat (MC × RS) → Motivation & Capability → Action Type → Reaction (Dependence × Pockets) | Ref p.494, 497", trap: "Trap: Tactical price cuts trigger fast retaliation; strategic ecosystem moves (Zomato+Blinkit, Tata Neu) take rivals years to match!" },
+          { id: "smbp-7", num: "T11 · p.367, 379–394", badge: "prof", title: "Strategy Implementation: Chandler, Stages I–IV, 10 Problems & Turnaround", body: "Chandler: New Strategy → Admin Problems → Perf Declines → New Structure → Perf Rises. Stages: I Simple (Founder) → II Functional (silos) → III Divisional (P&L SBUs: Tata Motors PV/CV split) → IV Beyond SBU (Matrix, Network/Virtual, Cellular/Spotify). Olson et al.: Strategy + Structure + Behaviour fit. Know the 10 Implementation Problems checklist (P367), Offensive/Defensive tactics, Reengineering/Turnaround & Six Sigma DMAIC.", formula: "Stage II Functional (single-line) → Stage III Divisional (multi-segment P&L) → Matrix (dual reporting) | Ref p.471, 475", trap: "Trap: Hybrid Divisional + Shared Functions solves CEO bottleneck but immediately creates dual reporting conflict & blurred asset P&L!" },
+          { id: "smbp-8", num: "Eval · p.404–418", badge: "prof", title: "Evaluation & Control: BSC, Responsibility Centers & Contextual KPIs", body: "4-Step Process: Standards → Measure → Analyze Deviations → Correct. Balanced Scorecard: Financial (lagging/past) + Customer, Internal Business Process, Innovation & Learning (leading future drivers). 5 Responsibility Centers: Standard Cost, Revenue, Expense, Profit, Investment Center (controls Rev, Cost AND Capex/ROIC). Controls: Output (RASK–CASK, OTP), Behaviour (SOPs, checklists), Input (ISO, training). EVA = NOPAT − Capital Charge; ABC allocates overhead.", formula: "$\\text{EVA} = \\text{NOPAT} - (\\text{Capital} \\times WACC)$ &nbsp;|&nbsp; Airline KPI: $\\text{Cost/Seat-Mile}$ | Retail: $\\text{Inv Turnover}$ | Ref p.476, 479", trap: "Trap: Never classify a capex-heavy startup unit (like IndiGo Long-haul B787s) as a Cost or Revenue Center—it MUST be an Investment Center!" },
+          { id: "smbp-9", num: "Ctrl+ · p.420–424", badge: "prof", title: "Control Pitfalls, Proper Control Guidelines, Incentives & 6 ERM Modes", body: "Short-Term Orientation neglects multi-year bets. Goal Displacement: means become ends (Cisco Innovation Awards). Behaviour Substitution: staff game rewarded speed/volume at safety/quality expense (Amazon warehouse). 4 Proper Control Guidelines: min reliable info, monitor meaningful unquantifiables, timely triggers, ST+LT balance. 3 Incentive Methods: Weighted Factor (Mahindra SBU), Long-Term Eval, Segregated Strategic Funds. 6 ERM Responses: Accept, Avoid, Challenge, Prioritize, Control/Mgmt, Transfer.", formula: "Strategic Incentive Trio: Weighted Factor Chart + LT Eval + Separate Strategic vs Operational Funds | Ref p.480", trap: "Trap: Relying on financial outputs alone causes toxic Goal Displacement and invites revenue fabrication (GoMechanic)!" },
+          { id: "smbp-10", num: "Gov · p.449–468", badge: "prof", title: "Corporate Governance, Agency vs. Stewardship, Board Continuum & Carroll CSR", body: "Agency Theory (principal–agent goal conflict & info asymmetry → monitoring/SOX/Clause 49) vs Stewardship (intrinsic motivation & shared values; breaks down if unchecked, e.g., Twitter/Musk). Board Continuum: Phantom → Rubber Stamp → Minimal → Nominal → Active → Catalyst (Tata Group). Indian Companies Act 2013 Committees: Audit, Nom & Rem, CSR, Stakeholders. Carroll's Responsibilities: Economic → Legal → Ethical → Discretionary (vs Friedman). Unethical behavior drivers (P468).", formula: "Board Continuum: Phantom → Rubber Stamp → Minimal → Nominal → Active → Catalyst | Ref p.481, 485", trap: "Trap: Distinguish Aggressive Accounting (grey-zone GAAP revenue timing) from Corporate Fraud (fabricating non-existent garages/revenue)!" }
+        ],
+        cheats: [
+          { title: "Chandler Sequence (p.379)", val: "New Strategy → Admin Crisis → Perf Dip → New Structure → Perf Rises" },
+          { title: "5 Responsibility Centers (p.416)", val: "Std Cost · Revenue · Expense · Profit · Investment (Rev+Cost+Capex/ROIC)" },
+          { title: "Balanced Scorecard (p.411)", val: "Financial (Lagging) + Customer + Internal Process + Innovation/Learning (Leading)" },
+          { title: "EVA & MVA (p.408)", val: "$\\text{EVA} = \\text{NOPAT} - \\text{Cap. Charge}$ &nbsp;|&nbsp; $\\text{MVA} = \\text{Mkt Val} - \\text{Equity Paid}$" },
+          { title: "Control Traps & Funds (p.422)", val: "Goal Displacement · Behaviour Substitution · Segregate Strategic vs ST Funds" },
+          { title: "6 ERM Responses (Ref p.480)", val: "Accept · Avoid · Challenge · Prioritize · Control/Manage · Transfer" },
+          { title: "VRIO Verdict (p.129)", val: "V=Parity | V+R=Temp Adv | V+R+I=Unused | V+R+I+O=Sustained Adv" },
+          { title: "Competitive Dynamics (p.435)", val: "Action → Threat (MC×RS) → M&C → Action Type → Reaction (Dep×Res)" },
+          { title: "Board Continuum (p.449)", val: "Phantom → Rubber Stamp → Minimal → Nominal → Active → Catalyst" },
+          { title: "Carroll's CSR Pyramid (p.467)", val: "Economic (Must) → Legal (Have to) → Ethical (Should) → Discretionary (Might)" }
+        ],
+        questions: [
+          {
+            id: "smbp-q1", type: "pyq", cat: "case",
+            source: "EC-3 PYQ (May 2026) · Case 1", marks: "15m (5+5+5)", topic: "Vertical Integration, VRIO & Value Chain",
+            title: "Case 1 — Apple Inc. Global Supply Chain & Custom Silicon",
+            prompt: "Apple shifted final assembly beyond China (toward India & Vietnam across ~156 key suppliers, prepaying vendors and investing $50M in ILO/IOM supplier training), while designing proprietary A-series & M-series silicon in-house. (a) How does backward vertical integration in custom silicon build sustainable advantage vs. rivals on third-party chips, and what is the R&D cost vs. control trade-off? [5m] (b) Applying VRIO, does moving to India/Vietnam strengthen 'O' or weaken 'R' & efficiency? [5m] (c) Using Porter's Value Chain, how does diversifying 'Operations' balance geopolitical resilience vs. logistics & margin risk? [5m]",
+            principle: "Selective ('tapered') vertical integration owns high-margin, differentiating IP (custom A/M-series silicon) while outsourcing capital-intensive assembly—upgrading VRIO durability and Porter's Value Chain linkages.",
+            steps: [
+              "<strong>Q1(a) Backward Vertical Integration (5m — Ref p.488):</strong> Apple practices <em>selective ('tapered') vertical integration</em>—owning high-margin chip IP (A/M-series) while outsourcing assembly factories. Tight hardware–software–Neural Engine co-design yields superior performance-per-watt & security rivals using merchant Qualcomm/Intel silicon cannot match. <em>Trade-off:</em> billions in upfront fixed R&D and zero vendor fallback if a chip slips vs. Apple's massive global volume amortizing fixed R&D, eliminating chipmaker markups, and locking roadmap speed.",
+              "<strong>Q1(b) VRIO on India/Vietnam Shift (5m — Ref p.493):</strong> <em>Strengthens 'O' (Organized) long-term:</em> orchestrating strict quality, vendor prepayments, local govt ties, and the $50M Supplier Dev Fund across 3 countries creates a socially complex, path-dependent Organizational capability. <em>Trade-off on 'R' & efficiency:</em> splitting volume away from China's ultra-dense hub temporarily dilutes peak scale efficiency, BUT single-country China dependency was no longer Valuable under tariffs/lockdowns—multi-hub orchestration upgrades VRIO durability.",
+              "<strong>Q1(c) Porter's Value Chain Linkages (5m — Ref p.493):</strong> Diversifying Primary Activity <em>Operations</em> into India/Vietnam builds geopolitical & tariff resilience (Firm Infrastructure). Downside hits <em>Inbound/Outbound Logistics</em> (cross-border component transit, customs delays, duplicate tooling & ramp learning curves). Apple offsets this via <em>Support Activities</em>: Procurement (prepaying 156 vendors) & HRM ($50M ILO/IOM training) supporting Operations."
+            ],
+            answer: "Selective vertical integration on silicon IP + multi-hub 'O' capability under VRIO + Procurement/HRM support activities offsetting Inbound/Outbound Logistics friction (Ref pp.488, 493).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Backward Integration", "In-house A/M-series silicon", "Co-design beats merchant chips; massive volume amortizes fixed R&D"],
+                ["VRIO Impact", "Strengthens 'O' (Organized)", "Multi-country orchestration (India/Vietnam/China) + $50M fund builds path-dependent moat"],
+                ["Value Chain", "Procurement & HRM offset Logistics", "Vendor prepayments & ILO training cushion cross-border Inbound/Outbound friction"]
+              ]
+            }
+          },
+          {
+            id: "smbp-q2", type: "pyq", cat: "case",
+            source: "EC-3 PYQ (May 2026) · Case 2", marks: "15m (4+4+7)", topic: "Stages I–IV, Implementation Fixes, Responsibility Center & Controls",
+            title: "Case 2 — InterGlobe Aviation (IndiGo) Structural Pivot & Long-Haul Control",
+            prompt: "IndiGo operated a single-class, A320-only domestic LCC model, then added wide-body B787 long-haul (London/Manchester), IndiGo Stretch business class & BluChip loyalty. It reorganized into 3 customer-facing BUs sharing Engineering, IT & Finance, plus added 6 Independent Directors. (a) Using Stages of Corporate Development, why did Stage II Functional become a constraint? [4m] (b) Identify TWO post-restructuring implementation problems & 1 concrete fix each [4m]. (c) Classify the loss-making International Long-haul unit (Cost vs Revenue vs Investment Center) and recommend 1 Output Control & 1 Behaviour Control [7m].",
+            principle: "As product/market diversity grows, Stage II (Functional) hits a CEO bottleneck and P&L blindness—requiring Stage III (Divisional) BUs, explicit RACI/transfer-pricing fixes, and Investment Center controls for capital-heavy expansion.",
+            steps: [
+              "<strong>Q2(a) Stages of Corporate Development (4m — Ref p.474):</strong> Stage II (Functional) excelled for homogeneous single-aircraft/single-class domestic LCC scale. Adding B787 long-haul, Stretch business class & BluChip pushed complexity into <em>Stage III (Divisional)</em>: Stage II failed due to (1) CEO decision bottleneck across 5 silos, (2) lack of route/segment P&L visibility, and (3) conflicting operational priorities between LCC quick-turns and premium long-haul.",
+              "<strong>Q2(b) Two Implementation Problems & Fixes (4m — Ref p.474):</strong> <em>Problem 1 — Dual Reporting & Slower Decisions:</em> shared Engineering/IT/Finance create matrix conflict between functional VPs & 3 BU heads → <em>Fix:</em> formal RACI decision charter + embedded functional business partners inside each BU. <em>Problem 2 — Blurred Fleet Redeployment Accountability:</em> shifting domestic A320s to peak international routes muddies BU P&Ls → <em>Fix:</em> Central Fleet Allocation Committee with transparent internal wet-lease transfer pricing.",
+              "<strong>Q2(c) Control Design [7m — Ref p.479]:</strong> Classify as <strong>Investment Center</strong> (3m)—explicitly reject Cost Center (ignores commercial ticket/cargo revenue) & Revenue Center (ignores heavy B787 lease/fuel/slot capex); judge on 3–5 yr ROIC/EVA ramp-up. <em>Output Control (2m):</em> Route-level RASK–CASK spread, Cabin Load Factor (≥78%) & 3-yr break-even ROIC trajectory. <em>Behaviour Control (2m):</em> Standardized DGCA/EASA wide-body safety/maintenance checklists, service SOPs & mandatory CFO + Network Committee launch gate."
+            ],
+            answer: "Stage II→III via 3 BUs; fix matrix dual-reporting (RACI) & fleet transfer pricing; classify Long-Haul as Investment Center with RASK–CASK Output + DGCA Safety/Gate Behaviour controls.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Stage II $\\to$ III Pivot", "3 Customer-Facing BUs", "Eliminates 5-silo CEO bottleneck & separates LCC vs. premium long-haul P&Ls"],
+                ["Implementation Fixes", "RACI + Wet-Lease Transfer Price", "Resolves matrix dual-reporting and blurred A320 fleet-redeployment accountability"],
+                ["Long-Haul Control", "Investment Center (not Cost/Rev)", "Output: RASK–CASK, $\\ge 78\\%$ load, 3-yr ROIC; Behaviour: DGCA checks + CFO gate"]
+              ]
+            }
+          },
+          {
+            id: "smbp-q3", type: "pyq", cat: "case",
+            source: "EC-3 PYQ (May 2026) · Case 3", marks: "10m (5+5)", topic: "Corporate Governance, Fiduciary Compliance & Agency Theory",
+            title: "Case 3 — GoMechanic Governance Crisis & VC Growth Pressure",
+            prompt: "GoMechanic overstated revenue and fabricated ~60 garages to secure a $75–100M Series D round (missed by statutory auditors PwC/KPMG, caught in EY investigative DD; 70% staff layoffs before Lifelong Group turnaround to ₹350 cr ARR). (a) How should a VC-backed Board balance hyper-growth pressure with fiduciary compliance, and where is the boundary between 'aggressive accounting' and 'corporate fraud'? [5m] (b) Evaluate how 'Growth at All Costs' creates a specific Agency Problem [5m].",
+            principle: "Aggressive accounting bends judgment within GAAP/Ind-AS rules; corporate fraud fabricates non-existent transactions (60 fake garages). 'Growth at All Costs' triggers moral hazard when founder/VC incentives reward gross GMV over audited cash.",
+            steps: [
+              "<strong>Q3(a) Board Balance & Accounting vs. Fraud Boundary (5m — Ref p.483):</strong> <em>Balance via Duty of Care & SOX/SEBI Clause 49:</em> (1) separate VC deal partners from an Independent Audit Committee, (2) Balanced Scorecard equity KPIs tied to net cash collected & audit quality (never gross GMV/garage count alone), (3) surprise physical/operational verification audits + anonymous employee whistleblower channel. <em>Boundary:</em> Aggressive accounting stretches grey-zone GAAP/Ind-AS timing assumptions on <em>real</em> transactions; Corporate Fraud fabricates non-existent assets/revenues (~60 fictitious garages).",
+              "<strong>Q3(b) Agency Problem in Hyper-Growth Startups (5m — Ref p.484):</strong> (1) <em>Goal Misalignment:</em> VCs chase sustainable equity value yet fundraising up-rounds pressure founders to hit vanity growth targets at any unit-economic cost. (2) <em>Information Asymmetry & Moral Hazard:</em> Founders control granular 1,000+ garage field ops investors cannot see directly—leading to fabrication rationalized as 'passion getting the better of us'. (3) <em>Weak Monitoring:</em> Rubber-stamp governance relied on statutory sampling until EY DD caught reality; Lifelong Group proved transparent cash-flow controls cure the agency failure."
+            ],
+            answer: "Independent Audit Committee + cash/operational DD + whistleblower channel; Fraud = fabricating fake assets vs GAAP timing; Growth-at-all-costs creates Principal–Agent moral hazard.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Board Fiduciary Balance", "Independent Audit Comm + BSC", "Tie equity/bonuses to net cash collected & audit quality; add surprise physical audits"],
+                ["Accounting vs. Fraud", "Judgment vs. Fabrication", "Timing/provision estimates = aggressive; 60 non-existent garages = fraud"],
+                ["Agency Problem", "Moral Hazard & Info Asymmetry", "Founder hides unit-economics decay to raise $75–100M Series D; auditors missed DD"]
+              ]
+            }
+          },
+          {
+            id: "smbp-q4", type: "mock", cat: "case",
+            source: "Last Class Capstone (29 Nov 2026)", marks: "Full Syllabus", topic: "STEEP, VRIO, Ansoff, Implementation & BSC Control",
+            title: "Amar Chitrakatha (ACK): Full-Syllabus Synthesis Case (vs. Kodak & Nokia)",
+            prompt: "Traditional brick-and-mortar comic publisher (founded 1967) faced print decline and child shift toward digital gaming/video, while holding priceless hand-drawn historical IP. Pre-COVID digital lagged until COVID triggered a 30-day free app promo (500k downloads), B2B school/corporate tie-ups, international higher-value vs domestic high-volume pricing, and parent-buyer vs child-user divergence—plus AI-lookalike IP threats. Map the entire strategic arc.",
+            principle: "Unlike Kodak/Nokia (who perished by confusing their physical medium with their core value), ACK treated digital as a channel while keeping its VRIO storytelling/IP as the North Star—using Balanced Scorecard stickiness KPIs rather than vanity downloads.",
+            steps: [
+              "<strong>1. External Pressure & Core VRIO (Pre-Midterm + T05):</strong> STEEP shift (mobile kids, COVID lockdowns). VRIO moat = trusted 1967 heritage brand, deep primary research & storytelling IP (unlike Kodak/Nokia, ACK did NOT abandon its core USP or perish via inertia).",
+              "<strong>2. Strategic Choice & Adaptation (Ansoff / Ambidexterity):</strong> Combined legacy print + omnichannel digital app + B2B educational partnerships. Tailored pricing/packaging separately for high-volume India vs high-value international markets, and adapted UX for child direct readers vs parent buyers.",
+              "<strong>3. Evaluation, Control & Governance (T14–T15 — Last Class Key):</strong> Track Balanced Scorecard KPIs—do NOT stop at raw downloads/subscriptions! Catch deviations where subscriptions rise but actual readability/stickiness lags, then adjust content/UX; protect IP legally against AI imitation."
+            ],
+            answer: "Digital as channel, storytelling/IP as core North Star; differentiate domestic vs international pricing; use BSC readability/stickiness metrics (not vanity downloads) to steer.",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["STEEP & VRIO", "1967 Heritage + Hand-drawn IP", "Deep primary research & trusted brand resist AI-lookalike commoditization"],
+                ["Ansoff / Ambidexterity", "Omnichannel + B2B + Geo Pricing", "High-volume domestic vs. high-value international; child UX vs. parent buyer"],
+                ["BSC Control (T14–T15)", "Readability/Stickiness > Downloads", "Flags drop-off between app installs and actual engagement; guides content/UX fixes"]
+              ]
+            }
+          },
+          {
+            id: "smbp-q5", type: "pyq", cat: "case",
+            source: "EC-2 Past-Year Essentials", marks: "6–7m", topic: "Decision Modes (Mintzberg) & EFAS Matrix",
+            title: "Startup Decision-Mode Evolution & Weighted EFAS Calculation",
+            prompt: "(A) A scaling startup succeeded with Entrepreneurial Mode and weighs Planning Mode vs Adaptive Mode vs Logical Incrementalism. Recommend a hybrid. (B) Explain the exact scoring rule for an EFAS Matrix (e.g., Air India).",
+            principle: "Scaling startups outgrow pure Entrepreneurial intuition and need a hybrid of Entrepreneurial vision + Planning budgets/controls + Logical Incrementalism pilots. In EFAS, industry importance weights MUST sum strictly to 1.00 (midpoint 2.50).",
+            steps: [
+              "<strong>(A) 4 Decision Modes Hybrid (EC-2 2025-26 Q2 — Ref p.497):</strong> <em>Entrepreneurial</em> delivers bold speed & vision but creates founder dependence; <em>Planning</em> adds forecasts/accountability but risks slow bureaucracy; <em>Adaptive</em> drifts reactively; <em>Logical Incrementalism</em> tests staged pilots before irreversible bets. Hybrid recommendation: keep entrepreneurial strategic intent + planning budgets/risk controls + logical incremental experiments for uncertain launches.",
+              "<strong>(B) EFAS Matrix Scoring Rule (EC-2 2024-25 Q2 — p.173 / Ref p.500):</strong> List ~5 top Opportunities + ~5 Threats → assign Industry Importance <em>Weights</em> summing strictly to <strong>1.00</strong> → assign Company Response <em>Ratings</em> (1 = poor to 4 = superior) → multiply Weight × Rating → sum Weighted Score (midpoint = <strong>2.50</strong>; e.g., Air India 2.78 = moderately above-average response)."
+            ],
+            answer: "Combine Entrepreneurial vision + Planning budgets + Logical Incremental pilots; EFAS Weights MUST sum to 1.00 (benchmark weighted score = 2.50).",
+            summaryTable: {
+              headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
+              rows: [
+                ["Mintzberg Hybrid", "Entrepreneurial + Planning + Incr.", "Preserves speed/vision while adding financial guardrails & staged market pilots"],
+                ["EFAS Scoring Rule", "$\\sum \\text{Weights} = 1.00$ ($1$–$4$ Rating)", "Sum(Weight $\\times$ Rating); $>2.50$ (e.g., Air India $2.78$) = above-average response"]
+              ]
+            }
+          }
+        ]
+      }
+    };
+
+    // State & Persistence
+    const state = {
+      activeTab: localStorage.getItem("ec3_tab") || "me",
+      theme: localStorage.getItem("ec3_theme") || "light",
+      mastered: JSON.parse(localStorage.getItem("ec3_mastered") || "{}"),
+      filters: { me: "all", aml: "all", da: "all", smbp: "all" },
+      queries: { me: "", aml: "", da: "", smbp: "" },
+      timed: false,
+      timerSec: 150 * 60,
+      timerId: null
+    };
+
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.textContent = state.theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    function applyAccent(subj) {
+      const root = document.documentElement.style;
+      if (subj === "me") { root.setProperty("--accent", "var(--me-accent)"); root.setProperty("--accent-soft", "var(--me-soft)"); }
+      if (subj === "aml") { root.setProperty("--accent", "var(--aml-accent)"); root.setProperty("--accent-soft", "var(--aml-soft)"); }
+      if (subj === "da") { root.setProperty("--accent", "var(--da-accent)"); root.setProperty("--accent-soft", "var(--da-soft)"); }
+      if (subj === "smbp") { root.setProperty("--accent", "var(--smbp-accent)"); root.setProperty("--accent-soft", "var(--smbp-soft)"); }
+    }
+
+    function renderSubject(subj) {
+      const d = DATA[subj];
+      const panel = document.getElementById(`panel-${subj}`);
+      const total = d.topics.length;
+      const doneCount = d.topics.filter(t => state.mastered[t.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      panel.innerHTML = `
+        <div class="sub-toolbar">
+          <div class="search-box">
+            <input type="search" id="search-${subj}" placeholder="Search ${d.name} concepts, formulas, mocks, PYQs..." value="${state.queries[subj]}" />
+          </div>
+          <div class="progress-wrap">
+            <span id="prog-lbl-${subj}">${doneCount}/${total} topics mastered (${pct}%)</span>
+            <div class="progress-bar"><div class="progress-fill" id="prog-bar-${subj}" style="width:${pct}%"></div></div>
+          </div>
+        </div>
+
+        <div class="blueprint">
+          <h2>${d.blueprintTitle}</h2>
+          <p>${d.blueprintDesc}</p>
+          <div class="priority-strip">
+            ${d.priorities.map(p => `<span class="prio-chip">${p}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h3>1. Sequential Concept Roadmap</h3>
+        </div>
+        <div class="roadmap-grid" id="topics-${subj}">
+          ${d.topics.map(t => {
+            const isM = !!state.mastered[t.id];
+            const bClass = t.badge === "high" ? "badge-high" : (t.badge === "prof" ? "badge-prof" : "badge-core");
+            const bText = t.badge === "high" ? "High Priority" : (t.badge === "prof" ? "Prof Highlighted" : "Core");
+            return `
+              <article class="topic-card ${isM ? "mastered" : ""}" data-search="${(t.num + " " + t.title + " " + t.body + " " + t.formula + " " + t.trap).toLowerCase()}">
+                <div class="topic-top">
+                  <span class="topic-num">${t.num}</span>
+                  <span class="badge ${bClass}">${bText}</span>
+                </div>
+                <h4 class="topic-title">${t.title}</h4>
+                <p class="topic-body">${t.body}</p>
+                <div class="formula-box">${t.formula}</div>
+                <div class="trap-note">${t.trap}</div>
+                <div class="master-check">
+                  <label>
+                    <input type="checkbox" data-topic-id="${t.id}" data-subj="${subj}" ${isM ? "checked" : ""} />
+                    Mark Mastered
+                  </label>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+        <div class="empty-msg" id="empty-topics-${subj}">No matching topics found.</div>
+
+        <div class="sec-head">
+          <h3>2. Quick-Reference Formula &amp; Framework Cheat Sheet</h3>
+        </div>
+        <div class="cheat-grid" id="cheats-${subj}">
+          ${d.cheats.map(c => `
+            <div class="cheat-card" data-search="${(c.title + " " + c.val).toLowerCase()}">
+              <h4>${c.title}</h4>
+              <div class="cheat-val">${c.val}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="sec-head">
+          <h3>3. Mock Questions &amp; PYQs (Step-by-Step Solutions)</h3>
+          <div class="filter-pills" data-subj="${subj}">
+            <button class="pill-btn ${state.filters[subj]==="all"?"active":""}" data-filter="all">All</button>
+            <button class="pill-btn ${state.filters[subj]==="pyq"?"active":""}" data-filter="pyq">PYQs</button>
+            <button class="pill-btn ${state.filters[subj]==="mock"?"active":""}" data-filter="mock">Mocks / Samples</button>
+            <button class="pill-btn ${state.filters[subj]==="numerical"?"active":""}" data-filter="numerical">Numericals</button>
+            <button class="pill-btn ${state.filters[subj]==="case"?"active":""}" data-filter="case">Cases / Theory</button>
+          </div>
+        </div>
+        <div class="q-list" id="qs-${subj}">
+          ${d.questions.map(q => `
+            <article class="q-card" data-type="${q.type}" data-cat="${q.cat}" data-search="${(q.source + " " + q.topic + " " + q.title + " " + q.prompt + " " + q.answer).toLowerCase()}">
+              <div class="q-meta">
+                <span class="topic-num">${q.source}</span>
+                <span class="badge badge-prof">${q.marks}</span>
+                <span class="badge badge-core">${q.topic}</span>
+              </div>
+              <h4 class="q-title">${q.title}</h4>
+              <p class="q-prompt">${q.prompt}</p>
+              ${q.table ? `
+                <div class="data-table-wrap">
+                  <table class="q-table">
+                    <thead><tr>${q.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                    <tbody>${q.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+                  </table>
+                </div>
+              ` : ""}
+              <details class="sol-box">
+                <summary><span>Show Step-by-Step Boilerplate Solution</span><span>▾</span></summary>
+                ${q.principle ? `<div class="principle-banner"><strong>Core Principle:</strong> ${q.principle}</div>` : ""}
+                <ul class="sol-steps">
+                  ${q.steps.map(s => `<li class="sol-step">${s}</li>`).join("")}
+                </ul>
+                <div class="final-ans">Final Answer: ${q.answer}</div>
+                ${q.summaryTable ? `
+                  <div class="summary-title">Summary &amp; Rationale</div>
+                  <div class="data-table-wrap summary-table-wrap">
+                    <table class="q-table">
+                      <thead><tr>${q.summaryTable.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                      <tbody>${q.summaryTable.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+                    </table>
+                  </div>
+                ` : ""}
+              </details>
+            </article>
+          `).join("")}
+        </div>
+        <div class="empty-msg" id="empty-qs-${subj}">No matching questions found.</div>
+      `;
+
+      // Bind search
+      const searchEl = document.getElementById(`search-${subj}`);
+      searchEl.addEventListener("input", (e) => {
+        state.queries[subj] = e.target.value;
+        applyFilters(subj);
+      });
+
+      // Bind filter pills
+      panel.querySelectorAll(".filter-pills .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filters[subj] = btn.dataset.filter;
+          panel.querySelectorAll(".filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyFilters(subj);
+        });
+      });
+
+      // Bind mastery checkboxes
+      panel.querySelectorAll('input[type="checkbox"][data-topic-id]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.mastered[cb.dataset.topicId] = cb.checked;
+          localStorage.setItem("ec3_mastered", JSON.stringify(state.mastered));
+          cb.closest(".topic-card").classList.toggle("mastered", cb.checked);
+          const done = d.topics.filter(t => state.mastered[t.id]).length;
+          const p = Math.round((done / total) * 100);
+          document.getElementById(`prog-lbl-${subj}`).textContent = `${done}/${total} topics mastered (${p}%)`;
+          document.getElementById(`prog-bar-${subj}`).style.width = `${p}%`;
+        });
+      });
+
+      applyFilters(subj);
+    }
+
+    function applyFilters(subj) {
+      const q = state.queries[subj].trim().toLowerCase();
+      const f = state.filters[subj];
+
+      let tVis = 0;
+      document.querySelectorAll(`#topics-${subj} .topic-card`).forEach(card => {
+        const show = !q || card.dataset.search.includes(q);
+        card.style.display = show ? "" : "none";
+        if (show) tVis++;
+      });
+      document.getElementById(`empty-topics-${subj}`).style.display = tVis ? "none" : "block";
+
+      document.querySelectorAll(`#cheats-${subj} .cheat-card`).forEach(card => {
+        card.style.display = (!q || card.dataset.search.includes(q)) ? "" : "none";
+      });
+
+      let qVis = 0;
+      document.querySelectorAll(`#qs-${subj} .q-card`).forEach(card => {
+        const matchQ = !q || card.dataset.search.includes(q);
+        const matchF = f === "all" || card.dataset.type === f || card.dataset.cat === f;
+        const show = matchQ && matchF;
+        card.style.display = show ? "" : "none";
+        if (show) qVis++;
+      });
+      document.getElementById(`empty-qs-${subj}`).style.display = qVis ? "none" : "block";
+    }
+
+    function switchTab(subj) {
+      state.activeTab = subj;
+      localStorage.setItem("ec3_tab", subj);
+      applyAccent(subj);
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.subj === subj;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tabpanel").forEach(p => {
+        p.hidden = p.id !== `panel-${subj}`;
+      });
+    }
+
+    // Tab clicks & keyboard navigation (ArrowLeft / ArrowRight / Home / End)
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.subj));
+      btn.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabBtns[(idx + 1) % tabBtns.length];
+        if (e.key === "ArrowLeft") next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+        if (e.key === "Home") next = tabBtns[0];
+        if (e.key === "End") next = tabBtns[tabBtns.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          switchTab(next.dataset.subj);
+        }
+      });
+    });
+
+    // Global controls
+    themeBtn.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      localStorage.setItem("ec3_theme", state.theme);
+      themeBtn.textContent = state.theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    const hideFormulasBtn = document.getElementById("hideFormulasBtn");
+    hideFormulasBtn.addEventListener("click", () => {
+      document.body.classList.toggle("hide-formulas");
+      hideFormulasBtn.classList.toggle("active");
+    });
+
+    const timedBtn = document.getElementById("timedBtn");
+    const timerPill = document.getElementById("timerPill");
+    const timerDisplay = document.getElementById("timerDisplay");
+    timedBtn.addEventListener("click", () => {
+      state.timed = !state.timed;
+      timedBtn.classList.toggle("active", state.timed);
+      timerPill.classList.toggle("visible", state.timed);
+      document.body.classList.toggle("timed-hide", state.timed);
+      if (state.timed) {
+        document.querySelectorAll("details.sol-box").forEach(d => d.open = false);
+        state.timerSec = 150 * 60;
+        if (state.timerId) clearInterval(state.timerId);
+        state.timerId = setInterval(() => {
+          if (state.timerSec > 0) state.timerSec--;
+          const m = String(Math.floor(state.timerSec / 60)).padStart(2, "0");
+          const s = String(state.timerSec % 60).padStart(2, "0");
+          timerDisplay.textContent = `${m}:${s}`;
+        }, 1000);
+      } else if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    });
+
+    function renderLatex(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    window.renderAllLatex = function () {
+      renderLatex(document.body);
+    };
+
+    // Init
+    ["me", "aml", "da", "smbp"].forEach(renderSubject);
+    switchTab(state.activeTab);
+    renderLatex(document.body);
+  </script>
+</body>
+</html>
