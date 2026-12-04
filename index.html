@@ -645,19 +645,18 @@
         questions: [
           {
             id: "me-q1", type: "mock", cat: "numerical",
-            source: "Final Class 02 Dec + Quiz Q7", marks: "8–10m", topic: "Centralised Cartel & Combined MC",
-            title: "Multi-Plant / Centralised Cartel Allocation (Both Variants)",
-            prompt: "(A) Final Class (02 Dec): At $MC = ₹4$, Firm 1 supplies $20$ units and Firm 2 supplies $30$ units. Market $MR = MC_{\\text{combined}}$ at $Q = 50$, $P = ₹8$. $ATC_1 = ₹7$, $ATC_2 = ₹6$. Find output allocation &amp; profits.<br>(B) Quiz Q7: $P = 32 - Q$, $MC_1 = 2 + 2Q_1$, $MC_2 = 2 + 4Q_2$. Build combined $MC$, find $Q^*$, $P^*$, $Q_1$, $Q_2$.",
+            source: "Oligopoly Quiz Q7 + Final Class 02 Dec", marks: "8–10m", topic: "Centralised Cartel & Combined MC",
+            title: "Centralised Cartel: Combined MC, Output Allocation & Cheating",
+            prompt: "<strong>(A) Oligopoly Quiz Q7:</strong> Two steel makers form a centralised cartel. This is illegal in India. Use it only to learn the method. Market demand is $P = 32 - Q$. $P$ is in Rs thousand per tonne. $Q$ is in lakh tonnes. Firm 1 has $MC_1 = 2 + 2Q_1$. Firm 2 has $MC_2 = 2 + 4Q_2$.<br>(a) Build the combined marginal cost curve.<br>(b) Find the cartel's total output and the price. Use $MR = 32 - 2Q$.<br>(c) Find how much each firm produces.<br>(d) At this output, compare the price with each firm's $MC$. Why is each member tempted to cheat?<br><br><strong>(B) Final Class (02 Dec):</strong> At $MC = ₹4$, Firm 1 supplies $20$ units and Firm 2 supplies $30$ units. The market cartel optimum occurs where market $MR$ equals combined $MC$ at total output $50$ and price $₹8$. Firm 1 $ATC$ is $₹7$ and Firm 2 $ATC$ is $₹6$. Find the output allocation and each firm's profit.",
             principle: "A centralised cartel acts like a multi-plant monopolist: it sums member outputs horizontally at each common $MC$ (never vertically!), equates Market $MR = MC_{\\text{combined}}$ for $Q^*$, and allocates quotas so $MC_1 = MC_2 = MR^*$.",
             steps: [
-              "<strong>Part A — Step 1 (Horizontal Sum at $MC = ₹4$):</strong> Outputs add horizontally at a common marginal cost:$$Q_{\\text{combined}} = Q_1 + Q_2 = 20 + 30 = 50\\text{ units}$$",
-              "<strong>Part A — Step 2 (Revenues, Costs &amp; Profits):</strong> Compute each firm's total revenue, total cost, and profit at $P^* = ₹8$:$$\\begin{aligned} \\pi_1 &= (P^* - ATC_1)Q_1 = (8 - 7)\\times 20 = ₹20 \\\\ \\pi_2 &= (P^* - ATC_2)Q_2 = (8 - 6)\\times 30 = ₹60 \\end{aligned}$$",
-              "<strong>Part B — Step 1 (Invert Each Firm's $MC$ Curve):</strong> Express each firm's output $Q_i$ as a function of $MC$:$$\\begin{aligned} MC_1 &= 2 + 2Q_1 \\implies Q_1 = \\frac{MC - 2}{2} \\\\ MC_2 &= 2 + 4Q_2 \\implies Q_2 = \\frac{MC - 2}{4} \\end{aligned}$$",
-              "<strong>Part B — Step 2 (Horizontal Sum &amp; Combined $MC$):</strong> Add quantities horizontally at a common $MC$, then rearrange back for $MC_{\\text{combined}}$:$$Q = Q_1 + Q_2 = (MC - 2)\\left(\\frac{1}{2} + \\frac{1}{4}\\right) = \\frac{3}{4}(MC - 2) \\implies MC_{\\text{combined}} = 2 + \\frac{4}{3}Q$$",
-              "<strong>Part B — Step 3 (Cartel Optimum $Q^*$ &amp; $P^*$):</strong> From $P = 32 - Q$, apply the twice-the-slope rule to get $MR = 32 - 2Q$, then equate $MR = MC_{\\text{combined}}$:$$32 - 2Q = 2 + \\frac{4}{3}Q \\implies \\frac{10}{3}Q = 30 \\implies Q^* = 9\\text{ lakh tonnes}$$Substitute $Q^* = 9$ back into Market Demand:$$P^* = 32 - 9 = ₹23\\text{ thousand/tonne}$$",
-              "<strong>Part B — Step 4 (Allocate Quotas &amp; Check Cheating):</strong> At $Q^* = 9$, $MR^* = 32 - 2(9) = 14$. Set each firm's $MC_i = 14$:$$\\begin{aligned} 2 + 2Q_1 &= 14 \\implies Q_1^* = 6\\text{ lakh tonnes} \\\\ 2 + 4Q_2 &= 14 \\implies Q_2^* = 3\\text{ lakh tonnes} \\quad (6 + 3 = 9\\;\\checkmark) \\end{aligned}$$Since $P^* - MC^* = 23 - 14 = +₹9\\text{k/tonne} > 0$, both members are tempted to secretly exceed quota."
+              "<strong>Part A — (a) Build Combined Marginal Cost:</strong> Invert each firm's $MC$ to express quantity as a function of $MC$, then sum quantities horizontally:$$\\begin{aligned} MC_1 &= 2 + 2Q_1 \\implies Q_1 = \\frac{MC - 2}{2} \\\\ MC_2 &= 2 + 4Q_2 \\implies Q_2 = \\frac{MC - 2}{4} \\\\ Q &= Q_1 + Q_2 = (MC - 2)\\left(\\frac{1}{2} + \\frac{1}{4}\\right) = \\frac{3}{4}(MC - 2) \\implies MC_{\\text{combined}} = 2 + \\frac{4}{3}Q \\end{aligned}$$",
+              "<strong>Part A — (b) Cartel Total Output &amp; Price:</strong> Equate $MR = 32 - 2Q$ to $MC_{\\text{combined}}$:$$32 - 2Q = 2 + \\frac{4}{3}Q \\implies \\frac{10}{3}Q = 30 \\implies Q^* = 9\\text{ lakh tonnes}$$Substitute $Q^* = 9$ into Market Demand:$$P^* = 32 - 9 = ₹23\\text{ thousand/tonne}$$",
+              "<strong>Part A — (c) Individual Firm Quotas:</strong> At $Q^* = 9$, common marginal cost equals $MR^* = 32 - 2(9) = 14$. Set each firm's $MC_i = 14$:$$\\begin{aligned} 2 + 2Q_1 &= 14 \\implies Q_1^* = 6\\text{ lakh tonnes} \\\\ 2 + 4Q_2 &= 14 \\implies Q_2^* = 3\\text{ lakh tonnes} \\quad (6 + 3 = 9\\;\\checkmark) \\end{aligned}$$",
+              "<strong>Part A — (d) Cheating Incentive:</strong> Price ($₹23\\text{k}$) exceeds $MC$ ($₹14\\text{k}$) by $+₹9\\text{k/tonne}$. Every extra tonne sold above quota earns $+₹9\\text{k}$ extra profit while rivals restrict output.",
+              "<strong>Part B — Final Class (02 Dec) Allocation &amp; Profits:</strong> Horizontal sum at $MC = 4$: $20 + 30 = 50$. Profits at $P = ₹8$:$$\\pi_1 = (8 - 7)\\times 20 = ₹20, \\qquad \\pi_2 = (8 - 6)\\times 30 = ₹60$$Firm 2 earns $3\\times$ more because it is more cost-efficient ($ATC_2 = 6 < ATC_1 = 7$)."
             ],
-            answer: "Part A: $Q=50, P=₹8, \\pi_1=₹20, \\pi_2=₹60$. Part B: $MC_c = 2+\\frac{4}{3}Q$, $Q^*=9$, $P^*=₹23\\text{k}$, $Q_1^*=6$, $Q_2^*=3$ (cheating gain $+₹9\\text{k/t}$).",
+            answer: "Quiz Q7: $MC_c = 2+\\frac{4}{3}Q$, $Q^*=9$ L t, $P^*=₹23\\text{k}$, $Q_1^*=6, Q_2^*=3$ ($+₹9\\text{k/t}$ cheat gain). Final Class: $Q=50, P=₹8, \\pi_1=₹20, \\pi_2=₹60$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
@@ -670,59 +669,58 @@
           },
           {
             id: "me-q2", type: "mock", cat: "numerical",
-            source: "Quiz Q2 + Quiz Q4 + Quiz Q6", marks: "8m", topic: "n-Firm Cournot, Differentiated Bertrand & Price Leadership",
-            title: "Oligopoly Numericals: n-Cournot, Bertrand & Market-Sharing Leader",
-            prompt: "(A) Quiz Q2: Coaching apps face $P = 30 - 5Q$ ($P$ in ₹100, $Q$ in lakh), $MC = 0$, $Q_{\\text{full}} = 6$ lakh. Find $Q$, $P$, and Industry $TR$ for $n = 1, 2, 3$.<br>(B) Quiz Q4: Chai sellers $Q_i = 70 - 2P_i + P_j$, $MC = ₹10$. Find Nash price &amp; test $P = ₹40$ collusion vs. cutting to $₹35$.",
-            principle: "Symmetric $n$-firm Cournot output is $q_i^* = \\frac{a-c}{(n+1)b}$; adding rivals expands industry $Q$ and erodes industry profit. In Differentiated Bertrand, each firm sets $\\frac{\\partial\\pi_i}{\\partial P_i} = 0$ assuming rival price is fixed.",
+            source: "Oligopoly Quiz Q2 & Q4 (Verbatim)", marks: "8m", topic: "n-Firm Cournot & Differentiated Bertrand",
+            title: "Cournot Coaching Apps (Q2) & Differentiated Bertrand Chai Sellers (Q4)",
+            prompt: "<strong>(A) Quiz Q2 (Cournot model):</strong> Two online coaching apps sell recorded classes. Market demand is $P = 30 - 5Q$. $P$ is the monthly fee in Rs hundred. $Q$ is subscribers in lakh. Serving one more student costs nothing. Full demand is 6 lakh, where the fee falls to zero.<br>(a) If only one app sells, find its output, fee and monthly revenue.<br>(b) A second app enters. Using Cournot's model, find each app's output, the fee and each app's revenue.<br>(c) What would the fee be if there were three apps?<br>(d) Compare total industry revenue in parts (a), (b) and (c). <em>(Note: Rs hundred × lakh = Rs 1 crore.)</em><br><br><strong>(B) Quiz Q4 (Bertrand &amp; isoprofit):</strong> Two tea sellers, A and B, sell the same chai in a market. Cost is Rs 10 a litre for both. Litres sold by a firm $= 70 - 2$ times its own price plus the rival's price. Prices are in Rs per litre.<br>(a) Both charge Rs 30. Find litres sold and profit of each. (b) A stays at Rs 30, B raises to Rs 35. Find B's profit. (c) Both charge Rs 40. Find profit of each. (d) Both at Rs 40, A cuts to Rs 35 and B stays. Find A's profit. What does this say about keeping price at Rs 40?",
+            principle: "Extract variables from prose first: 'serving one more student costs nothing' $\\implies MC = 0$; 'litres sold $= 70 - 2\\times$ own price $+$ rival price' $\\implies Q_i = 70 - 2P_i + P_j$. Under Cournot, $n$ symmetric firms each sell $\\frac{1}{n+1}$ of full demand.",
             steps: [
-              "<strong>Part A — Step 1 ($n$-Firm Symmetric Cournot Formula):</strong> For linear demand $P = a - bQ$ and constant $MC = c$, where $Q_{\\text{full}} = \\frac{30}{5} = 6$ lakh:$$q_i^* = \\frac{a - c}{(n + 1)b} = \\frac{Q_{\\text{full}}}{n + 1}$$",
-              "<strong>Part A — Step 2 ($n = 1, 2, 3$ Comparison):</strong> Note that $₹100 \\times 1\\text{ lakh} = ₹1\\text{ crore}$:$$\\begin{aligned} n=1\\text{ (Monopoly)} &: Q = \\frac{6}{2} = 3\\text{L},\\quad P = 30 - 5(3) = 15\\text{ (₹1,500)},\\quad TR = ₹45\\text{ cr} \\\\ n=2\\text{ (Duopoly)} &: q_i = \\frac{6}{3} = 2\\text{L},\\; Q = 4\\text{L},\\quad P = 10\\text{ (₹1,000)},\\quad TR = ₹40\\text{ cr} \\\\ n=3\\text{ (3 Firms)} &: q_i = \\frac{6}{4} = 1.5\\text{L},\\; Q = 4.5\\text{L},\\quad P = 7.5\\text{ (₹750)},\\quad TR = ₹33.75\\text{ cr} \\end{aligned}$$",
-              "<strong>Part B — Step 1 (Differentiated Bertrand Best-Response):</strong> Expand Firm A's profit function and take the first-order condition $\\frac{\\partial\\pi_A}{\\partial P_A} = 0$:$$\\begin{aligned} \\pi_A &= (P_A - 10)(70 - 2P_A + P_B) = -2P_A^2 + (90 + P_B)P_A - (700 + 10P_B) \\\\ \\frac{\\partial\\pi_A}{\\partial P_A} &= -4P_A + 90 + P_B = 0 \\implies P_A^* = 22.5 + 0.25P_B \\end{aligned}$$",
-              "<strong>Part B — Step 2 (Symmetric Nash Equilibrium &amp; Cheating Test):</strong> By symmetry $P_A^* = P_B^* = P^*$:$$P^* = 22.5 + 0.25P^* \\implies 0.75P^* = 22.5 \\implies P^* = ₹30 \\quad (Q = 40\\text{L},\\; \\pi^* = ₹800\\text{ each})$$If both collude at $₹40$: $Q = 70 - 80 + 40 = 30\\text{L} \\implies \\pi = (40-10)\\times 30 = ₹900$. If A cuts to $₹35$ while B holds $₹40$:$$Q_A = 70 - 2(35) + 40 = 40\\text{L} \\implies \\pi_A = (35 - 10)\\times 40 = ₹1,000 > ₹900$$Collusion unravels back to the Nash Equilibrium $P^* = ₹30$."
+              "<strong>Part A — Identify Variables &amp; Solve (a)–(d):</strong> 'Costs nothing' $\\implies MC = 0$. Full demand $Q_{\\text{full}} = 6$ lakh ($30 - 5Q = 0$). Using $q_i^* = \\frac{Q_{\\text{full}}}{n+1}$:$$\\begin{aligned} \\text{(a) } n=1 &: Q = \\frac{6}{2} = 3\\text{ lakh},\\quad P = 30 - 5(3) = 15\\text{ (₹1,500)},\\quad TR = 3\\times 15 = ₹45\\text{ cr} \\\\ \\text{(b) } n=2 &: q_i = \\frac{6}{3} = 2\\text{L each } (Q=4\\text{L}),\\quad P = 30 - 20 = 10\\text{ (₹1,000)},\\quad TR_i = ₹20\\text{ cr } (\\text{Total } ₹40\\text{ cr}) \\\\ \\text{(c) } n=3 &: q_i = \\frac{6}{4} = 1.5\\text{L each } (Q=4.5\\text{L}),\\quad P = 30 - 22.5 = 7.5\\text{ (₹750)},\\quad TR_{\\text{tot}} = ₹33.75\\text{ cr} \\end{aligned}$$(d) More rivals increase total output ($3 \\to 4 \\to 4.5$ L), lower price, and shrink total industry revenue ($₹45\\text{ cr} \\to ₹40\\text{ cr} \\to ₹33.75\\text{ cr}$).",
+              "<strong>Part B — Identify Equations &amp; Solve (a)–(d):</strong> $MC = 10$, $Q_A = 70 - 2P_A + P_B$, $\\pi_A = (P_A - 10)Q_A$:$$\\begin{aligned} \\text{(a) Both } ₹30 &: Q = 70 - 60 + 30 = 40\\text{ L},\\quad \\pi = (30 - 10)\\times 40 = ₹800\\text{ each (Nash Eq!)} \\\\ \\text{(b) } P_A=30, P_B=35 &: Q_B = 70 - 70 + 30 = 30\\text{ L},\\quad \\pi_B = (35 - 10)\\times 30 = ₹750\\text{ (worse off!)} \\\\ \\text{(c) Both } ₹40 &: Q = 70 - 80 + 40 = 30\\text{ L},\\quad \\pi = (40 - 10)\\times 30 = ₹900\\text{ each} \\\\ \\text{(d) } P_A=35, P_B=40 &: Q_A = 70 - 70 + 40 = 40\\text{ L},\\quad \\pi_A = (35 - 10)\\times 40 = ₹1,000 > ₹900 \\end{aligned}$$Keeping price at $₹40$ will not hold without binding enforcement because each seller gains by undercutting."
             ],
-            answer: "Cournot: Industry $TR$ falls $45 \\to 40 \\to 33.75$ cr. Bertrand: Nash $P^* = ₹30$ ($\\pi=₹800$); $₹40$ fails because cutting to $₹35$ yields $₹1,000 > ₹900$.",
+            answer: "Cournot: $TR$ falls $45 \\to 40 \\to 33.75$ cr. Bertrand: Nash $(30,30)$ pays $₹800$; $(40,40)$ pays $₹900$ but cutting to $₹35$ pays $₹1,000$, so $₹40$ unravels.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["$n$-Cournot ($n=1,2,3$)", "$TR: 45 \\to 40 \\to 33.75$ cr", "More rivals expand $Q$ ($3\\to 4\\to 4.5$ L) and lower price ($15\\to 10\\to 7.5$)"],
-                ["Bertrand Nash $P^*$", "$P_A^* = P_B^* = ₹30$ ($\\pi=₹800$)", "Best-response $P_A = 22.5 + 0.25P_B$ intersects at $P = ₹30$"],
-                ["$₹40$ Collusion Test", "Cut to $₹35 \\implies ₹1,000 > ₹900$", "Unilateral undercutting steals share; collusion unravels without enforcement"]
+                ["Cournot Variable Cue", "'Costs nothing' $\\implies MC = 0$", "Zero marginal cost means monopoly sells half of full demand ($3$ L)"],
+                ["Cournot ($n=1,2,3$)", "$TR: ₹45 \\to ₹40 \\to ₹33.75$ cr", "More rivals expand $Q$ and cut fee ($₹1,500 \\to ₹1,000 \\to ₹750$)"],
+                ["Bertrand Nash $(30,30)$", "$Q=40\\text{L},\\; \\pi = ₹800$ each", "Raising to $₹35$ cuts $\\pi_B$ to $₹750$; neither wants to deviate"],
+                ["$₹40$ Collusion Test", "Undercut to $₹35 \\implies ₹1,000$", "Individual incentive to cheat breaks $₹40$ tacit price"]
               ]
             }
           },
           {
             id: "me-q3", type: "pyq", cat: "numerical",
-            source: "PYQ May 2024 + Quiz Q13 + Quiz Q10", marks: "4–8m", topic: "Game Theory: 2×2, Sequential & Repeated",
-            title: "Backward Induction, Grim Trigger δ & 2×2 PYQ Matrix",
-            prompt: "(A) Quiz Q13: Entrant B (Enter/Out), Incumbent A (Accept/Fight). Payoffs $(B, A)$: Out=$(0,12)$, Enter+Accept=$(4,6)$, Enter+Fight=$(-3,3)$. With $₹2\\text{ cr}$ sunk spare capacity: Out=$(0,10)$, Enter+Accept=$(4,4)$, Enter+Fight=$(-3,6)$.<br>(B) Quiz Q10 / Grim Trigger: Keep/Cut payoffs $(12,12), (3,16), (16,3), (7,7)$.<br>(C) PYQ 18 May 2024 Q4(b)(ii): $A\\backslash B$ $[₹40, ₹50]$: $(200,200), (280,150); (150,280), (250,250)$.",
+            source: "PYQ May 2024 + Quiz Q13 & Q10 (Verbatim)", marks: "4–8m", topic: "Game Theory: Sequential, Repeated & 2×2",
+            title: "Sequential Airline Entry (Q13), Repeated Fares (Q10) & PYQ 2024",
+            prompt: "<strong>(A) Quiz Q13 (Sequential game):</strong> A new airline B decides whether to enter a route. Old airline A can then accept entry or start a price war. B moves first; A moves after seeing B. Payoffs (Rs cr/mo) as $(B, A)$: <em>No capacity built:</em> Stay out $(0,12)$, Enter+Accept $(4,6)$, Enter+Fight $(-3,3)$. <em>Spare capacity built first</em> (costs A ₹2 cr/mo, sunk &amp; already included): Stay out $(0,10)$, Enter+Accept $(4,4)$, Enter+Fight $(-3,6)$.<br>(a) Take first column, solve by backward induction. (b) Why is A's threat to fight not believable? (c) Now A builds spare capacity—what happens? (d) How much is A better off &amp; why?<br><br><strong>(B) Quiz Q10 (6-mo) &amp; PYQ 18 May 2024 Q4(b)(ii) [4m]:</strong> Solve the game matrix $A\\backslash B$ $[\\text{Strategy-I, Strategy-II}]$: $(200,200), (280,150); (150,280), (250,250)$. Show workings.",
             principle: "Solve sequential games BACKWARD from the terminal node; sunk commitment alters post-entry payoffs and makes threats credible. Infinite Grim Trigger sustains cooperation iff $\\delta \\ge \\frac{\\pi_{\\text{cheat}} - \\pi_{\\text{collude}}}{\\pi_{\\text{cheat}} - \\pi_{\\text{punish}}}$.",
             steps: [
-              "<strong>Part A — Step 1 (No Capacity — Backward Induction):</strong> Start at Incumbent A's terminal node after B enters: A compares $6$ (Accept) vs. $3$ (Fight) $\\implies$ A chooses <strong>Accept</strong>. B anticipates Accept and compares $4$ (Enter) vs. $0$ (Out) $\\implies$ B <strong>Enters</strong>. Outcome: $(4, 6)$. Fight is a non-credible threat.",
-              "<strong>Part A — Step 2 (With $₹2\\text{ cr}$ Sunk Spare Capacity):</strong> After B enters, A compares $6$ (Fight) vs. $4$ (Accept) $\\implies$ A now chooses <strong>Fight</strong>! B anticipates Fight and compares $-3$ (Enter) vs. $0$ (Out) $\\implies$ B <strong>Stays Out</strong>. Outcome: $(0, 10)$. A gains $+₹4\\text{ cr/mo}$ via credible commitment.",
-              "<strong>Part B — Finite 6-Month Unraveling &amp; Infinite Grim Trigger $\\delta$:</strong> Over a known 6-month horizon, both Cut in Month 6 $\\implies$ unravels back to Month 1 ($6\\times 12 = 72$ vs. $16 + 5\\times 7 = 51$). Over an <em>infinite</em> horizon, Grim Trigger sustains cooperation iff:$$\\delta \\ge \\frac{\\pi_{\\text{cheat}} - \\pi_{\\text{collude}}}{\\pi_{\\text{cheat}} - \\pi_{\\text{punish}}} = \\frac{16 - 12}{16 - 7} = \\frac{4}{9} \\approx 0.444\\text{ }(44.4\\%)$$",
-              "<strong>Part C — PYQ 18 May 2024 Best-Response Check:</strong><br>• Firm A: if $B=40$, $200 > 150 \\implies ₹40$; if $B=50$, $280 > 250 \\implies ₹40$ (Dominant strategy $= ₹40$).<br>• Firm B: if $A=40$, $200 > 150 \\implies ₹40$; if $A=50$, $280 > 250 \\implies ₹40$ (Dominant strategy $= ₹40$).<br>Unique Nash Equilibrium $= (₹40, ₹40)$ with payoffs $(200, 200)$."
+              "<strong>Part A — (a)–(b) No Capacity (Backward Induction):</strong> Start at A's decision after B enters: A compares $6$ (Accept) vs. $3$ (Fight) $\\implies$ A chooses <strong>Accept</strong>. B anticipates Accept and compares $4$ (Enter) vs. $0$ (Stay out) $\\implies$ B <strong>Enters</strong>. Outcome: $(4, 6)$. A's threat to fight is not believable because once B is in, fighting earns A less than accepting ($3 < 6$).",
+              "<strong>Part A — (c)–(d) With Spare Capacity:</strong> After B enters, A compares $6$ (Fight) vs. $4$ (Accept) $\\implies$ A now <strong>Fights</strong>! B compares $-3$ (Enter) vs. $0$ (Stay out) $\\implies$ B <strong>Stays out</strong>. Outcome: $(0, 10)$. A earns $₹10$ cr instead of $₹6$ cr ($+₹4$ cr/month) because the spare-capacity cost is sunk, making the threat credible.",
+              "<strong>Part B — Finite 6-Mo Unraveling &amp; Grim Trigger $\\delta$:</strong> With $(12,12), (3,16), (16,3), (7,7)$ over 6 known months: always keep $= 6\\times 12 = ₹72$ cr vs. cut M1 $= 16 + 5\\times 7 = ₹51$ cr. Yet because month 6 has no future, both cut in M6 $\\implies$ unravels back to M1! Over an indefinite horizon, Grim Trigger holds iff:$$\\delta \\ge \\frac{16 - 12}{16 - 7} = \\frac{4}{9} \\approx 0.444$$",
+              "<strong>Part C — PYQ 18 May 2024 Q4(b)(ii) Best-Response Workings:</strong><br>• Player A (1st payoff): vs. B-I, $200 > 150 \\implies$ Strategy-I; vs. B-II, $280 > 250 \\implies$ Strategy-I (Dominant: Strategy-I).<br>• Player B (2nd payoff): vs. A-I, $200 > 150 \\implies$ Strategy-I; vs. A-II, $280 > 250 \\implies$ Strategy-I (Dominant: Strategy-I).<br>Nash Equilibrium $= (\\text{Strategy-I, Strategy-I})$ with payoff $(200, 200)$."
             ],
-            answer: "Sequential: $(4,6) \\to (0,10)$ with sunk cap. Grim Trigger: $\\delta \\ge \\frac{4}{9}$ ($0.444$). PYQ 2024 NE $= (₹40, ₹40)$.",
+            answer: "Q13: $(4,6) \\to (0,10)$ (+₹4 cr/mo via sunk commitment). Q10: Finite unravels; infinite holds if $\\delta \\ge 4/9$. PYQ 2024: NE $= (\\text{I, I}) = (200, 200)$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
                 ["Sequential (No Cap)", "$(B=4, A=6)$ — Enter &amp; Accept", "Fighting pays $3 < 6$, so threat to fight is non-credible"],
                 ["Sequential (Sunk Cap)", "$(B=0, A=10)$ — Stay Out", "Sunk cap makes Fight pay $6 > 4$, deterring $B$ (+₹4 cr/mo for $A$)"],
                 ["Grim Trigger $\\delta$", "$\\delta \\ge \\frac{4}{9} \\approx 0.444$", "Discount factor threshold for indefinite collusion"],
-                ["PYQ 2024 ($2\\times 2$)", "NE $= (₹40, ₹40) = (200, 200)$", "Dominant strategy $₹40$ for both players (Prisoner's Dilemma)"]
+                ["PYQ 2024 ($2\\times 2$)", "NE $= (\\text{I, I}) = (200, 200)$", "Dominant Strategy-I for both players (Prisoner's Dilemma)"]
               ]
             }
           },
           {
             id: "me-q4", type: "mock", cat: "numerical",
-            source: "Final Class 02 Dec 2026", marks: "6m", topic: "Money Supply, Credit Creation & Budget Deficits",
+            source: "Final Class 02 Dec 2026 (Verbatim)", marks: "6m", topic: "Money Supply, Credit Creation & Budget Deficits",
             title: "Credit Creation Multiplier & Government Budget Deficits",
-            prompt: "(A) Initial deposit $₹10,00,000$ enters banks; reserve ratio $r = 10\\%$. Find first loan, deposits after 1st redeposit, simple multiplier, and max deposits.<br>(B) Given (₹): $\\text{Rev Exp} = 1,60,000$; $\\text{Rev Rec} = 1,20,000$; $\\text{Tot Exp} = 2,10,000$; $\\text{Non-debt Rec} = 1,30,000$; $\\text{Interest} = 60,000$. Find Revenue, Fiscal &amp; Primary Deficits.",
+            prompt: "<strong>(A) Class Numerical — Credit Creation:</strong> An initial deposit of $₹10,00,000$ enters the banking system and banks keep $10\\%$ as reserves. Find the first loan, deposits after the first redeposit, the simple money multiplier and theoretical maximum deposits.<br><br><strong>(B) Class Numerical — Government Budget &amp; Deficits:</strong> Revenue expenditure $₹1,60,000$; revenue receipts $₹1,20,000$; total expenditure $₹2,10,000$; non-debt receipts $₹1,30,000$; interest payments $₹60,000$. Calculate Revenue, Fiscal and Primary Deficit.",
             principle: "Money supply ($M_3 = M_1 + \\text{Time Deposits}$) is a STOCK variable; income/GDP is a FLOW. Simple multiplier $m = \\frac{1}{r}$ is a ceiling—cash leakage and excess reserves reduce actual credit. Never include borrowing in Non-debt Receipts.",
             steps: [
-              "<strong>Part A — Step 1 (Required Reserve &amp; First Loan):</strong>$$\\text{Required Reserve} = 10\\% \\times ₹10,00,000 = ₹1,00,000 \\implies \\text{Loan}_1 = ₹10,00,000 - ₹1,00,000 = ₹9,00,000$$",
+              "<strong>Part A — Step 1 (Required Reserve &amp; First Loan):</strong>$$\\text{Required Reserve} = 10\\% \\times ₹10,00,000 = ₹1,00,000 \\implies \\text{First Loan} = ₹10,00,000 - ₹1,00,000 = ₹9,00,000$$",
               "<strong>Part A — Step 2 (Deposits After 1st Redeposit &amp; Max Credit):</strong>$$\\text{Round 1 Deposits} = ₹10,00,000 + ₹9,00,000 = ₹19,00,000$$$$m = \\frac{1}{r} = \\frac{1}{0.10} = 10 \\implies \\text{Theoretical Max Deposits} = 10 \\times ₹10,00,000 = ₹1,00,00,000\\text{ (₹1 Crore)}$$In India, $\\text{CRR }(3\\%) + \\text{SLR }(18\\%) = 21\\%$ locked, leaving $79\\%$ lendable.",
-              "<strong>Part B — Step 1 (Revenue, Fiscal &amp; Primary Deficits):</strong>$$\\begin{aligned} \\text{Revenue Deficit} &= \\text{Rev Exp} - \\text{Rev Rec} = 1,60,000 - 1,20,000 = ₹40,000 \\\\ \\text{Fiscal Deficit} &= \\text{Tot Exp} - \\text{Non-debt Rec} = 2,10,000 - 1,30,000 = ₹80,000 \\\\ \\text{Primary Deficit} &= \\text{Fiscal Deficit} - \\text{Interest} = 80,000 - 60,000 = ₹20,000 \\end{aligned}$$"
+              "<strong>Part B — Revenue, Fiscal &amp; Primary Deficits:</strong>$$\\begin{aligned} \\text{Revenue Deficit} &= \\text{Rev Exp} - \\text{Rev Rec} = 1,60,000 - 1,20,000 = ₹40,000 \\\\ \\text{Fiscal Deficit} &= \\text{Tot Exp} - \\text{Non-debt Rec} = 2,10,000 - 1,30,000 = ₹80,000 \\\\ \\text{Primary Deficit} &= \\text{Fiscal Deficit} - \\text{Interest} = 80,000 - 60,000 = ₹20,000 \\end{aligned}$$"
             ],
             answer: "Credit: $\\text{Loan}_1=₹9\\text{L}$, Round 1 $=₹19\\text{L}$, $m=10$, Max $=₹1\\text{ Cr}$. Deficits: Rev $=₹40,000$, Fiscal $=₹80,000$, Primary $=₹20,000$.",
             summaryTable: {
@@ -737,21 +735,21 @@
           },
           {
             id: "me-q5", type: "mock", cat: "numerical",
-            source: "Practice Set 1 Q11 + Mod 1–3 Q4", marks: "6m", topic: "Consumer/Producer Surplus & Batch vs. Sequential",
-            title: "CS/PS Triangles & Batch vs. Sequential Production",
-            prompt: "(A) Demand $P_d = 100 - 2Q$, Supply $P_s = 20 + 2Q$. Find $Q^*$, $P^*$, $CS$, $PS$, $TS$.<br>(B) Jaipur unit plans batch output ($1..6$) with $MC = 1000, 900, 875, 925, 985, 1100$ and fixed $P = ₹985$. Build $TC$, $TR$, Profit and compare batch vs. sequential.",
+            source: "Mod 1–3 Q4 & Practice Set 1 Q11 (Verbatim)", marks: "6m", topic: "Consumer/Producer Surplus & Batch vs. Sequential",
+            title: "Nashik Grape Market Surplus (Q4) & Jaipur Batch Production (Q11)",
+            prompt: "<strong>(A) Mod 1–3 Q4 (Consumer &amp; Producer Surplus):</strong> In the Nashik grape market: Demand $P = 180 - 2Q$, Supply $P = 20 + 2Q$ ($P$ in Rs per quintal, $Q$ in quintals per day). Step 1: Find market equilibrium price and quantity. Step 2: Calculate Consumer Surplus. Step 3: Calculate Producer Surplus.<br><br><strong>(B) Practice Set 1 Q11 (Batch vs. Sequential):</strong> A Jaipur handicraft unit plans its total output in advance, called batch production, rather than one by one like the carpenter. At output levels $1$ to $6$, $MC$ is Rs $1000, 900, 875, 925, 985$ and $1100$, and market price is fixed at Rs $985$. Build a table with Total Cost, Total Revenue and Total Profit at each output level. At what output is profit maximized, and does $MR$ still equal $MC$ at that point? Explain why batch production can give a different answer from sequential production.",
             principle: "$CS$ is the triangle below Demand and above $P^*$; $PS$ is the triangle above Supply and below $P^*$. Batch production evaluates total $\\pi = TR - TC$ across fixed lot sizes, while sequential production stops the instant $MC > P$.",
             steps: [
-              "<strong>Part A — Step 1 (Market Equilibrium):</strong> Equate inverse demand and supply:$$100 - 2Q = 20 + 2Q \\implies 4Q = 80 \\implies Q^* = 20, \\quad P^* = 100 - 2(20) = ₹60$$",
-              "<strong>Part A — Step 2 (Surplus Triangles):</strong> With choke price $P_{\\text{choke}} = 100$ and minimum supply price $P_{\\min} = 20$:$$\\begin{aligned} CS &= \\frac{1}{2}(100 - 60)\\times 20 = ₹400 \\\\ PS &= \\frac{1}{2}(60 - 20)\\times 20 = ₹400 \\implies TS = CS + PS = ₹800 \\end{aligned}$$",
-              "<strong>Part B — Step 1 (Cumulative $TC$, $TR = 985Q$, and Profit $\\pi = TR - TC$):</strong>$$\\begin{aligned} TC(1..6) &= [1000,\\; 1900,\\; 2775,\\; 3700,\\; 4685,\\; 5785] \\\\ TR(1..6) &= [985,\\; 1970,\\; 2955,\\; 3940,\\; 4925,\\; 5910] \\\\ \\pi(1..6) &= [-15,\\; 70,\\; 180,\\; \\mathbf{240},\\; \\mathbf{240},\\; 125] \\end{aligned}$$",
-              "<strong>Part B — Step 2 (Batch vs. Sequential Contrast):</strong> Batch mode peaks (tied) at $Q = 4$ and $Q = 5$ ($₹240$) because $MC_5 = 985 = P$ adds $0$ marginal profit. Sequential (unit-by-unit) production stops at $Q = 0$ because the 1st unit has $MC_1 = 1,000 > P = 985$!"
+              "<strong>Part A — Step 1 (Nashik Grape Equilibrium):</strong> Equate inverse demand and supply:$$180 - 2Q = 20 + 2Q \\implies 4Q = 160 \\implies Q^* = 40\\text{ quintals/day},\\quad P^* = 180 - 2(40) = ₹100\\text{/quintal}$$",
+              "<strong>Part A — Step 2 &amp; 3 (Consumer &amp; Producer Surplus):</strong> Choke price $= ₹180$, minimum supply price $= ₹20$:$$\\begin{aligned} CS &= \\frac{1}{2}(180 - 100)\\times 40 = ₹1,600\\text{/day} \\\\ PS &= \\frac{1}{2}(100 - 20)\\times 40 = ₹1,600\\text{/day} \\implies \\text{Total Welfare} = ₹3,200\\text{/day} \\end{aligned}$$",
+              "<strong>Part B — Step 1 (Jaipur Cumulative $TC$, $TR = 985Q$, and Profit $\\pi = TR - TC$):</strong>$$\\begin{aligned} TC(1..6) &= [1000,\\; 1900,\\; 2775,\\; 3700,\\; 4685,\\; 5785] \\\\ TR(1..6) &= [985,\\; 1970,\\; 2955,\\; 3940,\\; 4925,\\; 5910] \\\\ \\pi(1..6) &= [-15,\\; 70,\\; 180,\\; \\mathbf{240},\\; \\mathbf{240},\\; 125] \\end{aligned}$$",
+              "<strong>Part B — Step 2 (Batch vs. Sequential Contrast):</strong> Batch mode peaks (tied) at $Q = 4$ and $Q = 5$ ($₹240$) because $MC_5 = 985 = P = MR$ adds $0$ marginal profit. Sequential (one-by-one) production stops at $Q = 0$ because the 1st unit has $MC_1 = 1,000 > P = 985$ (a loss of $₹15$ on unit 1)."
             ],
-            answer: "Part A: $Q^*=20, P^*=₹60, CS=₹400, PS=₹400, TS=₹800$. Part B: Batch max $\\pi=₹240$ at $Q=4$ or $5$; Sequential produces $0$.",
+            answer: "Nashik: $Q^*=40, P^*=₹100, CS=₹1,600, PS=₹1,600, TS=₹3,200$. Jaipur: Batch max $\\pi=₹240$ at $Q=4$ or $5$ ($MC_5=MR$); Sequential produces $0$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["Equilibrium &amp; Surplus", "$Q^*=20, P^*=₹60, TS=₹800$", "$CS = \\frac{1}{2}(100-60)(20)=₹400$; $PS = \\frac{1}{2}(60-20)(20)=₹400$"],
+                ["Nashik Equilibrium", "$Q^*=40, P^*=₹100, TS=₹3,200$", "Equal slopes give equal $CS = ₹1,600$ and $PS = ₹1,600$"],
                 ["Batch Peak (Set 1 Q11)", "$Q = 4$ or $5$ ($\\pi = ₹240$)", "$MC_5 = 985 = P$ adds $0$ marginal profit, creating a tie"],
                 ["Sequential Mode", "$Q = 0$ (stops before unit 1)", "1st unit $MC = 1,000 > P = 985$ (loses $₹15$ on unit 1)"]
               ]
@@ -761,7 +759,7 @@
             id: "me-q6", type: "pyq", cat: "case",
             source: "PYQ Case Frameworks (EC3 Solutions)", marks: "6–8m", topic: "Case Mapping: Maruti Suzuki EV & Delhi Metro Airport Express",
             title: "Case-Application Mapping Playbook",
-            prompt: "How do you map open-ended business cases (Maruti Suzuki EV launch; Delhi Metro Airport Express pricing/ridership) into Managerial Economics concepts for full marks?",
+            prompt: "In the exam, open-ended case questions describe a business situation (e.g., Maruti Suzuki launching an EV amid charging shortages and an irreversible battery plant; or Delhi Metro Airport Express facing low ridership, high fixed infrastructure costs, and retail/ad revenue) without naming the economic model. How do you map every case cue into Managerial Economics concepts?",
             principle: "In open-ended ME case questions, always translate each operational cue into a named microeconomic concept, state the directional shift or equation, and tie it to a concrete managerial decision.",
             steps: [
               "<strong>Maruti EV — Charging Shortage:</strong> Complementary service $\\implies$ improving charging infrastructure shifts the EV demand curve right.",
@@ -783,22 +781,23 @@
           },
           {
             id: "me-q7", type: "pyq", cat: "numerical",
-            source: "EC-3 PYQ (Q8 10m) + Transfer Variant", marks: "10m", topic: "Transfer Pricing (External & No External Market) + Joint Products",
-            title: "Transfer Pricing (Goalong/Boing External Market vs. No External Market) & Joint Products",
-            prompt: "(A) External Market ($P_{\\text{ext}} = \\text{USD }28$): Clocks $Q_c = 14,000 - 20P_c$, $MC_c = 15 + 0.015Q_c$; Mainsprings $MC_m = 4 + 0.005Q_m$. Find $P_T$, $Q_m^*$, $Q_c^*$, $P_c^*$, &amp; external trade.<br>(B) No External Market: $P = 100 - Q$, $MC_d = 10 + Q$, $MC_u = 15 + Q$.<br>(C) Joint Products: $MR_{\\text{main}} = 40 - Q$, $MR_{\\text{by}} = 10 - Q$, $MC_{\\text{joint}} = 20$.",
-            principle: "With a competitive external market, $P_T = P_{\\text{ext}}$ due to opportunity cost. Without an external market, vertically sum $MC_d + MC_u = MR$. For Joint Products, vertically sum $MR_1 + MR_2 = MC$ and dispose if $MR_{\\text{by}} < 0$.",
+            source: "Goalong/Boing Boilerplate (Q8 10m) + Variants", marks: "10m", topic: "Transfer Pricing (External & No External Market) + Joint Products",
+            title: "Goalong & Boing Transfer Pricing (Verbatim) + No-Ext-Market & Joint Products",
+            prompt: "<strong>(A) Goalong &amp; Boing (Verbatim):</strong> Goalong Company makes grandfather's clocks. One of its subsidiaries, Boing, Inc., makes the mainsprings for the clocks. The market for such springs (which have many other uses) is highly competitive, and the market price for them is $\\$28$ per unit. Goalong estimates the demand for its clocks to be $Q_c = 14000 - 20P_c$. The marginal cost of manufacturing the clocks, not including the mainsprings, is given by $MC_c = 23 + 0.12Q_c$. The marginal cost of Boing division for making the mainsprings is $MC_s = 4 + 0.005Q_s$. There is one mainspring in each clock.<br>A) How many clocks should Goalong produce, and what price should it charge for each clock?<br>B) How many mainsprings should Boing, Inc., produce, and what price should it charge Goalong per spring?<br>C) Will Goalong have to buy any mainsprings from suppliers other than Boing?<br><br><strong>(B) No External Market Variant:</strong> $P = 100 - Q$, $MC_d = 10 + Q$, $MC_u = 15 + Q$. <strong>(C) Joint Products:</strong> $MR_{\\text{main}} = 40 - Q$, $MR_{\\text{by}} = 10 - Q$, $MC_{\\text{joint}} = 20$.",
+            principle: "With a competitive external market, $P_T = P_{\\text{market}} = \\$28$ due to opportunity cost. Without an external market, vertically sum $MC_d + MC_u = MR$. For Joint Products, vertically sum $MR_1 + MR_2 = MC$ and dispose if $MR_{\\text{by}} < 0$.",
             steps: [
-              "<strong>Part A — Step 1 (Transfer Price &amp; Upstream Supply):</strong> Set internal transfer price $P_T = P_{\\text{ext}} = \\text{USD }28$, then equate $MC_m = P_T$:$$4 + 0.005Q_m = 28 \\implies 0.005Q_m = 24 \\implies Q_m^* = 4,800\\text{ mainsprings}$$",
-              "<strong>Part A — Step 2 (Downstream Demand, Clocks $Q_c^*$ &amp; External Trade):</strong> Invert clocks demand and equate $MR_c = MC_c + P_T$:$$\\begin{aligned} 20P_c &= 14,000 - Q_c \\implies P_c = 700 - 0.05Q_c \\implies MR_c = 700 - 0.10Q_c \\\\ 700 - 0.10Q_c &= (15 + 0.015Q_c) + 28 \\implies 0.115Q_c = 657 \\implies Q_c^* = 5,713,\\; P_c^* = \\text{USD }414.35 \\end{aligned}$$Clocks buys the deficit $5,713 - 4,800 = 913$ mainsprings externally at $\\text{USD }28$.",
-              "<strong>Part B (No External Market):</strong> Sum division costs vertically and equate to $MR = 100 - 2Q$:$$\\begin{aligned} MC_{\\text{total}} &= MC_d + MC_u = (10 + Q) + (15 + Q) = 25 + 2Q \\\\ 100 - 2Q &= 25 + 2Q \\implies 4Q = 75 \\implies Q^* = 18.75,\\; P^* = 81.25 \\end{aligned}$$Internal transfer price $= MC_u(18.75) = 15 + 18.75 = \\text{USD }33.75$ (zero markup).",
-              "<strong>Part C (Joint Products &amp; Disposal Rule):</strong> Sum $MR$ vertically at same $Q$:$$MR_{\\text{total}} = (40 - Q) + (10 - Q) = 50 - 2Q = 20 \\implies Q = 15$$Check $MR_{\\text{by}}(15) = 10 - 15 = -5 < 0$! Dispose of the by-product after $Q = 10$ ($MR_{\\text{by}} \\ge 0$ only up to $10$), and for $Q > 10$ set $MR_{\\text{main}} = 40 - Q = 20 \\implies Q^* = 20$ (sell $10$ by-product, dispose $10$)."
+              "<strong>Part A — (B) Transfer Price &amp; Boing Mainsprings ($Q_s^*$):</strong> Competitive market $\\implies P_T = \\$28$. Equate Boing's $MC_s = P_T$:$$4 + 0.005Q_s = 28 \\implies 0.005Q_s = 24 \\implies Q_s^* = 4,800\\text{ mainsprings}$$",
+              "<strong>Part A — (A) Goalong Clocks ($Q_c^*, P_c^*$):</strong> Invert demand $Q_c = 14000 - 20P_c$ and equate $MR_c = MC_c + P_T$:$$\\begin{aligned} 20P_c &= 14,000 - Q_c \\implies P_c = 700 - 0.05Q_c \\implies MR_c = 700 - 0.10Q_c \\\\ MC_{\\text{total}} &= (23 + 0.12Q_c) + 28 = 51 + 0.12Q_c \\\\ 700 - 0.10Q_c &= 51 + 0.12Q_c \\implies 0.22Q_c = 649 \\implies Q_c^* = 2,950\\text{ clocks},\\quad P_c^* = 700 - 0.05(2,950) = \\$552.50 \\end{aligned}$$",
+              "<strong>Part A — (C) External Suppliers Check:</strong> Boing produces $4,800$ mainsprings while Goalong needs only $2,950$ clocks. So Goalong buys <strong>0</strong> mainsprings from outside suppliers, and Boing sells the surplus $4,800 - 2,950 = 1,850$ mainsprings externally at $\\$28$.",
+              "<strong>Part B (No External Market) &amp; Part C (Joint Products):</strong><br>• <em>No Ext Market:</em> $MC_{\\text{tot}} = (10+Q)+(15+Q) = 25+2Q = MR = 100-2Q \\implies Q^*=18.75, P^*=\\$81.25, P_T=MC_u(18.75)=\\$33.75$.<br>• <em>Joint Products:</em> $MR_{\\text{tot}} = 50-2Q = 20 \\implies Q=15$, but $MR_{\\text{by}}(15)=-5 < 0$. Dispose by-product after $Q=10$ and set $MR_{\\text{main}}=40-Q=20 \\implies Q^*=20$ (sell $10$ by-product, dispose $10$)."
             ],
-            answer: "Ext Market: $P_T=\\text{USD }28, Q_m^*=4,800, Q_c^*=5,713, P_c^*=\\text{USD }414.35$. No Ext: $Q^*=18.75, P_T=\\text{USD }33.75$. Joint: $Q^*=20$ (dispose 11–20).",
+            answer: "Goalong/Boing: $Q_c^*=2,950$ clocks @ $P_c^*=\\$552.50$; $Q_s^*=4,800$ @ $P_T=\\$28$; Goalong buys $0$ outside (Boing sells $1,850$ externally). No Ext: $Q^*=18.75, P_T=\\$33.75$. Joint: $Q^*=20$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["External Market", "$P_T = \\text{USD }28$", "Upstream sets $MC_u = P_T$; Downstream sets $MR_d = MC_d + P_T$"],
-                ["No External Market", "$Q^*=18.75, P_T = \\text{USD }33.75$", "Zero internal markup; $P_T$ equals upstream $MC_u(Q^*)$"],
+                ["Goalong Clocks", "$Q_c^* = 2,950,\\; P_c^* = \\$552.50$", "Equates $MR_c = 700 - 0.10Q_c$ with $MC_c + P_T = 51 + 0.12Q_c$"],
+                ["Boing Mainsprings", "$Q_s^* = 4,800,\\; P_T = \\$28$", "Competitive market sets $P_T = \\$28$; Boing sells $1,850$ surplus externally"],
+                ["No External Market", "$Q^*=18.75, P_T = \\$33.75$", "Zero internal markup; $P_T$ equals upstream $MC_u(Q^*)$"],
                 ["Joint Products", "$Q^* = 20$ (dispose $11$–$20$)", "By-product $MR_{\\text{by}} < 0$ above $Q=10$, so sell $10$ and dispose rest"]
               ]
             }
@@ -807,21 +806,22 @@
             id: "me-q8", type: "pyq", cat: "numerical",
             source: "EC-3 PYQ (Q9 10m + Q5 2m) & Asymmetric PD", marks: "10m + 2m", topic: "3rd-Degree Price Discrimination vs. Uniform Price",
             title: "3rd-Degree Price Discrimination: Symmetry Trap vs. Asymmetric Profit Lift",
-            prompt: "(A) Q5 (2m): Why do airline weekday vs. weekend fares differ? (B) Asymmetric PD: $Q_1 = 100 - P_1$, $Q_2 = 160 - 4P_2$, constant $MC = 4$ ($FC = 0$). Compute $(P_i^*, Q_i^*, \\pi)$ under (i) 3rd-Degree PD and (ii) Uniform Pricing.",
+            prompt: "<strong>(A) Exam Q5 (2m):</strong> Why does an airline charge business travellers booking close to the journey date a higher fare than leisure travellers booking weeks in advance?<br><br><strong>(B) Asymmetric vs. Symmetric 3rd-Degree PD (Exam Q9 Pattern):</strong> A firm sells in two separated markets with zero resale and constant marginal cost $MC = 4$ ($FC = 0$). Market 1 demand is $Q_1 = 100 - P_1$ and Market 2 demand is $Q_2 = 160 - 4P_2$.<br>(i) Find profit-maximizing prices, quantities, and total profit under 3rd-Degree Price Discrimination.<br>(ii) Find the single uniform price, total quantity, and profit if price discrimination is banned.<br>(iii) Explain the <strong>Symmetry Trap</strong> if both markets had identical demand $Q_i = 120 - 10P_i$.",
             principle: "Set $MR_1 = MR_2 = MC$: charge the HIGHER price to the LESS elastic (steeper) market. Symmetry Trap: if both markets have identical elasticities, 3rd-Degree PD collapses to uniform pricing with zero extra profit!",
             steps: [
-              "<strong>Q5 Airline PD &amp; Symmetry Trap:</strong> Business weekday flyers have inelastic demand (low $|E_d| \\implies$ higher fare); leisure weekend flyers have elastic demand (high $|E_d| \\implies$ discounted fare). If two markets have identical demand slopes, $MR_1 = MR_2 = MC$ yields $P_1^* = P_2^*$ ($₹0$ PD lift).",
-              "<strong>Part (i) Asymmetric 3rd-Degree PD — Market 1 (Inelastic):</strong>$$P_1 = 100 - Q_1 \\implies MR_1 = 100 - 2Q_1 = 4 \\implies Q_1^* = 48,\\quad P_1^* = ₹52 \\implies \\pi_1 = (52 - 4)\\times 48 = ₹2,304$$",
-              "<strong>Part (i) Asymmetric 3rd-Degree PD — Market 2 (Elastic):</strong>$$P_2 = 40 - 0.25Q_2 \\implies MR_2 = 40 - 0.5Q_2 = 4 \\implies Q_2^* = 72,\\quad P_2^* = ₹22 \\implies \\pi_2 = (22 - 4)\\times 72 = ₹1,296$$Total PD profit: $\\pi_{\\text{PD}} = 2,304 + 1,296 = ₹3,600$.",
-              "<strong>Part (ii) Forced Uniform Pricing (for $P < 40$):</strong> Horizontally sum both demands at a single price $P$:$$\\begin{aligned} Q &= Q_1 + Q_2 = (100 - P) + (160 - 4P) = 260 - 5P \\implies P = 52 - 0.2Q \\\\ MR &= 52 - 0.4Q = 4 \\implies Q^* = 120,\\quad P^* = 52 - 24 = ₹28 \\\\ \\pi_{\\text{uniform}} &= (28 - 4)\\times 120 = ₹2,880 \\implies \\text{PD Lift} = 3,600 - 2,880 = +₹720\\text{ }(+25\\%) \\end{aligned}$$"
+              "<strong>(A) Airline PD Intuition [2m]:</strong> Business weekday flyers have inelastic demand (low $|E_d| \\implies$ pay higher fare); leisure weekend/advance bookers have elastic demand (high $|E_d| \\implies$ get discounted fare), with non-transferable tickets preventing resale.",
+              "<strong>(B-i) Asymmetric 3rd-Degree PD — Market 1 &amp; Market 2:</strong>$$\\begin{aligned} \\text{Mkt 1}:\\; P_1 &= 100 - Q_1 \\implies MR_1 = 100 - 2Q_1 = 4 \\implies Q_1^* = 48,\\; P_1^* = ₹52,\\; \\pi_1 = (52-4)\\times 48 = ₹2,304 \\\\ \\text{Mkt 2}:\\; P_2 &= 40 - 0.25Q_2 \\implies MR_2 = 40 - 0.5Q_2 = 4 \\implies Q_2^* = 72,\\; P_2^* = ₹22,\\; \\pi_2 = (22-4)\\times 72 = ₹1,296 \\end{aligned}$$Total PD profit: $\\pi_{\\text{PD}} = 2,304 + 1,296 = ₹3,600$.",
+              "<strong>(B-ii) Forced Uniform Pricing (for $P < 40$):</strong> Horizontally sum both demands at a single price $P$:$$\\begin{aligned} Q &= (100 - P) + (160 - 4P) = 260 - 5P \\implies P = 52 - 0.2Q \\\\ MR &= 52 - 0.4Q = 4 \\implies Q^* = 120,\\quad P^* = ₹28,\\quad \\pi_{\\text{uni}} = (28-4)\\times 120 = ₹2,880 \\end{aligned}$$3rd-Degree PD lifts profit by $3,600 - 2,880 = +₹720$ ($+25\\%$).",
+              "<strong>(B-iii) Symmetry Trap:</strong> When $Q_1 = 120 - 10P_1$ and $Q_2 = 120 - 10P_2$, both have identical elasticity at any price, so $MR_1 = MR_2 = MC$ yields $P_1^* = P_2^*$ ($₹0$ lift over uniform pricing)."
             ],
-            answer: "Asymmetric Market 1 ($P_1^*=₹52, Q_1^*=48$) &amp; Market 2 ($P_2^*=₹22, Q_2^*=72$) earn $₹3,600$ under PD vs. $₹2,880$ uniform ($+₹720$ lift).",
+            answer: "Market 1 ($P_1^*=₹52, Q_1^*=48$) &amp; Market 2 ($P_2^*=₹22, Q_2^*=72$) earn $₹3,600$ under PD vs. $₹2,880$ uniform ($+₹720$ lift). Identical slopes give $₹0$ lift.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
                 ["Market 1 (Inelastic)", "$P_1^*=₹52, Q_1^*=48, \\pi_1=₹2,304$", "Lower $|E_d|$ supports higher markup above $MC=4$"],
                 ["Market 2 (Elastic)", "$P_2^*=₹22, Q_2^*=72, \\pi_2=₹1,296$", "Higher $|E_d|$ gets discounted price to capture volume"],
-                ["Uniform vs. PD Lift", "$\\pi_{\\text{PD}}=₹3,600$ vs $₹2,880$", "Segmentation adds $+₹720$ ($+25\\%$) profit over uniform $P^*=₹28$"]
+                ["Uniform vs. PD Lift", "$\\pi_{\\text{PD}}=₹3,600$ vs $₹2,880$", "Segmentation adds $+₹720$ ($+25\\%$) profit over uniform $P^*=₹28$"],
+                ["Symmetry Trap", "$P_1^* = P_2^*$ ($₹0$ lift)", "Identical demand elasticities collapse PD to uniform price"]
               ]
             }
           },
@@ -829,29 +829,28 @@
             id: "me-q9", type: "mock", cat: "numerical",
             source: "Practice Test PT-Q1 & PT-Q2 (Horizon Trap!)", marks: "8m", topic: "Constant-Elasticity LR Monopoly vs. Perfect Comp Supply Price",
             title: "MMMT Long-Run Monopoly (Ignore SRTC!) & Spray-Tap Minimum Supply Price",
-            prompt: "(A) PT-Q2 (MMMT): Demand $Q = \\frac{10,000}{P^2}$ ($|E_p| = 2$). Costs: $SRTC = 2,000 + 5Q$ and $LRTC = 6Q$. Find Long-Run $P^*$, $Q^*$, $\\pi_{LR}$, and shutdown decision.<br>(B) PT-Q1 (PC Spray Taps): $MC = 260 + 0.4Q$, $P = ₹1,560$. Find $Q^*$ and min price for $3,000$ and $3,400$ units.",
+            prompt: "<strong>(A) PT-Q2 (MMMT):</strong> MMMT faces demand $Q = \\frac{10,000}{P^2}$. Its short-run total cost is $SRTC = 2,000 + 5Q$ and its long-run total cost is $LRTC = 6Q$.<br>(i) What is the optimal Long-Run price $P^*$ and quantity $Q^*$?<br>(ii) Compute Long-Run profit and advise whether MMMT should shut down in the Long Run.<br><br><strong>(B) PT-Q1 (Perfect Competition Spray Taps):</strong> A competitive tap maker has marginal cost $MC = 260 + 0.4Q$ and faces a market price of $₹1,560$. Find the profit-maximizing output, and state the minimum price required for the firm to supply $3,000$ units and $3,400$ units.",
             principle: "HORIZON TRAP: In a LONG-RUN question, IGNORE $SRTC$ completely—use only $LRTC$ ($LRMC = LRAC$). In Perfect Competition, the short-run supply curve IS $MC$ above $\\min AVC$.",
             steps: [
-              "<strong>Part A — Step 1 (Horizon Trap — Ignore $SRTC$!):</strong> Since the question asks for the <strong>Long Run</strong>, ignore $SRTC = 2,000 + 5Q$. Use only $LRTC = 6Q \\implies LRMC = 6,\\; LRAC = 6$.",
-              "<strong>Part A — Step 2 (Lerner Markup &amp; Output):</strong> With $Q = 10,000 P^{-2}$, $|E_p| = 2$:$$\\begin{aligned} P^* &= \\frac{LRMC}{1 - \\frac{1}{|E_p|}} = \\frac{6}{1 - \\frac{1}{2}} = \\text{USD }12 \\\\ Q^* &= \\frac{10,000}{12^2} = \\frac{10,000}{144} = 69.44\\text{ shirts} \\end{aligned}$$",
-              "<strong>Part A — Step 3 (Long-Run Profit &amp; Exit Check):</strong>$$\\pi_{LR} = (P^* - LRAC)Q^* = (12 - 6)\\times 69.44 = +\\text{USD }416.67 > 0$$Since $P^* (12) > LRAC (6)$, DO NOT shut down!",
-              "<strong>Part B (PC Optimal $Q^*$ &amp; Min Supply Prices):</strong> Equate $P = MC$:$$1,560 = 260 + 0.4Q \\implies 0.4Q = 1,300 \\implies Q^* = 3,250\\text{ taps}$$Read minimum supply prices directly off $MC(Q)$:$$\\begin{aligned} P_{\\min}(3,000) &= 260 + 0.4(3,000) = ₹1,460 \\\\ P_{\\min}(3,400) &= 260 + 0.4(3,400) = ₹1,620 \\end{aligned}$$"
+              "<strong>Part A — (i) Horizon Trap &amp; Lerner Markup:</strong> Question asks for the <strong>Long Run</strong> $\\implies$ IGNORE $SRTC = 2,000 + 5Q$! Use only $LRTC = 6Q \\implies LRMC = 6,\\; LRAC = 6$. From $Q = 10,000 P^{-2}$, the constant price elasticity is $|E_p| = 2$:$$\\begin{aligned} P^* &= \\frac{LRMC}{1 - \\frac{1}{|E_p|}} = \\frac{6}{1 - \\frac{1}{2}} = \\$12 \\\\ Q^* &= \\frac{10,000}{12^2} = \\frac{10,000}{144} = 69.44\\text{ shirts} \\end{aligned}$$",
+              "<strong>Part A — (ii) Long-Run Profit &amp; Exit Check:</strong>$$\\pi_{LR} = (P^* - LRAC)Q^* = (12 - 6)\\times 69.44 = +\\$416.67 > 0$$Since $P^* (\\$12) > LRAC (\\$6)$, DO NOT shut down!",
+              "<strong>Part B — PC Optimal $Q^*$ &amp; Min Supply Prices:</strong> Equate $P = MC$:$$1,560 = 260 + 0.4Q \\implies 0.4Q = 1,300 \\implies Q^* = 3,250\\text{ taps}$$Read minimum supply prices directly off $MC(Q)$:$$P_{\\min}(3,000) = 260 + 0.4(3,000) = ₹1,460, \\qquad P_{\\min}(3,400) = 260 + 0.4(3,400) = ₹1,620$$"
             ],
-            answer: "MMMT Long Run: $P^*=\\text{USD }12, Q^*=69.44, \\pi_{LR}=+\\text{USD }416.67$ (Stay open). PC Taps: $Q^*=3,250$; min prices $₹1,460$ &amp; $₹1,620$.",
+            answer: "MMMT Long Run: $P^*=\\$12, Q^*=69.44, \\pi_{LR}=+\\$416.67$ (Stay open). PC Taps: $Q^*=3,250$; min prices $₹1,460$ &amp; $₹1,620$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["MMMT LR Price &amp; Q", "$P^* = \\text{USD }12,\\; Q^* = 69.44$", "Lerner markup $\\frac{6}{1 - 1/2} = 12$; $Q = 10,000/12^2$"],
-                ["MMMT LR Profit", "$\\pi_{LR} = +\\text{USD }416.67 > 0$", "Since $P^* (12) > LRAC (6)$, stay open in the Long Run"],
+                ["MMMT LR Price &amp; Q", "$P^* = \\$12,\\; Q^* = 69.44$", "Lerner markup $\\frac{6}{1 - 1/2} = \\$12$; $Q = 10,000/12^2$"],
+                ["MMMT LR Profit", "$\\pi_{LR} = +\\$416.67 > 0$", "Since $P^* (\\$12) > LRAC (\\$6)$, stay open in the Long Run"],
                 ["PC Spray Taps", "$Q^*=3,250$; $₹1,460$ / $₹1,620$", "Read min supply prices directly off $MC = 260 + 0.4Q$"]
               ]
             }
           },
           {
             id: "me-q10", type: "mock", cat: "numerical",
-            source: "Practice Test PT-Q4 & Oligopoly Quiz Q11–Q12", marks: "8m", topic: "3×3 Multiple Nash Equilibria & Iterative Elimination",
-            title: "3×3 Payoff Matrix (Multiple Equilibria PT-Q4) & Iterative Dominance (Quiz Q12)",
-            prompt: "Practice Test PT-Q4: Two firms choose Product A, B, or C simultaneously—find ALL pure-strategy Nash Equilibria. Quiz Q12: A &amp; B choose Low/Med/High ad budget—solve by Iterative Dominance and explain why $(High, High)$ earning $6$ for A is never reached.",
+            source: "Practice Test PT-Q4 & Oligopoly Quiz Q12 (Verbatim)", marks: "8m", topic: "3×3 Multiple Nash Equilibria & Iterative Elimination",
+            title: "3×3 Payoff Matrix (PT-Q4) & Iterative Ad-Budget Dominance (Quiz Q12)",
+            prompt: "<strong>(A) Practice Test PT-Q4:</strong> Two firms simultaneously choose Product A, B, or C (payoffs below). Find ALL pure-strategy Nash Equilibria.<br><br><strong>(B) Oligopoly Quiz Q12 (Iterative dominance):</strong> Two firms, A and B, each choose a Low, Medium, or High advertising budget. Cells show yearly profit in Rs crore as $(A, B)$: Low row $[(4,3), (2,5), (1,1)]$; Medium row $[(5,2), (3,4), (2,0)]$; High row $[(1,1), (0,2), (6,0)]$.<br>(a) Which choice of B is never worth playing? Why? (b) Remove it; which choices of A can now be dropped? (c) State the final outcome and each firm's profit. (d) A earns $6$ in $(High, High)$—why does A not end up there?",
             table: {
               headers: ["PT-Q4: Firm 1 \\ Firm 2", "Product A", "Product B", "Product C"],
               rows: [
@@ -862,9 +861,8 @@
             },
             principle: "Never stop after finding the first Nash Equilibrium in a $3\\times 3$ matrix—sweep EVERY column and EVERY row. In Iterative Dominance, eliminate strictly dominated strategies round-by-round.",
             steps: [
-              "<strong>PT-Q4 — Step 1 (Firm 1's Best Responses in Each COLUMN):</strong>$$\\begin{aligned} \\text{Col A}:\\; \\max(-10, 10, 20) &\\implies \\text{Row C }(20) \\\\ \\text{Col B}:\\; \\max(5, 20, 15) &\\implies \\text{Row B }(20) \\\\ \\text{Col C}:\\; \\max(10, 5, -30) &\\implies \\text{Row A }(10) \\end{aligned}$$",
-              "<strong>PT-Q4 — Step 2 (Firm 2's Best Responses in Each ROW &amp; 3 NEs):</strong>$$\\begin{aligned} \\text{Row A}:\\; \\max(-10, 10, 20) &\\implies \\text{Col C }(20) \\\\ \\text{Row B}:\\; \\max(5, 20, 15) &\\implies \\text{Col B }(20) \\\\ \\text{Row C}:\\; \\max(10, 5, -30) &\\implies \\text{Col A }(10) \\end{aligned}$$Intersections yield <strong>THREE pure-strategy Nash Equilibria</strong>: $(A, C) = (10, 20)$, $(B, B) = (20, 20)$, and $(C, A) = (20, 10)$!",
-              "<strong>Quiz Q12 — Iterative Elimination of Dominated Strategies:</strong> Payoffs $(A,B)$: Low $[(4,3),(2,5),(1,1)]$; Med $[(5,2),(3,4),(2,0)]$; High $[(1,1),(0,2),(6,0)]$.<br>• <em>Round 1:</em> B's Med col $[5,4,2]$ strictly dominates High col $[1,0,0] \\implies$ eliminate $B = \\text{High}$.<br>• <em>Round 2:</em> With $B \\in \\{\\text{Low, Med}\\}$, A's Med $[5,3]$ strictly dominates Low $[4,2]$ &amp; High $[1,0] \\implies A$ plays <strong>Med</strong>.<br>• <em>Round 3:</em> Against $A=\\text{Med}$, B picks Med ($4 > 2$) $\\implies$ unique NE $= (\\text{Med}, \\text{Med}) = (3, 4)$. A never reaches $6$ because rational B never plays High!"
+              "<strong>Part A — PT-Q4 Best-Response Sweep (3 Pure NEs):</strong><br>• Firm 1 (per Column): Col A $\\max(-10,10,20) \\to C$; Col B $\\max(5,20,15) \\to B$; Col C $\\max(10,5,-30) \\to A$.<br>• Firm 2 (per Row): Row A $\\max(-10,10,20) \\to C$; Row B $\\max(5,20,15) \\to B$; Row C $\\max(10,5,-30) \\to A$.<br>Both players' best responses intersect at <strong>THREE pure-strategy Nash Equilibria</strong>: $(A, C) = (10, 20)$, $(B, B) = (20, 20)$, and $(C, A) = (20, 10)$!",
+              "<strong>Part B — Quiz Q12 (a)–(d) Iterative Elimination:</strong><br>• <em>(a)</em> <strong>High for B</strong> is never worth playing: B's Medium column $[5, 4, 2]$ strictly pays more than High $[1, 0, 0]$ in every row.<br>• <em>(b)</em> With B=High removed, A compares rows across $B \\in \\{\\text{Low, Med}\\}$: Low $[4, 2]$ and High $[1, 0]$ both pay less than Medium $[5, 3]$, so drop Low and High for A.<br>• <em>(c)</em> Against A=Medium, B chooses Medium ($4 > 2$). Final outcome: <strong>(Medium, Medium)</strong> with A $= ₹3$ cr and B $= ₹4$ cr.<br>• <em>(d)</em> B never plays High (strictly dominated), so $6$ at $(High, High)$ is unreachable."
             ],
             answer: "PT-Q4: THREE pure NEs: $(A,C)$, $(B,B)$, $(C,A)$. Quiz Q12: Unique NE $= (\\text{Med}, \\text{Med}) = (3, 4)$.",
             summaryTable: {
@@ -878,36 +876,36 @@
           },
           {
             id: "me-q11", type: "mock", cat: "numerical",
-            source: "M5 Challenge Probs 7 & 8 (Coimbatore Mill & Mysuru Unit)", marks: "8–10m", topic: "Cobb-Douglas Fixed-Capital Hiring & Least-Cost Input Mix",
-            title: "Cobb-Douglas Optimal Hiring (Fixed K) & Least-Cost K/L Rebalancing",
-            prompt: "(A) Mysuru Agarbatti: $Q = 6 K^{0.5} L^{0.5}$ with $K = 16$ fixed ($Q = 24\\sqrt{L}$), $P = ₹150$/box, $w = ₹450$/day, machine cost $= ₹3,000$/day. Check $L \\in \\{4, 9, 16, 25, 36\\}$, then re-solve if $P$ drops to $₹120$.<br>(B) Coimbatore Textile: $Q = 10 K^{0.5} L^{0.5}$, target $Q = 2,000$ m/day, $r = ₹1,600$, $w = ₹400$. Current mix $K = 200, L = 200$. Find least-cost $(K^*, L^*)$ &amp; savings.",
-            principle: "With fixed $K$, hire labor while $MRP_L = P \\times MP_L \\ge w$ and verify discrete $\\pi(L)$. For least-cost input mix with $Q = AK^\\alpha L^\\beta$, use the tangency shortcut $\\frac{K}{L} = \\frac{\\alpha}{\\beta}\\cdot\\frac{w}{r}$ and substitute into $Q$.",
+            source: "M5 Challenge Probs 7 & 8 (Verbatim)", marks: "8–10m", topic: "Cobb-Douglas Fixed-Capital Hiring & Least-Cost Input Mix",
+            title: "Mysuru Agarbatti Unit (Prob 7) & Coimbatore Textile Mill (Prob 8)",
+            prompt: "<strong>(A) Problem 7 (Challenge — Agarbatti unit in Mysuru):</strong> A unit makes agarbatti boxes with $Q = 6 K^{0.5} L^{0.5}$. Capital is fixed at $K = 16$ machines, so $Q = 24\\sqrt{L}$ boxes a day. A box sells for ₹150, a worker costs ₹450 a day and the machines cost ₹3,000 a day in total.<br>(a) Find output when $L = 4, 9, 16, 25$ and $36$. (b) Between rows, find $MP_L$ and $AP_L$. (c) Which stage of production is the unit in? (d) Find $MRP$ for each step and decide how many workers to hire. (e) Confirm by working out daily profit at each $L$. (f) A cheaper rival pulls price to ₹120—what is the best $L$ now?<br><br><strong>(B) Problem 8 (Challenge — Least-cost mix in a Coimbatore textile mill):</strong> Output is $Q = 10 K^{0.5} L^{0.5}$ metres/day. A machine costs ₹1,600/day and a worker costs ₹400/day. The mill must make $2,000$ metres/day and now uses $200$ machines and $200$ workers. (a) Check current output &amp; daily cost. (b) Find $MP_L$, $MP_K$ &amp; output per rupee. (c) Show $K/L = w/r$, find best $(K^*, L^*)$, and compute daily savings.",
+            principle: "With fixed $K$, hire labor while $MRP_L = P \\times MP_L \\ge w$ and verify discrete $\\pi(L)$. For least-cost input mix with $Q = AK^\\alpha L^\\beta$, use $MP_L = \\beta(Q/L)$ and $MP_K = \\alpha(Q/K)$ to get $\\frac{K}{L} = \\frac{\\alpha}{\\beta}\\cdot\\frac{w}{r}$.",
             steps: [
-              "<strong>Part A — Step 1 (Mysuru Discrete Profit at $P = ₹150$):</strong> Compute $Q = 24\\sqrt{L}$ and $\\pi = 150Q - 450L - 3,000$:$$\\begin{aligned} L=4 &: Q=48,\\quad \\pi = 7,200 - 1,800 - 3,000 = ₹2,400 \\\\ L=9 &: Q=72,\\quad \\pi = 10,800 - 4,050 - 3,000 = ₹3,750 \\\\ L=16 &: Q=96,\\quad \\pi = 14,400 - 7,200 - 3,000 = \\mathbf{₹4,200}\\;\\big(\\text{Peak: } MRP_L = 150\\cdot\\tfrac{12}{\\sqrt{16}} = 450 = w\\big) \\\\ L=25 &: Q=120,\\quad \\pi = 18,000 - 11,250 - 3,000 = ₹3,750 \\end{aligned}$$",
-              "<strong>Part A — Step 2 (Price Cut to $P = ₹120$):</strong>$$MRP_L = 120\\cdot\\frac{12}{\\sqrt{L}} = 450 \\implies \\sqrt{L} = \\frac{1,440}{450} = 3.2 \\implies L_{\\text{exact}} = 10.24$$Compare adjacent discrete grid points: $\\pi(9) = 120(72) - 450(9) - 3,000 = \\mathbf{₹1,590}$ vs. $\\pi(16) = 120(96) - 7,200 - 3,000 = ₹1,320 \\implies$ cut to $L = 9$.",
-              "<strong>Part B — Step 1 (Coimbatore Least-Cost Tangency &amp; Savings):</strong>$$\\frac{K}{L} = \\frac{\\alpha}{\\beta}\\cdot\\frac{w}{r} = \\frac{0.5}{0.5}\\cdot\\frac{400}{1,600} = \\frac{1}{4} \\implies L = 4K$$Substitute $L = 4K$ into target $Q = 2,000$:$$2,000 = 10 K^{0.5}(4K)^{0.5} = 20K \\implies K^* = 100,\\quad L^* = 400$$New cost $= 1,600(100) + 400(400) = ₹3,20,000$/day vs. old $₹4,00,000$/day $\\implies$ saves <strong>$₹80,000$/day ($20\\%$)</strong>."
+              "<strong>Part A — (a)–(e) Mysuru Discrete Table &amp; Profit at $P = ₹150$:</strong>$$\\begin{aligned} L=4 &: Q=48,\\; AP=12.0,\\; \\pi = 150(48) - 450(4) - 3,000 = ₹2,400 \\\\ L=9 &: Q=72,\\; AP=8.0,\\; MP=4.8,\\; MRP=₹720,\\; \\pi = ₹3,750 \\\\ L=16 &: Q=96,\\; AP=6.0,\\; MP=3.43,\\; MRP=₹514 \\ge 450,\\; \\pi = \\mathbf{₹4,200}\\;\\checkmark \\\\ L=25 &: Q=120,\\; AP=4.8,\\; MP=2.67,\\; MRP=₹400 < 450,\\; \\pi = ₹3,750 \\\\ L=36 &: Q=144,\\; AP=4.0,\\; MP=2.18,\\; MRP=₹327,\\; \\pi = ₹2,400 \\end{aligned}$$Since $MP_L > 0$ and falling ($AP > MP > 0$), the unit is in <strong>Stage II</strong>. Peak profit is at $L = 16$ ($₹4,200$).",
+              "<strong>Part A — (f) Price Drops to $P = ₹120$:</strong>$$MRP_L = 120\\cdot\\frac{12}{\\sqrt{L}} = 450 \\implies \\sqrt{L} = 3.2 \\implies L_{\\text{exact}} = 10.24$$Compare discrete neighbors: $\\pi(9) = 120(72) - 450(9) - 3,000 = \\mathbf{₹1,590}$ vs. $\\pi(16) = 120(96) - 7,200 - 3,000 = ₹1,320 \\implies$ cut to $L = 9$.",
+              "<strong>Part B — (a)–(c) Coimbatore Textile Mix:</strong><br>• (a) $Q = 10\\sqrt{200\\cdot 200} = 2,000$ m/day; Cost $= 1,600(200) + 400(200) = ₹4,00,000$/day.<br>• (b) $MP_L = 0.5(2000/200) = 5 \\implies MP_L/w = 5/400 = 0.0125$; $MP_K = 5 \\implies MP_K/r = 5/1600 = 0.003125$. Labor gives $4\\times$ more output per rupee $\\implies$ use more $L$, less $K$.<br>• (c) $\\frac{K}{L} = \\frac{400}{1,600} = \\frac{1}{4} \\implies L = 4K$. Plug into $Q = 2,000$: $10\\sqrt{K(4K)} = 20K = 2,000 \\implies K^* = 100, L^* = 400$. New cost $= ₹3,20,000$/day $\\implies$ saves <strong>$₹80,000$/day ($20\\%$)</strong>."
             ],
-            answer: "Mysuru: $L^*=16$ ($₹4,200$) at $P=₹150$; cut to $L=9$ ($₹1,590$) at $P=₹120$. Coimbatore: $K^*=100, L^*=400$, saving $₹80,000$/day.",
+            answer: "Mysuru: Stage II, $L^*=16$ ($₹4,200$) at $P=₹150$; cut to $L=9$ ($₹1,590$) at $P=₹120$. Coimbatore: $K^*=100, L^*=400$, saving $₹80,000$/day.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["Mysuru ($P=₹150$)", "$L^* = 16$ workers ($\\pi = ₹4,200$)", "$MRP_L = 150(12/\\sqrt{16}) = 450 = w$"],
+                ["Mysuru ($P=₹150$)", "$L^* = 16$ workers ($\\pi = ₹4,200$)", "Stage II ($AP > MP > 0$); $MRP_L$ drops below $₹450$ after $L=16$"],
                 ["Mysuru ($P=₹120$)", "Cut to $L = 9$ ($\\pi = ₹1,590$)", "Exact $L^* = 10.24$; discrete grid peaks at $L=9$ vs $L=16$ ($₹1,320$)"],
-                ["Coimbatore Mix", "$K^*=100, L^*=400$ ($₹3.2\\text{L}$/day)", "Rebalancing from $(200,200)$ saves $₹80,000$/day ($20\\%$)"]
+                ["Coimbatore Mix", "$K^*=100, L^*=400$ ($₹3.2\\text{L}$/day)", "Labor gives $4\\times$ output per rupee; rebalancing saves $₹80,000$/day"]
               ]
             }
           },
           {
             id: "me-q12", type: "mock", cat: "numerical",
-            source: "Practice Test PT-Q5 & PT-Q6 (Forecasting + Regression Unit Trap)", marks: "10m", topic: "MA, Exp Smoothing, RMSE & Regression Unit Scaling",
-            title: "Time-Series Accuracy (3-MA, 5-MA, Exp Smoothing, RMSE) & Regression Unit Trap",
-            prompt: "(A) PT-Q5 Sales (2016–25): $100, 120, 110, 130, 140, 150, 160, 155, 170, 180$. Find 2026 forecast via 3-MA, 5-MA, ExpSm ($\\alpha=0.3, F_{2017}=100$), Naïve; &amp; 3-MA RMSE (2019–25).<br>(B) PT-Q6: $Y = 50 + 4X_1 - 3X_2$ ($Y, X_1$ in ₹'000; $X_2$ in ₹). Predict $Y$ when Ad $= ₹10,000$, Price $= ₹20$.",
+            source: "Practice Test PT-Q5 & PT-Q6", marks: "10m", topic: "MA, Exp Smoothing, RMSE & Regression Unit Scaling",
+            title: "Time-Series Accuracy (PT-Q5) & Multiple Regression Unit Trap (PT-Q6)",
+            prompt: "<strong>(A) PT-Q5:</strong> Actual annual sales (2016–2025) are $100, 120, 110, 130, 140, 150, 160, 155, 170, 180$ units. Forecast 2026 using (1) 3-yr MA, (2) 5-yr MA, (3) Exponential Smoothing ($\\alpha = 0.3$, starting $F_{2017} = 100$), and (4) Naïve method. Also compute 3-yr MA RMSE over 2019–2025.<br><br><strong>(B) PT-Q6:</strong> Estimated demand regression is $Y = 50 + 4X_1 - 3X_2$, where $Y$ is monthly revenue in <strong>₹ thousands</strong>, $X_1$ is advertising spend in <strong>₹ thousands</strong>, and $X_2$ is unit price in <strong>₹</strong>. Predict monthly revenue when advertising spend is <strong>₹10,000</strong> and price is <strong>₹20</strong>.",
             principle: "Naïve Forecast: $F_{t+1} = A_t$ (Prof. confirmed quiz key fix!). Moving Averages always lag persistent upward trends. In multiple regression, convert raw inputs into the exact table units before substituting.",
             steps: [
               "<strong>PT-Q5 (1–2) 3-Yr &amp; 5-Yr Moving Averages + Naïve for 2026:</strong>$$\\begin{aligned} \\text{3-MA}_{2026} &= \\frac{155 + 170 + 180}{3} = 168.33 \\\\ \\text{5-MA}_{2026} &= \\frac{150 + 160 + 155 + 170 + 180}{5} = 163.00 \\\\ \\text{Naïve } F_{2026} &= A_{2025} = 180.00 \\end{aligned}$$",
               "<strong>PT-Q5 (3) Exponential Smoothing ($F_{t+1} = 0.3A_t + 0.7F_t$):</strong> Starting at $F_{2017} = 100$: $F_{18}=106,\\; F_{19}=107.2,\\; F_{20}=114.04,\\; F_{21}=121.83,\\; F_{22}=130.28,\\; F_{23}=139.20,\\; F_{24}=143.94,\\; F_{25}=151.76$, giving:$$F_{2026} = 0.3(180) + 0.7(151.76) = 160.23$$",
               "<strong>PT-Q5 (4) 3-Yr MA RMSE (2019–2025, $n = 7$):</strong> 3-MA forecasts $[110, 120, 126.67, 140, 150, 155, 161.67]$ vs. actuals $[130, 140, 150, 160, 155, 170, 180]$ give errors $[20, 20, 23.33, 20, 5, 15, 18.33]$:$$\\text{RMSE} = \\sqrt{\\frac{\\sum e_t^2}{7}} = \\sqrt{\\frac{1,625.56}{7}} = 15.23\\text{ units}$$",
-              "<strong>PT-Q6 Unit-Scaling Trap:</strong> Since $X_1$ is in $₹\\text{ thousands}$, convert $₹10,000$ to $X_1 = \\frac{10,000}{1,000} = 10$ (NOT $10,000$!):$$\\hat{Y} = 50 + 4(10) - 3(20) = 30\\text{ thousand} = ₹30,000$$"
+              "<strong>PT-Q6 Unit-Scaling Trap:</strong> Since $X_1$ is defined in <strong>₹ thousands</strong>, convert ₹10,000 to $X_1 = \\frac{10,000}{1,000} = 10$ (NOT $10,000$!):$$\\hat{Y} = 50 + 4(10) - 3(20) = 30\\text{ thousand} = ₹30,000$$"
             ],
             answer: "PT-Q5: 3-MA $= 168.33$, 5-MA $= 163.00$, ExpSm $= 160.23$, Naïve $= 180$, RMSE $= 15.23$. PT-Q6: $X_1 = 10 \\implies \\hat{Y} = ₹30,000$.",
             summaryTable: {
@@ -921,23 +919,23 @@
           },
           {
             id: "me-q13", type: "mock", cat: "numerical",
-            source: "M6 Bank Q6, Q7, Q10 & Mod 1–3 Tax Split Trap", marks: "6–8m", topic: "Economic vs Accounting Profit, Min ATC, JIT Rate & Unbalanced Tax",
-            title: "M6 Classic Traps: Implicit Costs (Mr. Gupta), Quadratic min ATC, JIT Break-Even & Tax Split",
-            prompt: "(A) Mr. Gupta: Sales ₹60L, direct costs $= ₹47$L. Implicit rent $= ₹6$L, salary $= ₹8$L, own capital $= ₹40$L @ $7\\%$ FD.<br>(B) Quadratic $TC = 270 + 30Q + 0.3Q^2$ (₹'000): find $Q^*$ minimizing $ATC$ &amp; verify $MC = ATC$.<br>(C) Lomax JIT cuts inventory by $₹18$ cr, adds $₹1.4$ cr/yr cost: find break-even $r^*$.<br>(D) Unequal Tax: $P_d = 100 - 3Q$, $P_s = 20 + Q$, $t = ₹8$.",
+            source: "M6 Bank Q6, Q7, Q10 (Verbatim) + Mod 1–3 Tax Trap", marks: "6–8m", topic: "Economic Profit, Min ATC, JIT Rate & Unbalanced Tax",
+            title: "Guntur Spice Cost (Q6), Mr. Gupta Shop (Q7), Lomax JIT (Q10) & Tax Split",
+            prompt: "<strong>(A) M6-Q7 (Jaipur Shop):</strong> Mr. Gupta runs a handmade garment shop in a building he owns. Sales $= ₹60$L, cloth/goods $= ₹35$L, shop staff $= ₹9$L, electricity/bills $= ₹3$L. He could rent out the building for ₹6L/yr, earn ₹8L/yr working as an artisan, and put ₹40L of his own savings in the shop (bank FD pays $7\\%$/yr). Find (i) book profit, (ii) total opportunity cost, (iii) economic profit.<br><strong>(B) M6-Q6 (Guntur Spice Unit):</strong> Monthly cost (₹'000) is $\\text{Total cost} = 270 + 30Q + 0.3Q^2$. Find $TC$ at $30$t, cost/tonne at $20, 30, 40$t, and extra cost of 31st tonne.<br><strong>(C) M6-Q10 (Lomax Pune JIT):</strong> Switching to JIT cuts unfinished stock by ₹18 cr (company borrows at $12\\%$/yr), while ready parts cost ₹1.4 cr/yr more. Find (i) interest saved, (ii) net gain/loss, (iii) break-even interest rate.<br><strong>(D) Unequal Tax:</strong> Demand $P_d = 100 - 3Q$, Supply $P_s = 20 + Q$, specific tax $t = ₹8$.",
             principle: "Economic Profit $=$ Accounting Profit $-$ Implicit Opportunity Costs. Quadratic $\\min ATC$ occurs at $MC = ATC$. Under a specific tax $t$, the steeper (more inelastic) curve bears the larger share of the burden.",
             steps: [
-              "<strong>Part A (Mr. Gupta Accounting vs. Economic Profit):</strong>$$\\begin{aligned} \\pi_{\\text{acct}} &= ₹60\\text{L} - ₹47\\text{L} = +₹13.0\\text{ lakh} \\\\ \\text{Implicit Costs} &= 6 + 8 + (0.07 \\times 40) = ₹16.8\\text{ lakh} \\implies \\pi_{\\text{econ}} = 13.0 - 16.8 = -₹3.8\\text{ lakh} \\end{aligned}$$",
-              "<strong>Part B (Quadratic $\\min ATC$ &amp; $MC = ATC$ Check):</strong>$$ATC(Q) = \\frac{270}{Q} + 30 + 0.3Q \\implies \\frac{d(ATC)}{dQ} = -\\frac{270}{Q^2} + 0.3 = 0 \\implies Q^2 = 900 \\implies Q^* = 30\\text{ tonnes}$$Verify: $ATC(30) = 9 + 30 + 9 = 48$ and $MC(30) = 30 + 0.6(30) = 48\\;(\\checkmark)$.",
-              "<strong>Part C (Lomax JIT Interest Break-Even):</strong>$$r \\times 18 \\ge 1.4 \\implies r^* = \\frac{1.4}{18} = 7.78\\%\\quad (\\text{At } r=12\\%: 2.16 - 1.40 = +₹0.76\\text{ cr/yr})$$",
+              "<strong>Part A (Mr. Gupta — Book vs. Economic Profit):</strong>$$\\begin{aligned} \\pi_{\\text{book}} &= 60 - (35 + 9 + 3) = +₹13.0\\text{ lakh} \\\\ \\text{Opportunity Cost} &= 6 + 8 + (0.07 \\times 40) = 6 + 8 + 2.8 = ₹16.8\\text{ lakh} \\\\ \\pi_{\\text{econ}} &= 13.0 - 16.8 = -₹3.8\\text{ lakh (Economic Loss!)} \\end{aligned}$$",
+              "<strong>Part B (Guntur Spice Unit — Cost per Tonne &amp; 31st Tonne):</strong>$$\\begin{aligned} TC(30) &= 270 + 30(30) + 0.3(900) = ₹1,440\\text{k} \\implies ATC(30) = \\frac{1,440}{30} = ₹48\\text{k/t (lowest vs } 49.5\\text{ @ 20t, } 48.75\\text{ @ 40t)} \\\\ TC(31) - TC(30) &= 1,488.3 - 1,440 = ₹48.3\\text{k} > ATC(30) = 48\\text{k} \\implies ATC\\text{ starts rising!} \\end{aligned}$$",
+              "<strong>Part C (Lomax JIT):</strong> (i) Interest saved $= 12\\% \\times 18 = ₹2.16\\text{ cr/yr}$. (ii) Net gain $= 2.16 - 1.40 = +₹0.76\\text{ cr/yr}$. (iii) Break-even rate: $r^* \\times 18 = 1.4 \\implies r^* = \\frac{1.4}{18} = 7.78\\%$.",
               "<strong>Part D (Unequal-Slope Specific Tax $t = ₹8$):</strong> Pre-tax: $100 - 3Q = 20 + Q \\implies Q^* = 20,\\; P^* = ₹40$. Post-tax wedge $P_d - P_s = 8$:$$(100 - 3Q') - (20 + Q') = 8 \\implies 4Q' = 72 \\implies Q' = 18$$Buyer pays $P_c = 100 - 3(18) = ₹46$ ($+₹6$, $75\\%$); seller keeps $P_p = 20 + 18 = ₹38$ ($-₹2$, $25\\%$); $DWL = \\frac{1}{2}(8)(20-18) = ₹8$."
             ],
-            answer: "Mr. Gupta Econ $\\pi = -₹3.8\\text{L}$; Quadratic $\\min ATC$ at $Q=30$ ($MC=ATC=48$); JIT $r^*=7.78\\%$; Steeper demand pays $₹6$ vs supply $₹2$ of $₹8$ tax.",
+            answer: "Mr. Gupta Econ $\\pi = -₹3.8\\text{L}$; Guntur $\\min ATC = ₹48\\text{k}$ at $Q=30$ ($MC_{31}=48.3\\text{k}$); Lomax net $+₹0.76$ cr/yr ($r^*=7.78\\%$); Tax split: buyer $₹6$ vs seller $₹2$.",
             summaryTable: {
               headers: ["Metric / Criterion", "Value / Decision", "Economic / Strategic Rationale"],
               rows: [
-                ["Mr. Gupta Profit", "Acct $+₹13\\text{L}$ | Econ $-₹3.8\\text{L}$", "$₹16.8\\text{L}$ implicit rent, salary &amp; $7\\%$ capital interest"],
-                ["Quadratic $\\min ATC$", "$Q^* = 30$ tonnes ($MC=ATC=48$)", "$\\frac{d(ATC)}{dQ} = -\\frac{270}{Q^2} + 0.3 = 0 \\implies Q^* = 30$"],
-                ["Lomax JIT Rate", "$r^* = 7.78\\%$ ($1.4/18$)", "JIT saves $+₹0.76$ cr/yr at $12\\%$ cost; loses below $7.78\\%$"],
+                ["Mr. Gupta Profit", "Book $+₹13\\text{L}$ | Econ $-₹3.8\\text{L}$", "$₹16.8\\text{L}$ implicit rent, salary &amp; $7\\%$ capital interest"],
+                ["Guntur $\\min ATC$", "$Q^* = 30$t ($ATC = ₹48\\text{k}$)", "31st tonne costs $₹48.3\\text{k} > ₹48\\text{k}$, pulling $ATC$ up"],
+                ["Lomax JIT Rate", "+$₹0.76$ cr/yr ($r^* = 7.78\\%$)", "Interest savings ($₹2.16$ cr) beat extra cost ($₹1.4$ cr) above $7.78\\%$"],
                 ["Unbalanced Tax $₹8$", "Buyer $+₹6$ ($75\\%$) | Seller $-₹2$ ($25\\%$)", "Demand slope ($-3$) is $3\\times$ steeper than supply ($+1$)"]
               ]
             }
